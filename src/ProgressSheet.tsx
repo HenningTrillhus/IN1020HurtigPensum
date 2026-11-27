@@ -142,7 +142,7 @@ export default function ProgressSheet({ chapters, onClose }: { chapters: Chapter
                       <strong>{v ? `${pct(s, v)} %` : '–'}</strong>
                     </span>
                     <span className="completion"><i style={{ width: `${pct(s, v)}%` }} /></span>
-                    <small>{v ? `${s} av ${v} ${v === 1 ? 'video' : 'videoer'} sett` : 'Ingen videoer ennå'}</small>
+                    <small>{v ? `${s} av ${v} ${v === 1 ? 'video' : 'videoer'} sett` : 'Ingen videoer'}</small>
                   </span>
                 </a>
               </li>

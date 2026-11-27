@@ -14,7 +14,6 @@ import Terms from './pages/Terms'
 import PodButtons from './PodButtons'
 import type { Exam } from './ExamCountdown'
 import { MiniPlayer, PlayerProvider, registerPodcastQueues } from './player'
-import Wip from './pages/Wip'
 import NotFound from './pages/NotFound'
 import ChapterTerms from './pages/ChapterTerms'
 import Shuffle from './pages/Shuffle'
@@ -201,8 +200,6 @@ function AppInner({ onChapters }: { onChapters: (c: Chapter[]) => void }) {
 
   const info = chapterInfo(topic)
   const chapterHref = `#/kap/${info.key}`
-  // Temaer uten videoer er ikke klare ennå.
-  if (topic.videos.length === 0) return <Wip topic={topic} backHref={chapterHref} backLabel={info.label} />
 
   const view = b
   // #/<tema>/feed/<n>: start på video n (fra 1) i temaet. Brukes av «Fortsett» og delte lenker.

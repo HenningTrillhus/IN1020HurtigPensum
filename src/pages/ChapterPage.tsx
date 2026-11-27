@@ -64,12 +64,7 @@ export default function ChapterPage({ chapter, compendiumUrl, nextChapter }: { c
         </a>
       )}
       {chapter.topics.length > 0 && <ChapterSearch topics={chapter.topics} compendiumUrl={compendiumUrl} />}
-      {chapter.topics.length === 0 ? (
-        <div className="wip-page">
-          <h2>Work in progress</h2>
-          <p>Delkapitlene og videoene til dette kapitlet er ikke klare ennå. Kom tilbake senere!</p>
-        </div>
-      ) : (
+      {chapter.topics.length > 0 && (
         <div className="grid">
           {chapter.topics.map((t, i) => {
             const n = t.videos.length
@@ -94,7 +89,6 @@ export default function ChapterPage({ chapter, compendiumUrl, nextChapter }: { c
                         · {seen === n ? <><CheckIcon /> Alle sett</> : `${seen} av ${n} sett`}
                       </span>
                     )}
-                    {n === 0 && <span className="badge">Work in progress</span>}
                   </small>
                 </div>
                 <span className="chev" aria-hidden>›</span>
@@ -102,7 +96,7 @@ export default function ChapterPage({ chapter, compendiumUrl, nextChapter }: { c
             )
             const del = delBannerOf(chapter)
             const style = { '--i': Math.min(i, 10), '--banner': del ? `url(${del})` : undefined } as CSSProperties
-            const cls = `card${n === 0 ? ' wip' : ''}${del ? ' has-banner del-banner' : ''}`
+            const cls = `card${del ? ' has-banner del-banner' : ''}`
             // Kort med podkast: knappene ligger under beskrivelsen og kan ikke ligge inni selve lenken.
             return hasPods ? (
               <div key={t.id} className={`${cls} split`} style={style}>

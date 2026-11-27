@@ -134,7 +134,7 @@ export default function Overview({ chapters, courseUrl, exam }: { chapters: Chap
           return (
             <a
               key={c.key}
-              className={`card${v === 0 ? ' wip' : ''}${bannerOf(c) ? ' has-banner' : ''}`}
+              className={`card${bannerOf(c) ? ' has-banner' : ''}`}
               style={{ '--i': Math.min(i, 10), '--banner': bannerOf(c) ? `url(${bannerOf(c)})` : undefined } as CSSProperties}
               href={`#/kap/${c.key}`}
               data-ch={c.color}
@@ -156,7 +156,6 @@ export default function Overview({ chapters, courseUrl, exam }: { chapters: Chap
                   <span>· {p} {p === 1 ? 'podkast' : 'podkaster'}</span>
                   {seen > 0 && <span className="seen-tag">· {seen} av {v} sett</span>}
                   <RatingLine r={ratings[c.key]} />
-                  {v === 0 && <span className="badge">Work in progress</span>}
                 </small>
               </div>
               <span className="chev" aria-hidden>›</span>

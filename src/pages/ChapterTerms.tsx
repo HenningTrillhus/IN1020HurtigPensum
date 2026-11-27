@@ -58,7 +58,7 @@ export default function ChapterTerms({ chapter }: { chapter: Chapter }) {
       <p className="sub">{all.length} begreper i {chapter.label.toLowerCase()}, sortert alfabetisk.</p>
       <SearchField className="tool-search" icon={<SearchIcon />} value={q} onChange={setQ} placeholder="Søk i begrepene" label="Søk i fagbegreper i kapitlet" />
       {all.length === 0 ? (
-        <div className="wip-page"><h2>Fagbegreper kommer snart</h2><p>Det er ingen fagbegreper for dette kapitlet ennå.</p></div>
+        <div className="wip-page"><h2>Ingen fagbegreper</h2><p>Det er ingen fagbegreper i dette kapitlet.</p></div>
       ) : shown.length === 0 ? (
         <p className="sub terms-empty">Ingen begreper passer med «{q}».</p>
       ) : (

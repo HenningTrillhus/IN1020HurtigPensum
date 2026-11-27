@@ -19,8 +19,8 @@ export default function Terms({ topic }: { topic: Topic }) {
   if (all.length === 0) {
     return (
       <div className="pad wip-page">
-        <h2>Fagbegreper kommer snart</h2>
-        <p>Det er ingen fagbegreper for dette temaet ennå.</p>
+        <h2>Ingen fagbegreper</h2>
+        <p>Det er ingen fagbegreper i dette delkapitlet.</p>
       </div>
     )
   }

@@ -40,7 +40,7 @@ export default function Shuffle({ topics, root }: { topics: Topic[]; root: strin
       {slides.length === 0 ? (
         <div className="wip-page">
           <h2>Ingen videoer å blande</h2>
-          <p>Det er ingen videoer å blande ennå. Kom tilbake når det er lagt til flere.</p>
+          <p>Det er ingen videoer å blande.</p>
         </div>
       ) : (
         <Feed
