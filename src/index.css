@@ -241,7 +241,7 @@ button.on { background: var(--acc); color: var(--on-acc); border-color: transpar
 
 /* ============ Podkast ============ */
 /* Plass til spilleren nederst */
-:root.has-player { --player-h: calc(112px + env(safe-area-inset-bottom)) }
+:root.has-player { --player-h: calc(172px + env(safe-area-inset-bottom)) }
 .shell { padding-bottom: calc(28px + var(--player-h, 0px)) }
 .shell.topic { height: calc(100dvh - var(--player-h, 0px)); padding-bottom: 8px }
 :root:not(.has-player) .shell.topic { padding-bottom: max(8px, env(safe-area-inset-bottom)) }
@@ -1146,7 +1146,7 @@ html[data-nav="same"]::view-transition-new(root) { animation-name: pageIn }
 .chapter-badge.done img, .total-badge.done img { filter: none }
 
 /* Sveip på podkastbaren: neste og forrige episode i samme kapittel. */
-.mini { touch-action: pan-y }
+.mini { touch-action: none }
 .mini-hint { position: absolute; top: 50%; transform: translateY(-50%); font-size: 22px; line-height: 1; color: var(--mut); opacity: .55; pointer-events: none }
 .mini-hint.prev { left: 3px }
 .mini-hint.next { right: 3px }
@@ -1201,3 +1201,30 @@ html[data-nav="same"]::view-transition-new(root) { animation-name: pageIn }
   align-self: flex-start; font-variant-numeric: tabular-nums;
 }
 .pod-card .pod-text { margin: 0; font-size: 13.5px; line-height: 1.4; color: var(--fg); -webkit-line-clamp: 3; text-shadow: 0 0 8px var(--surface2) }
+
+/* Den store spilleren: åpnes ved sveip opp, ca. 60 % av høyden. */
+.mini-grab-btn { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 88px; height: 18px; min-height: 18px; padding: 0; background: none; border: 0; display: grid; place-items: center }
+.mini-grab { display: block; width: 36px; height: 4px; border-radius: 4px; background: var(--line); opacity: .9 }
+.mini { padding-top: 18px }
+.mini-backdrop { position: fixed; inset: 0; z-index: 59; background: #0007; animation: fadeIn .25s both }
+.mini.expanded {
+  display: flex; flex-direction: column; height: min(60dvh, 560px); padding-top: 8px;
+  animation: miniUp .3s var(--ease) both;
+}
+@keyframes miniUp { from { transform: translate(-50%, 35%); opacity: .6 } to { transform: translate(-50%, 0); opacity: 1 } }
+.mini-head { display: flex; align-items: center; justify-content: space-between; flex: none; margin-bottom: 4px }
+.mini-btn.small { width: 40px; height: 40px; min-height: 40px }
+.mini-btn.small svg { width: 24px; height: 24px }
+.mini.expanded .mini-clip { flex: 1; min-height: 0 }
+.mini.expanded .mini-slide, .mini.expanded .mini-ghost { height: 100% }
+.mini-big { height: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 0 4px }
+.mini-icon.big { width: min(34vw, 150px); height: min(34vw, 150px); flex: none; box-shadow: 0 6px 24px #0006 }
+.mini-titles { flex: none; display: flex; flex-direction: column; gap: 2px; max-width: 100% }
+.mini-titles small { font-size: 12px; color: var(--mut) }
+.mini-titles strong { font-size: 18px; line-height: 1.25 }
+.mini-desc { margin: 0; flex: 1 1 auto; min-height: 0; overflow-y: auto; touch-action: pan-y; font-size: 14px; line-height: 1.5; color: var(--txt2, var(--fg)); max-width: 100% }
+.mini-big .mini-seek { width: 100%; flex: none }
+.mini-ctrls.big { gap: 14px; flex: none }
+.mini-ctrls.big .mini-btn.play { width: 64px; height: 64px; min-height: 64px }
+.mini-foot.center { justify-content: center; gap: 12px; flex: none; margin-top: 0 }
+.mini-text, .mini-icon:not(.big) { cursor: pointer }

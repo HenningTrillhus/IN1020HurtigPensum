@@ -16,6 +16,15 @@
       "summary": "To programmer sier «kasse 42» og havner i hvert sitt rom."
     }
   ],
+  "podcasts": [
+    {
+      "title": "8.6 Avbrudd og virtuelt minne",
+      "file": "podkast-dame-mann.m4a",
+      "icon": "k8-pod12",
+      "duration": 304,
+      "description": "Slik fungerer avbrudd og virtuelt minne"
+    }
+  ],
   "terms": [
     {
       "term": "Avbrudd",

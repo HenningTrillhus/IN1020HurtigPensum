@@ -21,6 +21,15 @@
       "summary": "Bredden på MAR setter taket for minnet, og adressefeltet kan være smalere enn MAR."
     }
   ],
+  "podcasts": [
+    {
+      "title": "4.5 Minnet sett fra prosessoren",
+      "file": "podkast-dame-mann.m4a",
+      "icon": "k4-pod10",
+      "duration": 359,
+      "description": "Slik styrer MAR og MDR minnet"
+    }
+  ],
   "terms": [
     {
       "term": "Minneadresseregisteret (MAR)",

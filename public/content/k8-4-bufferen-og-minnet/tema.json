@@ -11,6 +11,15 @@
       "summary": "Minnet er hundre ganger for tregt, så en delt buffer holder dataene nær."
     }
   ],
+  "podcasts": [
+    {
+      "title": "8.4 Bufferen og minnet",
+      "file": "podkast-dame-mann.m4a",
+      "icon": "k8-pod10",
+      "duration": 347,
+      "description": "Slik skjuler cachen det trege hovedminnet"
+    }
+  ],
   "terms": [
     {
       "term": "Hurtigbuffer (cache)",

@@ -31,6 +31,15 @@
       "summary": "Klokka holder takten, og tempoet må rekke over det tregeste steget."
     }
   ],
+  "podcasts": [
+    {
+      "title": "4.9 Kontrollenheten og datastien",
+      "file": "podkast-dame-mann.m4a",
+      "icon": "k4-pod14",
+      "duration": 354,
+      "description": "Slik gjør kontrollenheten tall til handling"
+    }
+  ],
   "terms": [
     {
       "term": "Kontrollenhet",

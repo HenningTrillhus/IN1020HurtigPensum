@@ -16,6 +16,15 @@
       "summary": "Program og data deler veien til prosessoren, så alt må gjennom én åpning."
     }
   ],
+  "podcasts": [
+    {
+      "title": "4.10 Modellen som binder det sammen",
+      "file": "podkast-dame-mann.m4a",
+      "icon": "k4-pod15",
+      "duration": 279,
+      "description": "Von Neumann-arkitekturen og den evige flaskehalsen"
+    }
+  ],
   "terms": [
     {
       "term": "Von Neumann-arkitekturen",

@@ -16,6 +16,15 @@
       "summary": "Den udelelige delen bestemmer taket, så åtte kjerner gir sjelden åtte ganger."
     }
   ],
+  "podcasts": [
+    {
+      "title": "8.3 Kjerner og tråder",
+      "file": "podkast-dame-mann.m4a",
+      "icon": "k8-pod9",
+      "duration": 311,
+      "description": "Hvorfor prosessoren ikke blir åtte ganger raskere"
+    }
+  ],
   "terms": [
     {
       "term": "Kjerne",

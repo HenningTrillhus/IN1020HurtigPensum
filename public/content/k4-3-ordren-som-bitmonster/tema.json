@@ -31,6 +31,15 @@
       "summary": "Minnet adresseres i byte, og en ordre på 32 bit er fire byte."
     }
   ],
+  "podcasts": [
+    {
+      "title": "4.3 Ordren som bitmønster",
+      "file": "podkast-dame-mann.m4a",
+      "icon": "k4-pod8",
+      "duration": 300,
+      "description": "Hvordan ordrer blir til bitmønstre"
+    }
+  ],
   "terms": [
     {
       "term": "Ordre som bitmønster",

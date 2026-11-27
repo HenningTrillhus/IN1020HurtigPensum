@@ -26,6 +26,15 @@
       "summary": "Menten brukes når en 32-bits ALU legger sammen 64-bits tall, og maskinen sjekker ikke flagget selv."
     }
   ],
+  "podcasts": [
+    {
+      "title": "4.8 Flaggene",
+      "file": "podkast-dame-mann.m4a",
+      "icon": "k4-pod13",
+      "duration": 289,
+      "description": "Forskjellen på mente og overflyt"
+    }
+  ],
   "terms": [
     {
       "term": "Flagg",

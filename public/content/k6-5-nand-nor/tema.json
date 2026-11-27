@@ -23,7 +23,7 @@
   ],
   "podcasts": [
     {
-      "title": "Hvorfor AND-porten egentlig er en NAND-port",
+      "title": "6.5 NAND, NOR og hvorfor AND er dyrere",
       "file": "podkast-dame-mann.m4a",
       "icon": "k6-pod10",
       "duration": 981,

@@ -16,6 +16,15 @@
       "summary": "Fleksibilitet koster strøm, og for nevrale nett er det transporten som koster."
     }
   ],
+  "podcasts": [
+    {
+      "title": "8.5 Tre slags regneenheter",
+      "file": "podkast-dame-mann.m4a",
+      "icon": "k8-pod11",
+      "duration": 295,
+      "description": "Hvorfor datamaskinen din trenger tre prosessorer"
+    }
+  ],
   "terms": [
     {
       "term": "Sentralenhet (CPU)",

@@ -11,6 +11,15 @@
       "summary": "Åtte kjerner, buffer, minne, grafikk og nevral motor, og de tre spørsmålene kapitlet svarer på."
     }
   ],
+  "podcasts": [
+    {
+      "title": "8.1 Maskinen og de tre spørsmålene",
+      "file": "podkast-dame-mann.m4a",
+      "icon": "k8-pod7",
+      "duration": 249,
+      "description": "Slik gjetter prosessoren koden din"
+    }
+  ],
   "terms": [
     {
       "term": "Hele stabelen",

@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useLayoutEffect, use
 import type { Podcast, Topic } from './types'
 import { setPodcastPlaying } from './sound'
 import { chapterInfo } from './chapters'
-import { AutoRightIcon, Back10, CloseIcon, Fwd10, PauseIcon, PlayIcon } from './Icons'
+import { AutoRightIcon, Back10, ChevronDown, CloseIcon, Fwd10, PauseIcon, PlayIcon } from './Icons'
 import { SpeedButton, getSpeed, useSpeed } from './speed'
 
 const base = import.meta.env.BASE_URL
@@ -262,46 +262,79 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
 }
 
 /** Ikon, tekst, knapper og spolelinje for én episode. Brukes både for den som spiller og for naboen som glir inn. */
-function PodPane({ track, playing, time, duration, ghost, auto, onToggle, onSkip, onSeek, onAuto }: {
-  track: Track; playing: boolean; time: number; duration: number; ghost?: boolean; auto: boolean
-  onToggle?: () => void; onSkip?: (d: number) => void; onSeek?: (v: number) => void; onAuto?: () => void
+function PodPane({ track, playing, time, duration, ghost, auto, big, onToggle, onSkip, onSeek, onAuto, onOpen }: {
+  track: Track; playing: boolean; time: number; duration: number; ghost?: boolean; auto: boolean; big?: boolean
+  onToggle?: () => void; onSkip?: (d: number) => void; onSeek?: (v: number) => void; onAuto?: () => void; onOpen?: () => void
 }) {
   const pct = duration > 0 ? Math.min(100, (time / duration) * 100) : 0
+  const ti = ghost ? -1 : 0
+  const seek = (
+    <div className="mini-seek">
+      <span>{fmtTime(time)}</span>
+      <input
+        type="range" min={0} max={duration || 0} step={0.1} value={Math.min(time, duration || 0)} disabled={ghost}
+        style={{ '--p': `${pct}%` } as CSSProperties}
+        onChange={e => onSeek?.(Number(e.target.value))}
+        aria-label="Spol i podkasten"
+        aria-valuetext={`${fmtTime(time)} av ${fmtTime(duration)}`}
+      />
+      <span>{fmtTime(duration)}</span>
+      {!big && !ghost && <SpeedButton className="mini-speed" />}
+    </div>
+  )
+  const autoBtn = (
+    <button
+      type="button" className={`mini-auto${auto ? ' on' : ''}`} tabIndex={ti} onClick={() => onAuto?.()}
+      aria-pressed={auto} aria-label="Auto: start neste podkast i kapitlet når denne er ferdig"
+    >
+      <AutoRightIcon /><span>Auto</span>
+    </button>
+  )
+
+  if (big) {
+    return (
+      <div className="mini-big">
+        <img className="mini-icon big" src={track.iconSrc} alt="" draggable={false} />
+        <div className="mini-titles">
+          <small>{track.subtitle}</small>
+          <strong>{track.title}</strong>
+        </div>
+        {track.description && <p className="mini-desc">{track.description}</p>}
+        {seek}
+        <div className="mini-ctrls big">
+          <button className="mini-btn" tabIndex={ti} onClick={() => onSkip?.(-10)} aria-label="Hopp 10 sekunder tilbake"><Back10 /></button>
+          <button className="mini-btn play" tabIndex={ti} onClick={() => onToggle?.()} aria-label={playing ? 'Pause' : 'Spill av'}>
+            {playing ? <PauseIcon /> : <PlayIcon />}
+          </button>
+          <button className="mini-btn" tabIndex={ti} onClick={() => onSkip?.(10)} aria-label="Hopp 10 sekunder fram"><Fwd10 /></button>
+        </div>
+        <div className="mini-foot center">
+          {autoBtn}
+          {!ghost && <SpeedButton className="mini-speed" />}
+        </div>
+      </div>
+    )
+  }
+
   return (
     <>
       <div className="mini-row">
-        <img className="mini-icon" src={track.iconSrc} alt="" />
-        <div className="mini-text">
+        <img className="mini-icon" src={track.iconSrc} alt="" onClick={onOpen} />
+        <div className="mini-text" onClick={onOpen}>
           <strong>{track.title}</strong>
           {track.description && <small>{track.description}</small>}
         </div>
         <div className="mini-ctrls">
-          <button className="mini-btn" tabIndex={ghost ? -1 : 0} onClick={() => onSkip?.(-10)} aria-label="Hopp 10 sekunder tilbake"><Back10 /></button>
-          <button className="mini-btn play" tabIndex={ghost ? -1 : 0} onClick={() => onToggle?.()} aria-label={playing ? 'Pause' : 'Spill av'}>
+          <button className="mini-btn" tabIndex={ti} onClick={() => onSkip?.(-10)} aria-label="Hopp 10 sekunder tilbake"><Back10 /></button>
+          <button className="mini-btn play" tabIndex={ti} onClick={() => onToggle?.()} aria-label={playing ? 'Pause' : 'Spill av'}>
             {playing ? <PauseIcon /> : <PlayIcon />}
           </button>
-          <button className="mini-btn" tabIndex={ghost ? -1 : 0} onClick={() => onSkip?.(10)} aria-label="Hopp 10 sekunder fram"><Fwd10 /></button>
+          <button className="mini-btn" tabIndex={ti} onClick={() => onSkip?.(10)} aria-label="Hopp 10 sekunder fram"><Fwd10 /></button>
         </div>
       </div>
-      <div className="mini-seek">
-        <span>{fmtTime(time)}</span>
-        <input
-          type="range" min={0} max={duration || 0} step={0.1} value={Math.min(time, duration || 0)} disabled={ghost}
-          style={{ '--p': `${pct}%` } as CSSProperties}
-          onChange={e => onSeek?.(Number(e.target.value))}
-          aria-label="Spol i podkasten"
-          aria-valuetext={`${fmtTime(time)} av ${fmtTime(duration)}`}
-        />
-        <span>{fmtTime(duration)}</span>
-        {!ghost && <SpeedButton className="mini-speed" />}
-      </div>
+      {seek}
       <div className="mini-foot">
-        <button
-          type="button" className={`mini-auto${auto ? ' on' : ''}`} tabIndex={ghost ? -1 : 0} onClick={() => onAuto?.()}
-          aria-pressed={auto} aria-label="Auto: start neste podkast i kapitlet når denne er ferdig"
-        >
-          <AutoRightIcon /><span>Auto</span>
-        </button>
+        {autoBtn}
         <small>{auto ? 'Neste starter av seg selv' : ''}</small>
       </div>
     </>
@@ -311,16 +344,18 @@ function PodPane({ track, playing, time, duration, ghost, auto, onToggle, onSkip
 /**
  * Fast spiller nederst på skjermen mens en episode er åpen.
  * Sveip sidelengs: naboepisoden følger med inn fra siden mens du drar, og når du slipper, glir den på plass.
+ * Sveip opp (eller trykk på ikonet) for å åpne den store spilleren, sveip ned eller trykk på pila for å lukke den.
  */
 export function MiniPlayer() {
   const { track, playing, time, duration, toggle, seek, skip, close, auto, setAuto } = usePlayer()
-  const start = useRef<{ x: number; y: number; t: number; dir: 'h' | 'v' | null } | null>(null)
+  const start = useRef<{ x: number; y: number; t: number; dir: 'h' | 'v' | null; inDesc: boolean } | null>(null)
   const slide = useRef<HTMLDivElement>(null)
   const ghost = useRef<HTMLDivElement>(null)
   const busy = useRef(false)
   const swapping = useRef(false)
   // Hvilken nabo som vises ved siden av mens du drar: 'next' kommer fra høyre, 'prev' fra venstre.
   const [peek, setPeek] = useState<'next' | 'prev' | null>(null)
+  const [expanded, setExpanded] = useState(false)
 
   // Når den nye episoden er på plass, nullstilles posisjonene før neste bilde tegnes, så det ikke blinker.
   useLayoutEffect(() => {
@@ -331,6 +366,15 @@ export function MiniPlayer() {
     setPeek(null)
     busy.current = false
   }, [track?.key])
+
+  // Lukkes spilleren helt, går den store også ned. Escape lukker den store.
+  useEffect(() => { if (!track) setExpanded(false) }, [track])
+  useEffect(() => {
+    if (!expanded) return
+    const on = (e: KeyboardEvent) => { if (e.key === 'Escape') setExpanded(false) }
+    window.addEventListener('keydown', on)
+    return () => window.removeEventListener('keydown', on)
+  }, [expanded])
 
   if (!track) return null
   const { prev, next } = neighbours(track)
@@ -352,9 +396,13 @@ export function MiniPlayer() {
   }
 
   const onTouchStart = (e: TouchEvent) => {
-    const skipEl = (e.target as Element).closest('input[type="range"], .mini-close')
+    const el = e.target as Element
+    const skipEl = el.closest('input[type="range"], .mini-close, .mini-head button')
+    const desc = el.closest('.mini-desc') as HTMLElement | null
     const t = e.touches[0]
-    start.current = e.touches.length === 1 && !skipEl && !busy.current ? { x: t.clientX, y: t.clientY, t: Date.now(), dir: null } : null
+    start.current = e.touches.length === 1 && !skipEl && !busy.current
+      ? { x: t.clientX, y: t.clientY, t: Date.now(), dir: null, inDesc: !!desc && desc.scrollHeight > desc.clientHeight + 2 }
+      : null
   }
   const onTouchMove = (e: TouchEvent) => {
     const s = start.current
@@ -375,6 +423,11 @@ export function MiniPlayer() {
     if (!s) return
     const w = width(e)
     const dx = e.changedTouches[0].clientX - s.x, dy = e.changedTouches[0].clientY - s.y
+    // Sveip opp åpner den store spilleren, sveip ned lukker den. En lang beskrivelse som kan rulles, får lov til å rulle.
+    if (s.dir === 'v') {
+      if (Math.abs(dy) >= 40 && Math.abs(dy) >= Math.abs(dx) * 1.4 && Date.now() - s.t <= 900 && !s.inDesc) setExpanded(dy < 0)
+      return
+    }
     const done = s.dir === 'h' && Math.abs(dx) >= Math.min(70, w * 0.2) && Math.abs(dx) >= Math.abs(dy) * 1.6 && Date.now() - s.t <= 900 && allowed(dx)
     const go = dx < 0 ? next : prev
     if (!done || !go || !peek) { settle(w); window.setTimeout(() => setPeek(null), 230); return }
@@ -386,21 +439,36 @@ export function MiniPlayer() {
   }
 
   return (
-    <div className="mini" role="region" aria-label="Podkastspiller" onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd}
-         onTouchCancel={() => { start.current = null; settle(360); window.setTimeout(() => setPeek(null), 230) }}>
-      <button className="mini-close" onClick={close} aria-label="Lukk spilleren"><CloseIcon /></button>
-      {prev && <span className="mini-hint prev" aria-hidden>‹</span>}
-      {next && <span className="mini-hint next" aria-hidden>›</span>}
-      <div className="mini-clip">
-        <div className="mini-slide" ref={slide}>
-          <PodPane track={track} playing={playing} time={time} duration={duration} auto={auto} onToggle={() => toggle(track)} onSkip={skip} onSeek={seek} onAuto={() => setAuto(!auto)} />
-        </div>
-        {other && (
-          <div className="mini-ghost" ref={ghost} aria-hidden style={{ transform: `translateX(${peek === 'next' ? '100%' : '-100%'})` }}>
-            <PodPane track={other} playing={playing} time={0} duration={other.duration ?? 0} auto={auto} ghost />
+    <>
+      {expanded && <div className="mini-backdrop" onClick={() => setExpanded(false)} aria-hidden />}
+      <div className={`mini${expanded ? ' expanded' : ''}`} role="region" aria-label="Podkastspiller" onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd}
+           onTouchCancel={() => { start.current = null; settle(360); window.setTimeout(() => setPeek(null), 230) }}>
+        {expanded ? (
+          <div className="mini-head">
+            <button className="mini-btn small" onClick={() => setExpanded(false)} aria-label="Lukk den store spilleren"><ChevronDown /></button>
+            <span className="mini-grab" aria-hidden />
+            <button className="mini-btn small" onClick={close} aria-label="Lukk podkasten helt"><CloseIcon /></button>
           </div>
+        ) : (
+          <>
+            <button className="mini-grab-btn" onClick={() => setExpanded(true)} aria-label="Åpne den store spilleren"><span className="mini-grab" aria-hidden /></button>
+            <button className="mini-close" onClick={close} aria-label="Lukk spilleren"><CloseIcon /></button>
+          </>
         )}
+        {prev && <span className="mini-hint prev" aria-hidden>‹</span>}
+        {next && <span className="mini-hint next" aria-hidden>›</span>}
+        <div className="mini-clip">
+          <div className="mini-slide" ref={slide}>
+            <PodPane track={track} playing={playing} time={time} duration={duration} auto={auto} big={expanded}
+              onToggle={() => toggle(track)} onSkip={skip} onSeek={seek} onAuto={() => setAuto(!auto)} onOpen={() => setExpanded(true)} />
+          </div>
+          {other && (
+            <div className="mini-ghost" ref={ghost} aria-hidden style={{ transform: `translateX(${peek === 'next' ? '100%' : '-100%'})` }}>
+              <PodPane track={other} playing={playing} time={0} duration={other.duration ?? 0} auto={auto} big={expanded} ghost />
+            </div>
+          )}
+        </div>
       </div>
-    </div>
+    </>
   )
 }

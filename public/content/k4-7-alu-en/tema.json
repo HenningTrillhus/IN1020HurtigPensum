@@ -21,6 +21,15 @@
       "summary": "En 64-bits ALU er 64 små enheter, og addisjon blir en kjede via menten."
     }
   ],
+  "podcasts": [
+    {
+      "title": "4.7 ALU-en",
+      "file": "podkast-dame-mann.m4a",
+      "icon": "k4-pod12",
+      "duration": 421,
+      "description": "Mente-kjeden som prosessorens flaskehals"
+    }
+  ],
   "terms": [
     {
       "term": "Aritmetisk-logisk enhet (ALU)",

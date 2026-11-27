@@ -10,5 +10,14 @@
       "file": "video1.mp4",
       "summary": "To gravelag som møtes i fjellet, og møtepunktet er ordren skrevet i bit."
     }
+  ],
+  "podcasts": [
+    {
+      "title": "4.1 Introduksjon",
+      "file": "podkast-dame.m4a",
+      "icon": "k4-pod2",
+      "duration": 122,
+      "description": "Slik virker prosessoren på innsiden"
+    }
   ]
 }

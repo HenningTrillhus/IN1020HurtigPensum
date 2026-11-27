@@ -13,11 +13,11 @@
   ],
   "podcasts": [
     {
-      "title": "Hvorfor radvis løkke er tretti ganger raskere",
+      "title": "7.1 Introduksjon",
       "file": "podkast-mann-dame.m4a",
-      "icon": "k7-pod7",
+      "icon": "k7-pod2",
       "duration": 122,
-      "description": "Introduksjon til kapitlet"
+      "description": "Hvorfor radvis løkke er tretti ganger raskere"
     }
   ]
 }

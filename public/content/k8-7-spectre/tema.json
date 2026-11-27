@@ -16,6 +16,15 @@
       "summary": "Tiden røper hemmeligheten: ett av 256 oppslag går fort."
     }
   ],
+  "podcasts": [
+    {
+      "title": "8.7 Spectre: når maskinen røper et passord",
+      "file": "podkast-dame-mann.m4a",
+      "icon": "k8-pod13",
+      "duration": 298,
+      "description": "Slik stjeler Spectre passord med stoppeklokke"
+    }
+  ],
   "terms": [
     {
       "term": "Spectre",

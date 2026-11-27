@@ -10,5 +10,14 @@
       "file": "video1.mp4",
       "summary": "Det meste er kapittel 3 med riktige navn, og den ene ideen kom igjen fire ganger."
     }
+  ],
+  "podcasts": [
+    {
+      "title": "4.11 Oppsummering",
+      "file": "podkast-dame-mann.m4a",
+      "icon": "k4-pod16",
+      "duration": 362,
+      "description": "Hvordan kode blir til fysisk strøm"
+    }
   ]
 }

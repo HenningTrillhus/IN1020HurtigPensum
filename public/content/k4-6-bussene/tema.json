@@ -16,6 +16,15 @@
       "summary": "Skjevhet setter et tak på parallelle busser, og løsningen er serielle busser."
     }
   ],
+  "podcasts": [
+    {
+      "title": "4.6 Bussene",
+      "file": "podkast-dame-mann.m4a",
+      "icon": "k4-pod11",
+      "duration": 352,
+      "description": "Derfor vant serielle busser over parallelle"
+    }
+  ],
   "terms": [
     {
       "term": "Buss",
