@@ -1288,3 +1288,7 @@ html[data-nav="same"]::view-transition-new(root) { animation-name: pageIn }
 
 /* Siden bak et åpent vindu står stille. */
 html.scroll-locked, html.scroll-locked body { overflow: hidden; overscroll-behavior: none }
+
+/* Kalkulatoren står fast: samme plass og samme størrelse uansett fane, så fanelista aldri hopper. */
+.calc-backdrop:has(> .calc:not(.prog-sheet)) { align-items: flex-start; padding-top: max(12px, env(safe-area-inset-top)) }
+.calc:not(.prog-sheet) { height: min(700px, calc(100dvh - 24px)); max-height: none }
