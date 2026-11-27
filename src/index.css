@@ -1209,7 +1209,7 @@ html[data-nav="same"]::view-transition-new(root) { animation-name: pageIn }
 .mini-backdrop { position: fixed; inset: 0; z-index: 59; background: #0007; animation: fadeIn .25s both }
 .mini.expanded {
   display: flex; flex-direction: column; height: min(60dvh, 560px); padding-top: 8px;
-  animation: miniUp .3s var(--ease) both;
+  animation: none;
 }
 @keyframes miniUp { from { transform: translate(-50%, 35%); opacity: .6 } to { transform: translate(-50%, 0); opacity: 1 } }
 .mini-head { display: flex; align-items: center; justify-content: space-between; flex: none; margin-bottom: 4px }

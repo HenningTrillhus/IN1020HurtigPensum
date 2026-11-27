@@ -356,6 +356,35 @@ export function MiniPlayer() {
   // Hvilken nabo som vises ved siden av mens du drar: 'next' kommer fra høyre, 'prev' fra venstre.
   const [peek, setPeek] = useState<'next' | 'prev' | null>(null)
   const [expanded, setExpanded] = useState(false)
+  const mini = useRef<HTMLDivElement>(null)
+  const backdrop = useRef<HTMLDivElement>(null)
+  // Dra opp eller ned: hele spilleren følger fingeren. 'open' = du drar den opp fra baren, 'close' = du drar den ned.
+  const drag = useRef<'open' | 'close' | null>(null)
+  const yRef = useRef(0)
+  const timer = useRef(0)
+  const COLL = 170 // omtrent høyden på den lille baren
+
+  const setY = (y: number, animate: boolean) => {
+    const el = mini.current
+    if (!el) return
+    el.style.transition = animate ? 'transform .3s cubic-bezier(.2,.8,.2,1)' : 'none'
+    el.style.transform = `translate(-50%, ${y}px)`
+    const bd = backdrop.current
+    if (bd) {
+      const off = Math.max(1, el.offsetHeight - COLL)
+      bd.style.transition = animate ? 'opacity .3s ease' : 'none'
+      bd.style.opacity = String(Math.max(0, Math.min(1, 1 - y / off)))
+    }
+  }
+  const offset = () => Math.max(1, (mini.current?.classList.contains('expanded') ? mini.current.offsetHeight : Math.min(innerHeight * 0.6, 560)) - COLL)
+  // Åpne og lukke med glidning (knapper, Escape og slipp etter dra).
+  const openSheet = () => { window.clearTimeout(timer.current); drag.current = null; setExpanded(true) }
+  const closeSheet = () => {
+    window.clearTimeout(timer.current)
+    drag.current = null
+    setY(offset(), true)
+    timer.current = window.setTimeout(() => setExpanded(false), 300)
+  }
 
   // Når den nye episoden er på plass, nullstilles posisjonene før neste bilde tegnes, så det ikke blinker.
   useLayoutEffect(() => {
@@ -367,11 +396,22 @@ export function MiniPlayer() {
     busy.current = false
   }, [track?.key])
 
+  // Når den store spilleren dukker opp: start nede ved baren og gli opp (eller fortsett der fingeren er under dra).
+  useLayoutEffect(() => {
+    const el = mini.current
+    if (!el) return
+    if (!expanded) { el.style.transform = ''; el.style.transition = ''; return }
+    if (drag.current === 'open') { setY(yRef.current, false); return }
+    setY(offset(), false)
+    void el.offsetHeight
+    setY(0, true)
+  }, [expanded])
+
   // Lukkes spilleren helt, går den store også ned. Escape lukker den store.
   useEffect(() => { if (!track) setExpanded(false) }, [track])
   useEffect(() => {
     if (!expanded) return
-    const on = (e: KeyboardEvent) => { if (e.key === 'Escape') setExpanded(false) }
+    const on = (e: KeyboardEvent) => { if (e.key === 'Escape') closeSheet() }
     window.addEventListener('keydown', on)
     return () => window.removeEventListener('keydown', on)
   }, [expanded])
@@ -410,6 +450,18 @@ export function MiniPlayer() {
     const t = e.touches[0]
     const dx = t.clientX - s.x, dy = t.clientY - s.y
     if (s.dir === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) s.dir = Math.abs(dx) > Math.abs(dy) * 1.4 ? 'h' : 'v'
+    if (s.dir === 'v' && !s.inDesc) {
+      if (drag.current === 'open' || (!expanded && dy < 0)) {
+        if (drag.current !== 'open') { drag.current = 'open'; setExpanded(true) }
+        yRef.current = Math.max(0, offset() + dy)
+        if (mini.current?.classList.contains('expanded')) setY(yRef.current, false)
+      } else if (expanded && (dy > 0 || drag.current === 'close')) {
+        drag.current = 'close'
+        yRef.current = Math.max(0, Math.min(offset(), dy))
+        setY(yRef.current, false)
+      }
+      return
+    }
     if (s.dir !== 'h') return
     const w = width(e)
     if (!allowed(dx)) { place(dx * 0.15, w, false); return }
@@ -425,7 +477,17 @@ export function MiniPlayer() {
     const dx = e.changedTouches[0].clientX - s.x, dy = e.changedTouches[0].clientY - s.y
     // Sveip opp åpner den store spilleren, sveip ned lukker den. En lang beskrivelse som kan rulles, får lov til å rulle.
     if (s.dir === 'v') {
-      if (Math.abs(dy) >= 40 && Math.abs(dy) >= Math.abs(dx) * 1.4 && Date.now() - s.t <= 900 && !s.inDesc) setExpanded(dy < 0)
+      const mode = drag.current
+      if (mode === 'open') {
+        drag.current = null
+        // Slipper du etter en god dra, gli helt opp. Ellers tilbake til baren.
+        if (-dy >= 40 || Date.now() - s.t < 250 && -dy > 15) setY(0, true)
+        else { setY(offset(), true); timer.current = window.setTimeout(() => setExpanded(false), 300) }
+      } else if (mode === 'close') {
+        drag.current = null
+        if (dy >= 40 || Date.now() - s.t < 250 && dy > 15) closeSheet()
+        else setY(0, true)
+      }
       return
     }
     const done = s.dir === 'h' && Math.abs(dx) >= Math.min(70, w * 0.2) && Math.abs(dx) >= Math.abs(dy) * 1.6 && Date.now() - s.t <= 900 && allowed(dx)
@@ -440,18 +502,18 @@ export function MiniPlayer() {
 
   return (
     <>
-      {expanded && <div className="mini-backdrop" onClick={() => setExpanded(false)} aria-hidden />}
-      <div className={`mini${expanded ? ' expanded' : ''}`} role="region" aria-label="Podkastspiller" onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd}
-           onTouchCancel={() => { start.current = null; settle(360); window.setTimeout(() => setPeek(null), 230) }}>
+      {expanded && <div className="mini-backdrop" ref={backdrop} onClick={closeSheet} aria-hidden />}
+      <div ref={mini} className={`mini${expanded ? ' expanded' : ''}`} role="region" aria-label="Podkastspiller" onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd}
+           onTouchCancel={() => { start.current = null; settle(360); window.setTimeout(() => setPeek(null), 230); if (drag.current === 'open') closeSheet(); else if (drag.current === 'close') { drag.current = null; setY(0, true) } }}>
         {expanded ? (
           <div className="mini-head">
-            <button className="mini-btn small" onClick={() => setExpanded(false)} aria-label="Lukk den store spilleren"><ChevronDown /></button>
+            <button className="mini-btn small" onClick={closeSheet} aria-label="Lukk den store spilleren"><ChevronDown /></button>
             <span className="mini-grab" aria-hidden />
             <button className="mini-btn small" onClick={close} aria-label="Lukk podkasten helt"><CloseIcon /></button>
           </div>
         ) : (
           <>
-            <button className="mini-grab-btn" onClick={() => setExpanded(true)} aria-label="Åpne den store spilleren"><span className="mini-grab" aria-hidden /></button>
+            <button className="mini-grab-btn" onClick={openSheet} aria-label="Åpne den store spilleren"><span className="mini-grab" aria-hidden /></button>
             <button className="mini-close" onClick={close} aria-label="Lukk spilleren"><CloseIcon /></button>
           </>
         )}
@@ -460,7 +522,7 @@ export function MiniPlayer() {
         <div className="mini-clip">
           <div className="mini-slide" ref={slide}>
             <PodPane track={track} playing={playing} time={time} duration={duration} auto={auto} big={expanded}
-              onToggle={() => toggle(track)} onSkip={skip} onSeek={seek} onAuto={() => setAuto(!auto)} onOpen={() => setExpanded(true)} />
+              onToggle={() => toggle(track)} onSkip={skip} onSeek={seek} onAuto={() => setAuto(!auto)} onOpen={openSheet} />
           </div>
           {other && (
             <div className="mini-ghost" ref={ghost} aria-hidden style={{ transform: `translateX(${peek === 'next' ? '100%' : '-100%'})` }}>

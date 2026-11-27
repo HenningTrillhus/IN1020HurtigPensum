@@ -49,8 +49,8 @@ export default function ChapterPage({ chapter, compendiumUrl, nextChapter }: { c
             <span className="start-play"><PlayIcon /></span>
           </span>
           <span className="start-txt">
-            <strong>{seenAny ? 'Fortsett i kapitlet' : 'Kom i gang'}</strong>
-            <small>{seenAny ? 'Neste: ' : 'Start med '}{next.title}</small>
+            <strong>{seenAny ? 'Fortsett i kapitlet' : 'Start kapitlet'}</strong>
+            <small>{seenAny ? 'Neste: ' : ''}{next.title}</small>
           </span>
           <span className="chev" aria-hidden>›</span>
         </a>
