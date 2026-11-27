@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useLayoutEffect, use
 import type { Podcast, Topic } from './types'
 import { setPodcastPlaying } from './sound'
 import { chapterInfo } from './chapters'
-import { Back10, CloseIcon, Fwd10, PauseIcon, PlayIcon } from './Icons'
+import { AutoIcon, Back10, CloseIcon, Fwd10, PauseIcon, PlayIcon } from './Icons'
 import { SpeedButton, getSpeed, useSpeed } from './speed'
 
 const base = import.meta.env.BASE_URL
@@ -36,9 +36,12 @@ export const trackFor = (topic: Topic, p: Podcast): Track => ({
 
 // Alle episodene, per kapittel og i kapittelets rekkefølge. Brukes til å finne neste og forrige episode.
 let queues = new Map<string, Track[]>()
+let topicChapter = new Map<string, string>()
 export function registerPodcastQueues(topics: Topic[]) {
   const m = new Map<string, Track[]>()
+  const tc = new Map<string, string>()
   for (const t of topics) {
+    tc.set(t.id, chapterInfo(t).key)
     for (const p of t.podcasts ?? []) {
       const tr = trackFor(t, p)
       const list = m.get(tr.chapter) ?? []
@@ -47,6 +50,7 @@ export function registerPodcastQueues(topics: Topic[]) {
     }
   }
   queues = m
+  topicChapter = tc
 }
 
 /** Forrige og neste episode i samme kapittel. Mangler en, er den null. */
@@ -75,6 +79,9 @@ interface PlayerApi {
   /** Hopp relativt, f.eks. skip(-10) eller skip(10). */
   skip: (delta: number) => void
   close: () => void
+  /** Auto: når en episode er ferdig, starter neste i kapitlet. Alltid av til du slår den på. */
+  auto: boolean
+  setAuto: (v: boolean) => void
 }
 
 const Ctx = createContext<PlayerApi | null>(null)
@@ -101,7 +108,10 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const [playing, setPlaying] = useState(false)
   const [time, setTime] = useState(0)
   const [duration, setDuration] = useState(0)
+  const [auto, setAuto] = useState(false)
   trackRef.current = track
+  const autoRef = useRef(false)
+  autoRef.current = auto
 
   const toggle = useCallback((t: Track) => {
     const a = audio.current
@@ -113,6 +123,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     }
     // Ny episode: husk plassen i den forrige, og start denne der du slapp.
     const old = trackRef.current
+    if (old && old.chapter !== t.chapter) setAuto(false)
     if (old && a.currentTime > 0) writePos(old.key, a.currentTime)
     const saved = readPos(t.key)
     pendingSeek.current = saved
@@ -151,6 +162,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       a.load()
     }
     setTrack(null)
+    setAuto(false)
     setPlaying(false)
     setTime(0)
     setPodcastPlaying(false)
@@ -164,6 +176,18 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     a.defaultPlaybackRate = rate
     a.playbackRate = rate
   }, [rate, track])
+
+  // Auto slås av når du forlater kapitlet episoden hører til (forsiden, et annet kapittel eller en annen side).
+  useEffect(() => {
+    if (!track || !auto) return
+    const on = () => {
+      const [, a, b] = location.hash.replace('#', '').split('/')
+      const ch = a === 'kap' ? b : topicChapter.get(a ?? '')
+      if (ch !== track.chapter) setAuto(false)
+    }
+    window.addEventListener('hashchange', on)
+    return () => window.removeEventListener('hashchange', on)
+  }, [track, auto])
 
   // Gi sidene plass til spilleren nederst.
   useEffect(() => {
@@ -190,8 +214,8 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   }, [track])
 
   const api = useMemo<PlayerApi>(
-    () => ({ track, playing, time, duration, toggle, seek, pause, skip, close }),
-    [track, playing, time, duration, toggle, seek, pause, skip, close],
+    () => ({ track, playing, time, duration, toggle, seek, pause, skip, close, auto, setAuto }),
+    [track, playing, time, duration, toggle, seek, pause, skip, close, auto],
   )
 
   return (
@@ -206,7 +230,16 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
           const a = audio.current, t = trackRef.current
           if (a && t && a.currentTime > 0 && !a.ended) writePos(t.key, a.currentTime)
         }}
-        onEnded={() => { const t = trackRef.current; if (t) writePos(t.key, null) }}
+        onEnded={() => {
+          const t = trackRef.current
+          if (!t) return
+          writePos(t.key, null)
+          // Auto: videre til neste episode i kapitlet. Etter den siste blir den stående, og auto slås av.
+          if (!autoRef.current) return
+          const n = neighbours(t).next
+          if (n) toggle(n)
+          else setAuto(false)
+        }}
         onLoadedMetadata={() => {
           const a = audio.current!
           a.playbackRate = getSpeed()
@@ -229,9 +262,9 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
 }
 
 /** Ikon, tekst, knapper og spolelinje for én episode. Brukes både for den som spiller og for naboen som glir inn. */
-function PodPane({ track, playing, time, duration, ghost, onToggle, onSkip, onSeek }: {
-  track: Track; playing: boolean; time: number; duration: number; ghost?: boolean
-  onToggle?: () => void; onSkip?: (d: number) => void; onSeek?: (v: number) => void
+function PodPane({ track, playing, time, duration, ghost, auto, onToggle, onSkip, onSeek, onAuto }: {
+  track: Track; playing: boolean; time: number; duration: number; ghost?: boolean; auto: boolean
+  onToggle?: () => void; onSkip?: (d: number) => void; onSeek?: (v: number) => void; onAuto?: () => void
 }) {
   const pct = duration > 0 ? Math.min(100, (time / duration) * 100) : 0
   return (
@@ -262,6 +295,15 @@ function PodPane({ track, playing, time, duration, ghost, onToggle, onSkip, onSe
         <span>{fmtTime(duration)}</span>
         {!ghost && <SpeedButton className="mini-speed" />}
       </div>
+      <div className="mini-foot">
+        <button
+          type="button" className={`mini-auto${auto ? ' on' : ''}`} tabIndex={ghost ? -1 : 0} onClick={() => onAuto?.()}
+          aria-pressed={auto} aria-label="Auto: start neste podkast i kapitlet når denne er ferdig"
+        >
+          <AutoIcon /><span>Auto</span>
+        </button>
+        <small>{auto ? 'Neste starter av seg selv' : ''}</small>
+      </div>
     </>
   )
 }
@@ -271,7 +313,7 @@ function PodPane({ track, playing, time, duration, ghost, onToggle, onSkip, onSe
  * Sveip sidelengs: naboepisoden følger med inn fra siden mens du drar, og når du slipper, glir den på plass.
  */
 export function MiniPlayer() {
-  const { track, playing, time, duration, toggle, seek, skip, close } = usePlayer()
+  const { track, playing, time, duration, toggle, seek, skip, close, auto, setAuto } = usePlayer()
   const start = useRef<{ x: number; y: number; t: number; dir: 'h' | 'v' | null } | null>(null)
   const slide = useRef<HTMLDivElement>(null)
   const ghost = useRef<HTMLDivElement>(null)
@@ -351,11 +393,11 @@ export function MiniPlayer() {
       {next && <span className="mini-hint next" aria-hidden>›</span>}
       <div className="mini-clip">
         <div className="mini-slide" ref={slide}>
-          <PodPane track={track} playing={playing} time={time} duration={duration} onToggle={() => toggle(track)} onSkip={skip} onSeek={seek} />
+          <PodPane track={track} playing={playing} time={time} duration={duration} auto={auto} onToggle={() => toggle(track)} onSkip={skip} onSeek={seek} onAuto={() => setAuto(!auto)} />
         </div>
         {other && (
           <div className="mini-ghost" ref={ghost} aria-hidden style={{ transform: `translateX(${peek === 'next' ? '100%' : '-100%'})` }}>
-            <PodPane track={other} playing={playing} time={0} duration={other.duration ?? 0} ghost />
+            <PodPane track={other} playing={playing} time={0} duration={other.duration ?? 0} auto={auto} ghost />
           </div>
         )}
       </div>

@@ -188,7 +188,7 @@ function AppInner({ onChapters }: { onChapters: (c: Chapter[]) => void }) {
   if (a === 'kap') {
     const chapter = chapters.find(ch => ch.key === b)
     if (chapter && c === 'begreper') return <ChapterTerms chapter={chapter} />
-    if (chapter) return <ChapterPage chapter={chapter} compendiumUrl={compendia[chapter.key]} />
+    if (chapter) return <ChapterPage chapter={chapter} compendiumUrl={compendia[chapter.key]} nextChapter={chapters[chapters.indexOf(chapter) + 1]} />
     return b ? <NotFound /> : <Overview chapters={chapters} courseUrl={courseUrl} exam={exam} />
   }
 

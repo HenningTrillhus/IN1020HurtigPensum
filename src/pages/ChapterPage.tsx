@@ -19,7 +19,7 @@ function splitTitle(title: string) {
 }
 
 // Ett kapittel: alle delkapitlene.
-export default function ChapterPage({ chapter, compendiumUrl }: { chapter: Chapter; compendiumUrl?: string }) {
+export default function ChapterPage({ chapter, compendiumUrl, nextChapter }: { chapter: Chapter; compendiumUrl?: string; nextChapter?: Chapter }) {
   const swipe = useRef<SwipeStart | null>(null)
   const termCount = chapter.topics.reduce((n, t) => n + (t.terms?.length ?? 0), 0)
   const termsHref = `#/kap/${chapter.key}/begreper`
@@ -117,6 +117,16 @@ export default function ChapterPage({ chapter, compendiumUrl }: { chapter: Chapt
       )}
       {chapter.topics.length > 0 && <ChapterBadge chapter={chapter} />}
       {chapter.topics.length > 0 && <ChapterRating chapterKey={chapter.key} topics={chapter.topics} />}
+      {nextChapter && (
+        <a className="next-chapter" href={`#/kap/${nextChapter.key}`}>
+          {nextChapter.icon && <img src={nextChapter.icon} alt="" draggable={false} />}
+          <span className="nc-txt">
+            <small>Neste kapittel</small>
+            <strong>{nextChapter.label}{nextChapter.title ? `: ${nextChapter.title}` : ''}</strong>
+          </span>
+          <span className="chev" aria-hidden>›</span>
+        </a>
+      )}
     </div>
   )
 }
