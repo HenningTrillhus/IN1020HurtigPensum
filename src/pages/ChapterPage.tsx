@@ -107,7 +107,7 @@ export default function ChapterPage({ chapter, compendiumUrl, nextChapter }: { c
             return hasPods ? (
               <div key={t.id} className={`${cls} split`} style={style}>
                 <a className="card-main" href={href}>{main}</a>
-                <div className="card-pods"><PodButtons topic={t} /></div>
+                <div className="card-pods"><PodButtons topic={t} banner={del} /></div>
               </div>
             ) : (
               <a key={t.id} className={cls} style={style} href={href}>{main}</a>

@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useLayoutEffect, use
 import type { Podcast, Topic } from './types'
 import { setPodcastPlaying } from './sound'
 import { chapterInfo } from './chapters'
-import { AutoIcon, Back10, CloseIcon, Fwd10, PauseIcon, PlayIcon } from './Icons'
+import { AutoRightIcon, Back10, CloseIcon, Fwd10, PauseIcon, PlayIcon } from './Icons'
 import { SpeedButton, getSpeed, useSpeed } from './speed'
 
 const base = import.meta.env.BASE_URL
@@ -300,7 +300,7 @@ function PodPane({ track, playing, time, duration, ghost, auto, onToggle, onSkip
           type="button" className={`mini-auto${auto ? ' on' : ''}`} tabIndex={ghost ? -1 : 0} onClick={() => onAuto?.()}
           aria-pressed={auto} aria-label="Auto: start neste podkast i kapitlet når denne er ferdig"
         >
-          <AutoIcon /><span>Auto</span>
+          <AutoRightIcon /><span>Auto</span>
         </button>
         <small>{auto ? 'Neste starter av seg selv' : ''}</small>
       </div>

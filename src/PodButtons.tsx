@@ -4,7 +4,7 @@ import { fmtTime, trackFor, usePlayer } from './player'
 import { PauseIcon, PlayIcon } from './Icons'
 
 /** Rad med podkastikoner for et tema. Trykk for å starte, trykk igjen for å pause. */
-export default function PodButtons({ topic, compact = false }: { topic: Topic; compact?: boolean }) {
+export default function PodButtons({ topic, compact = false, banner }: { topic: Topic; compact?: boolean; banner?: string }) {
   const player = usePlayer()
   const list = topic.podcasts ?? []
   if (list.length === 0) return null
@@ -17,7 +17,7 @@ export default function PodButtons({ topic, compact = false }: { topic: Topic; c
         const playing = current && player.playing
         const pct = current && player.duration > 0 ? (player.time / player.duration) * 100 : 0
         return (
-          <div key={p.file} className="pod-item">
+          <div key={p.file} className={`pod-item${!compact ? ' boxed' : ''}${!compact && banner ? ' has-banner' : ''}`} style={banner && !compact ? ({ '--banner': `url(${banner})` } as CSSProperties) : undefined}>
           <button
             className={`pod${current ? ' current' : ''}${playing ? ' playing' : ''}`}
             // Knappene kan ligge inni et kort med lenke; ikke la trykket åpne kortet.
