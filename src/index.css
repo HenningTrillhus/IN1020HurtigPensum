@@ -1184,3 +1184,8 @@ html[data-nav="same"]::view-transition-new(root) { animation-name: pageIn }
 }
 .pod-item.boxed.has-banner::before { opacity: .5; background-position: right center }
 .pod-item.boxed .pod-text { color: var(--txt2, var(--mut)) }
+/* Banneret i podkastboksen starter helt til venstre, uten utfading, og fyller hele boksen. */
+.pod-item.boxed.has-banner::before {
+  background-position: left center; background-size: cover; opacity: .4;
+  -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 100%); mask-image: linear-gradient(90deg, #000 40%, transparent 100%);
+}
