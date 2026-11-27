@@ -21,6 +21,14 @@
       "summary": "LMC har elleve instruksjoner, og det er nok, fordi enkle operasjoner gjentas svært mange ganger."
     }
   ],
+  "podcasts": [
+    {
+      "title": "3.4 Ordren som et tall",
+      "file": "podkast-dame-mann.m4a",
+      "icon": "k3-pod13",
+      "duration": 373
+    }
+  ],
   "terms": [
     {
       "term": "Instruksjon",

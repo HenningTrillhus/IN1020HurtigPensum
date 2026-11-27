@@ -229,81 +229,109 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
 export function MiniPlayer() {
   const { track, playing, time, duration, toggle, seek, skip, close } = usePlayer()
   const start = useRef<{ x: number; y: number; t: number; dir: 'h' | 'v' | null } | null>(null)
-  const [swap, setSwap] = useState<'next' | 'prev' | null>(null)
+  const slide = useRef<HTMLDivElement>(null)
+  const busy = useRef(false)
   if (!track) return null
   const pct = duration > 0 ? Math.min(100, (time / duration) * 100) : 0
   const { prev, next } = neighbours(track)
 
   // Sveip sidelengs på spilleren: mot venstre til neste episode, mot høyre til forrige, men bare om den finnes.
+  // Hele innholdet (ikon, tittel, knapper og spolelinje) følger fingeren, glir ut i sveiperetningen, og den nye glir inn fra motsatt side.
   const allowed = (dx: number) => (dx < 0 ? !!next : !!prev)
-  const row = (e: TouchEvent) => (e.currentTarget as HTMLElement).querySelector('.mini-row') as HTMLElement | null
+  const reset = () => {
+    const el = slide.current
+    if (!el) return
+    el.style.transition = 'transform .2s cubic-bezier(.2,.8,.2,1), opacity .2s ease-out'
+    el.style.transform = ''
+    el.style.opacity = ''
+  }
   const onTouchStart = (e: TouchEvent) => {
-    const skip = (e.target as Element).closest('input[type="range"], .mini-close')
+    const skipEl = (e.target as Element).closest('input[type="range"], .mini-close')
     const t = e.touches[0]
-    start.current = e.touches.length === 1 && !skip ? { x: t.clientX, y: t.clientY, t: Date.now(), dir: null } : null
+    start.current = e.touches.length === 1 && !skipEl && !busy.current ? { x: t.clientX, y: t.clientY, t: Date.now(), dir: null } : null
   }
   const onTouchMove = (e: TouchEvent) => {
     const s = start.current
-    if (!s) return
+    const el = slide.current
+    if (!s || !el) return
     const t = e.touches[0]
     const dx = t.clientX - s.x, dy = t.clientY - s.y
-    if (s.dir === null && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) s.dir = Math.abs(dx) > Math.abs(dy) * 1.5 ? 'h' : 'v'
-    const el = row(e)
-    if (s.dir !== 'h' || !allowed(dx) || !el) return
+    if (s.dir === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) s.dir = Math.abs(dx) > Math.abs(dy) * 1.4 ? 'h' : 'v'
+    if (s.dir !== 'h') return
+    const w = (e.currentTarget as HTMLElement).clientWidth || 360
+    // Finnes det ingen episode den veien, gir spilleren bare litt etter og stopper.
+    const x = allowed(dx) ? dx : dx * 0.15
     el.style.transition = 'none'
-    el.style.transform = `translateX(${dx * 0.6}px)`
-    el.style.opacity = String(Math.max(0.4, 1 - Math.abs(dx) / 420))
+    el.style.transform = `translateX(${x}px)`
+    el.style.opacity = String(Math.max(0.2, 1 - Math.abs(x) / (w * 0.85)))
   }
   const onTouchEnd = (e: TouchEvent) => {
     const s = start.current
     start.current = null
-    const el = row(e)
+    const el = slide.current
     if (!s || !el) return
     const dx = e.changedTouches[0].clientX - s.x, dy = e.changedTouches[0].clientY - s.y
-    const reset = () => { el.style.transition = 'transform .18s ease-out, opacity .18s ease-out'; el.style.transform = ''; el.style.opacity = '' }
-    const done = s.dir === 'h' && Math.abs(dx) >= 60 && Math.abs(dx) >= Math.abs(dy) * 1.8 && Date.now() - s.t <= 900 && allowed(dx)
-    if (!done) { if (el.style.transform) reset(); return }
+    const fast = Date.now() - s.t <= 900
+    const done = s.dir === 'h' && Math.abs(dx) >= 60 && Math.abs(dx) >= Math.abs(dy) * 1.6 && fast && allowed(dx)
     const go = dx < 0 ? next : prev
-    if (!go) { reset(); return }
-    el.style.transition = 'none'
-    el.style.transform = ''
-    el.style.opacity = ''
-    setSwap(dx < 0 ? 'next' : 'prev')
-    window.setTimeout(() => setSwap(null), 320)
-    toggle(go)
+    if (!done || !go) { reset(); return }
+    busy.current = true
+    const w = (e.currentTarget as HTMLElement).clientWidth || 360
+    const out = dx < 0 ? -w : w
+    // 1. Den gamle glir ut i sveiperetningen.
+    el.style.transition = 'transform .18s cubic-bezier(.4,0,1,1), opacity .18s ease-in'
+    el.style.transform = `translateX(${out}px)`
+    el.style.opacity = '0'
+    window.setTimeout(() => {
+      // 2. Bytt episode, og la den nye komme inn fra motsatt side.
+      toggle(go)
+      el.style.transition = 'none'
+      el.style.transform = `translateX(${-out}px)`
+      el.style.opacity = '0'
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        el.style.transition = 'transform .3s cubic-bezier(.2,.8,.2,1), opacity .22s ease-out'
+        el.style.transform = 'translateX(0)'
+        el.style.opacity = '1'
+        window.setTimeout(() => { el.style.transition = ''; el.style.transform = ''; el.style.opacity = ''; busy.current = false }, 320)
+      }))
+    }, 175)
   }
 
   return (
     <div className="mini" role="region" aria-label="Podkastspiller" onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd}
-         onTouchCancel={e => { start.current = null; const el = row(e); if (el) { el.style.transform = ''; el.style.opacity = '' } }}>
+         onTouchCancel={() => { start.current = null; reset() }}>
       <button className="mini-close" onClick={close} aria-label="Lukk spilleren"><CloseIcon /></button>
       {prev && <span className="mini-hint prev" aria-hidden>‹</span>}
       {next && <span className="mini-hint next" aria-hidden>›</span>}
-      <div className={`mini-row${swap ? ` swap-${swap}` : ''}`}>
-        <img className="mini-icon" src={track.iconSrc} alt="" />
-        <div className="mini-text">
-          <strong>{track.title}</strong>
-          <small>{track.subtitle}</small>
+      <div className="mini-clip">
+        <div className="mini-slide" ref={slide}>
+          <div className="mini-row">
+            <img className="mini-icon" src={track.iconSrc} alt="" />
+            <div className="mini-text">
+              <strong>{track.title}</strong>
+              <small>{track.subtitle}</small>
+            </div>
+            <div className="mini-ctrls">
+              <button className="mini-btn" onClick={() => skip(-10)} aria-label="Hopp 10 sekunder tilbake"><Back10 /></button>
+              <button className="mini-btn play" onClick={() => toggle(track)} aria-label={playing ? 'Pause' : 'Spill av'}>
+                {playing ? <PauseIcon /> : <PlayIcon />}
+              </button>
+              <button className="mini-btn" onClick={() => skip(10)} aria-label="Hopp 10 sekunder fram"><Fwd10 /></button>
+            </div>
+          </div>
+          <div className="mini-seek">
+            <span>{fmtTime(time)}</span>
+            <input
+              type="range" min={0} max={duration || 0} step={0.1} value={Math.min(time, duration || 0)}
+              style={{ '--p': `${pct}%` } as CSSProperties}
+              onChange={e => seek(Number(e.target.value))}
+              aria-label="Spol i podkasten"
+              aria-valuetext={`${fmtTime(time)} av ${fmtTime(duration)}`}
+            />
+            <span>{fmtTime(duration)}</span>
+            <SpeedButton className="mini-speed" />
+          </div>
         </div>
-        <div className="mini-ctrls">
-          <button className="mini-btn" onClick={() => skip(-10)} aria-label="Hopp 10 sekunder tilbake"><Back10 /></button>
-          <button className="mini-btn play" onClick={() => toggle(track)} aria-label={playing ? 'Pause' : 'Spill av'}>
-            {playing ? <PauseIcon /> : <PlayIcon />}
-          </button>
-          <button className="mini-btn" onClick={() => skip(10)} aria-label="Hopp 10 sekunder fram"><Fwd10 /></button>
-        </div>
-      </div>
-      <div className="mini-seek">
-        <span>{fmtTime(time)}</span>
-        <input
-          type="range" min={0} max={duration || 0} step={0.1} value={Math.min(time, duration || 0)}
-          style={{ '--p': `${pct}%` } as CSSProperties}
-          onChange={e => seek(Number(e.target.value))}
-          aria-label="Spol i podkasten"
-          aria-valuetext={`${fmtTime(time)} av ${fmtTime(duration)}`}
-        />
-        <span>{fmtTime(duration)}</span>
-        <SpeedButton className="mini-speed" />
       </div>
     </div>
   )

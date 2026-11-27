@@ -10,5 +10,13 @@
       "file": "video1.mp4",
       "summary": "De første «computers» var mennesker som fulgte en liste uten å forstå den, og et program er tall i minnet."
     }
+  ],
+  "podcasts": [
+    {
+      "title": "3.1 Introduksjon",
+      "file": "podkast-dame.m4a",
+      "icon": "k3-pod2",
+      "duration": 107
+    }
   ]
 }

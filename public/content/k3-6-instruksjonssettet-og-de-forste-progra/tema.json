@@ -21,6 +21,14 @@
       "summary": "Les, legg til og lagre tilbake, og tegn er tall: OTC skriver «hei»."
     }
   ],
+  "podcasts": [
+    {
+      "title": "3.6 Instruksjonssettet og de første programmene",
+      "file": "podkast-dame-mann.m4a",
+      "icon": "k3-pod7",
+      "duration": 258
+    }
+  ],
   "terms": [
     {
       "term": "Instruksjonssett",

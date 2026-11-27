@@ -10,5 +10,13 @@
       "file": "video1.mp4",
       "summary": "De ti begrepene i kapitlet, og kontoristen var aldri der: det er kretser som gjør jobben."
     }
+  ],
+  "podcasts": [
+    {
+      "title": "3.10 Oppsummering",
+      "file": "podkast-dame-mann.m4a",
+      "icon": "k3-pod9",
+      "duration": 351
+    }
   ]
 }

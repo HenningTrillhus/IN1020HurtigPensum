@@ -31,6 +31,14 @@
       "summary": "Grensen mellom kode og data håndheves av operativsystemet, og feil adresse ligger under mange sikkerhetshull."
     }
   ],
+  "podcasts": [
+    {
+      "title": "3.9 Adresser, etiketter og data",
+      "file": "podkast-dame-mann.m4a",
+      "icon": "k3-pod10",
+      "duration": 349
+    }
+  ],
   "terms": [
     {
       "term": "Talladresser skalerer ikke",

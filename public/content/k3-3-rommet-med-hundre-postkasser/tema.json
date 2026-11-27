@@ -21,6 +21,14 @@
       "summary": "Kontoristen kan ikke se forskjell på en ordre og en verdi: det avgjøres av hvordan tallet hentes."
     }
   ],
+  "podcasts": [
+    {
+      "title": "3.3 Rommet med hundre postkasser",
+      "file": "podkast-dame-mann.m4a",
+      "icon": "k3-pod8",
+      "duration": 366
+    }
+  ],
   "terms": [
     {
       "term": "Little Man Computer (LMC)",

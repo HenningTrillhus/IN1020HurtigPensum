@@ -26,6 +26,14 @@
       "summary": "If-else er en BRP som hopper forbi else-grenen, og data rett etter HLT gir en feil som bare viser seg for noen inndata."
     }
   ],
+  "podcasts": [
+    {
+      "title": "3.8 Kontrollflyt",
+      "file": "podkast-dame-mann.m4a",
+      "icon": "k3-pod12",
+      "duration": 283
+    }
+  ],
   "terms": [
     {
       "term": "Kontrollflyt",

@@ -16,6 +16,14 @@
       "summary": "Abstraksjonene lekker, sikkerhetshull bor her nede, og resten av faget bygger på dette."
     }
   ],
+  "podcasts": [
+    {
+      "title": "3.2 Fra språk til maskin",
+      "file": "podkast-dame-mann.m4a",
+      "icon": "k3-pod15",
+      "duration": 404
+    }
+  ],
   "terms": [
     {
       "term": "Høynivåspråk",
