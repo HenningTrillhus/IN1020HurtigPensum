@@ -1,6 +1,7 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type TouchEvent } from 'react'
 import type { Podcast, Topic } from './types'
 import { setPodcastPlaying } from './sound'
+import { chapterInfo } from './chapters'
 import { Back10, CloseIcon, Fwd10, PauseIcon, PlayIcon } from './Icons'
 import { SpeedButton, getSpeed, useSpeed } from './speed'
 
@@ -16,6 +17,8 @@ export interface Track {
   subtitle: string
   iconSrc: string
   duration?: number
+  /** Kapittelet episoden hører til, så du kan sveipe til neste og forrige i samme kapittel. */
+  chapter: string
 }
 
 export const trackFor = (topic: Topic, p: Podcast): Track => ({
@@ -25,7 +28,31 @@ export const trackFor = (topic: Topic, p: Podcast): Track => ({
   subtitle: topic.title,
   iconSrc: `${base}podcast-icons/${p.icon}.png`,
   duration: p.duration,
+  chapter: chapterInfo(topic).key,
 })
+
+// Alle episodene, per kapittel og i kapittelets rekkefølge. Brukes til å finne neste og forrige episode.
+let queues = new Map<string, Track[]>()
+export function registerPodcastQueues(topics: Topic[]) {
+  const m = new Map<string, Track[]>()
+  for (const t of topics) {
+    for (const p of t.podcasts ?? []) {
+      const tr = trackFor(t, p)
+      const list = m.get(tr.chapter) ?? []
+      list.push(tr)
+      m.set(tr.chapter, list)
+    }
+  }
+  queues = m
+}
+
+/** Forrige og neste episode i samme kapittel. Mangler en, er den null. */
+export function neighbours(t: Track): { prev: Track | null; next: Track | null } {
+  const list = queues.get(t.chapter) ?? []
+  const i = list.findIndex(x => x.key === t.key)
+  if (i < 0) return { prev: null, next: null }
+  return { prev: list[i - 1] ?? null, next: list[i + 1] ?? null }
+}
 
 export const fmtTime = (s: number) => {
   if (!Number.isFinite(s) || s < 0) s = 0
@@ -201,12 +228,58 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
 /** Fast spiller nederst på skjermen mens en episode er åpen. */
 export function MiniPlayer() {
   const { track, playing, time, duration, toggle, seek, skip, close } = usePlayer()
+  const start = useRef<{ x: number; y: number; t: number; dir: 'h' | 'v' | null } | null>(null)
+  const [swap, setSwap] = useState<'next' | 'prev' | null>(null)
   if (!track) return null
   const pct = duration > 0 ? Math.min(100, (time / duration) * 100) : 0
+  const { prev, next } = neighbours(track)
+
+  // Sveip sidelengs på spilleren: mot venstre til neste episode, mot høyre til forrige, men bare om den finnes.
+  const allowed = (dx: number) => (dx < 0 ? !!next : !!prev)
+  const row = (e: TouchEvent) => (e.currentTarget as HTMLElement).querySelector('.mini-row') as HTMLElement | null
+  const onTouchStart = (e: TouchEvent) => {
+    const skip = (e.target as Element).closest('input[type="range"], .mini-close')
+    const t = e.touches[0]
+    start.current = e.touches.length === 1 && !skip ? { x: t.clientX, y: t.clientY, t: Date.now(), dir: null } : null
+  }
+  const onTouchMove = (e: TouchEvent) => {
+    const s = start.current
+    if (!s) return
+    const t = e.touches[0]
+    const dx = t.clientX - s.x, dy = t.clientY - s.y
+    if (s.dir === null && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) s.dir = Math.abs(dx) > Math.abs(dy) * 1.5 ? 'h' : 'v'
+    const el = row(e)
+    if (s.dir !== 'h' || !allowed(dx) || !el) return
+    el.style.transition = 'none'
+    el.style.transform = `translateX(${dx * 0.6}px)`
+    el.style.opacity = String(Math.max(0.4, 1 - Math.abs(dx) / 420))
+  }
+  const onTouchEnd = (e: TouchEvent) => {
+    const s = start.current
+    start.current = null
+    const el = row(e)
+    if (!s || !el) return
+    const dx = e.changedTouches[0].clientX - s.x, dy = e.changedTouches[0].clientY - s.y
+    const reset = () => { el.style.transition = 'transform .18s ease-out, opacity .18s ease-out'; el.style.transform = ''; el.style.opacity = '' }
+    const done = s.dir === 'h' && Math.abs(dx) >= 60 && Math.abs(dx) >= Math.abs(dy) * 1.8 && Date.now() - s.t <= 900 && allowed(dx)
+    if (!done) { if (el.style.transform) reset(); return }
+    const go = dx < 0 ? next : prev
+    if (!go) { reset(); return }
+    el.style.transition = 'none'
+    el.style.transform = ''
+    el.style.opacity = ''
+    setSwap(dx < 0 ? 'next' : 'prev')
+    window.setTimeout(() => setSwap(null), 320)
+    toggle(go)
+  }
+
   return (
-    <div className="mini" role="region" aria-label="Podkastspiller">
+    <div className="mini" role="region" aria-label="Podkastspiller" onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd}
+         onTouchCancel={e => { start.current = null; const el = row(e); if (el) { el.style.transform = ''; el.style.opacity = '' } }}>
       <button className="mini-close" onClick={close} aria-label="Lukk spilleren"><CloseIcon /></button>
-      <div className="mini-row">
+      {prev && <span className="mini-hint prev" aria-hidden>‹</span>}
+      {next && <span className="mini-hint next" aria-hidden>›</span>}
+      <div className={`mini-row${swap ? ` swap-${swap}` : ''}`}>
         <img className="mini-icon" src={track.iconSrc} alt="" />
         <div className="mini-text">
           <strong>{track.title}</strong>

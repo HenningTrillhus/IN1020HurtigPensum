@@ -31,6 +31,14 @@
       "summary": "Resten er alltid et gyldig siffer, og første rest er enerplassen."
     }
   ],
+  "podcasts": [
+    {
+      "title": "2.4 Konvertering mellom baser",
+      "file": "podkast-dame-mann.m4a",
+      "icon": "k2-pod13",
+      "duration": 380
+    }
+  ],
   "terms": [
     {
       "term": "Fra binært til desimalt",

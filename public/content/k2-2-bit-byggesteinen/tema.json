@@ -21,6 +21,14 @@
       "summary": "01000001 kan være tallet 65, bokstaven A, en mørk rødtone eller en instruksjon. Betydningen ligger aldri i bitene."
     }
   ],
+  "podcasts": [
+    {
+      "title": "2.2 Bit – byggesteinen",
+      "file": "podkast-dame-mann.m4a",
+      "icon": "k2-pod8",
+      "duration": 371
+    }
+  ],
   "terms": [
     {
       "term": "Bit",

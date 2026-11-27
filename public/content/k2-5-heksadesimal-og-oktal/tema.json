@@ -36,6 +36,14 @@
       "summary": "Ett oktalt siffer er tre bit. Det overlever i chmod fordi ni rettighetsbit blir tre siffer."
     }
   ],
+  "podcasts": [
+    {
+      "title": "2.5 Heksadesimal og oktal",
+      "file": "podkast-dame-mann.m4a",
+      "icon": "k2-pod10",
+      "duration": 443
+    }
+  ],
   "terms": [
     {
       "term": "Heksadesimalt",

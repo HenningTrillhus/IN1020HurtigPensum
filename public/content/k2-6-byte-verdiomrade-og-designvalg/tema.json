@@ -36,6 +36,14 @@
       "summary": "Fire bit per siffer kaster bort plass, men gir eksakt desimalregning."
     }
   ],
+  "podcasts": [
+    {
+      "title": "2.6 Byte, verdiområde og designvalg",
+      "file": "podkast-dame-mann.m4a",
+      "icon": "k2-pod9",
+      "duration": 351
+    }
+  ],
   "terms": [
     {
       "term": "Byte",

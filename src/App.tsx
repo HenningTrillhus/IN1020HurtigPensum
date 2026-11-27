@@ -13,7 +13,7 @@ import Feed from './pages/Feed'
 import Terms from './pages/Terms'
 import PodButtons from './PodButtons'
 import type { Exam } from './ExamCountdown'
-import { MiniPlayer, PlayerProvider } from './player'
+import { MiniPlayer, PlayerProvider, registerPodcastQueues } from './player'
 import Wip from './pages/Wip'
 import NotFound from './pages/NotFound'
 import ChapterTerms from './pages/ChapterTerms'
@@ -139,6 +139,8 @@ function AppInner({ onChapters }: { onChapters: (c: Chapter[]) => void }) {
 
   const chapters = useMemo(() => (topics ? buildChapters(topics, empty) : []), [topics, empty])
   useEffect(() => { onChapters(chapters) }, [chapters, onChapters])
+  // Spilleren trenger rekkefølgen på episodene for å sveipe til neste og forrige.
+  useEffect(() => { if (topics) registerPodcastQueues(topics) }, [topics])
 
   // Sidetittel per side, og start øverst ved sidebytte.
   useEffect(() => {

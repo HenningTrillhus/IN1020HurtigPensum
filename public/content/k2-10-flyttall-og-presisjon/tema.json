@@ -66,6 +66,14 @@
       "summary": "Rekkevidde mot presisjon, og bfloat16 som et nytt valg for AI-maskinvare."
     }
   ],
+  "podcasts": [
+    {
+      "title": "2.10 Flyttall og presisjon",
+      "file": "podkast-dame-mann.m4a",
+      "icon": "k2-pod11",
+      "duration": 434
+    }
+  ],
   "terms": [
     {
       "term": "Flyttall",

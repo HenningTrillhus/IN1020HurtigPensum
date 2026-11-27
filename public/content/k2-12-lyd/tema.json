@@ -31,6 +31,14 @@
       "summary": "MP3 fjerner det øret ikke hører, og er et sluttformat, ikke et arbeidsformat."
     }
   ],
+  "podcasts": [
+    {
+      "title": "2.12 Lyd",
+      "file": "podkast-dame-mann.m4a",
+      "icon": "k2-pod14",
+      "duration": 363
+    }
+  ],
   "terms": [
     {
       "term": "Lydbølge",

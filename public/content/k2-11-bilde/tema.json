@@ -41,6 +41,14 @@
       "summary": "Oppskriften i stedet for bildet: skarpt uansett størrelse."
     }
   ],
+  "podcasts": [
+    {
+      "title": "2.11 Bilde",
+      "file": "podkast-dame-mann.m4a",
+      "icon": "k2-pod7",
+      "duration": 399
+    }
+  ],
   "terms": [
     {
       "term": "Piksel",

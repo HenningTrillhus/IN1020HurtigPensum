@@ -26,6 +26,14 @@
       "summary": "1001 kan være 9 eller ett tusen og én. Skriv basen som et lite tall nede til høyre."
     }
   ],
+  "podcasts": [
+    {
+      "title": "2.3 Posisjonssystemer",
+      "file": "podkast-dame-mann.m4a",
+      "icon": "k2-pod5",
+      "duration": 354
+    }
+  ],
   "terms": [
     {
       "term": "Posisjonssystem",

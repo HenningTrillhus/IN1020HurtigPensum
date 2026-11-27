@@ -1136,3 +1136,14 @@ html[data-nav="same"]::view-transition-new(root) { animation-name: pageIn }
 /* Merkene står fritt: ingen ramme eller bakgrunn rundt bildet, bare selve merket. */
 .chapter-badge, .chapter-badge.done, .total-badge, .total-badge.done { border: 0; background: none; border-radius: 0; padding-left: 0; padding-right: 0 }
 .chapter-badge.done img, .total-badge.done img { filter: none }
+
+/* Sveip på podkastbaren: neste og forrige episode i samme kapittel. */
+.mini { touch-action: pan-y }
+.mini-hint { position: absolute; top: 50%; transform: translateY(-50%); font-size: 22px; line-height: 1; color: var(--mut); opacity: .55; pointer-events: none }
+.mini-hint.prev { left: 3px }
+.mini-hint.next { right: 3px }
+.mini-row.swap-next { animation: miniNext .28s var(--ease) both }
+.mini-row.swap-prev { animation: miniPrev .28s var(--ease) both }
+@keyframes miniNext { from { opacity: 0; transform: translateX(32px) } to { opacity: 1; transform: none } }
+@keyframes miniPrev { from { opacity: 0; transform: translateX(-32px) } to { opacity: 1; transform: none } }
+@media (prefers-reduced-motion: reduce) { .mini-row.swap-next, .mini-row.swap-prev { animation: none } }

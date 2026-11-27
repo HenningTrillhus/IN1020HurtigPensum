@@ -66,6 +66,14 @@
       "summary": "«Gjøvik» er seks tegn og sju byte. Tell i tegn for mennesker og i byte for filer."
     }
   ],
+  "podcasts": [
+    {
+      "title": "2.9 Tekst og tegn",
+      "file": "podkast-dame-mann.m4a",
+      "icon": "k2-pod15",
+      "duration": 404
+    }
+  ],
   "terms": [
     {
       "term": "Tegnkode",
