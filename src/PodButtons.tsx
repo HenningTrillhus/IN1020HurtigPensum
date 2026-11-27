@@ -17,8 +17,8 @@ export default function PodButtons({ topic, compact = false }: { topic: Topic; c
         const playing = current && player.playing
         const pct = current && player.duration > 0 ? (player.time / player.duration) * 100 : 0
         return (
+          <div key={p.file} className="pod-item">
           <button
-            key={p.file}
             className={`pod${current ? ' current' : ''}${playing ? ' playing' : ''}`}
             // Knappene kan ligge inni et kort med lenke; ikke la trykket åpne kortet.
             onClick={e => { e.preventDefault(); e.stopPropagation(); player.toggle(track) }}
@@ -34,6 +34,8 @@ export default function PodButtons({ topic, compact = false }: { topic: Topic; c
             </span>
             {p.duration != null && <span className="pod-dur">{fmtTime(p.duration)}</span>}
           </button>
+          {!compact && p.description && <p className="pod-text">{p.description}</p>}
+          </div>
         )
       })}
     </div>

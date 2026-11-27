@@ -26,7 +26,8 @@
       "title": "Slik styrer dekodere og multipleksere prosessoren",
       "file": "podkast-dame-mann.m4a",
       "icon": "k5-pod14",
-      "duration": 1411
+      "duration": 1411,
+      "description": "Dekoderen som gjør opkoden til et styresignal, og multiplekseren som velger blant flere innganger."
     }
   ],
   "terms": [

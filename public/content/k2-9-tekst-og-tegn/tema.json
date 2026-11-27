@@ -71,7 +71,8 @@
       "title": "2.9 Tekst og tegn",
       "file": "podkast-dame-mann.m4a",
       "icon": "k2-pod15",
-      "duration": 404
+      "duration": 404,
+      "description": "Fra ASCII og mojibake til UTF-8"
     }
   ],
   "terms": [

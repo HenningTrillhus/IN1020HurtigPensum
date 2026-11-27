@@ -41,7 +41,8 @@
       "title": "Forenkling av boolske uttrykk",
       "file": "podkast-dame-mann.m4a",
       "icon": "k5-pod11",
-      "duration": 1444
+      "duration": 1444,
+      "description": "Reglene for å gjøre et uttrykk mindre, absorpsjon, De Morgan, og å vite når du er ferdig."
     }
   ],
   "terms": [

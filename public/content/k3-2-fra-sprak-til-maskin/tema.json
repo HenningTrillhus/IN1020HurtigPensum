@@ -21,7 +21,8 @@
       "title": "3.2 Fra språk til maskin",
       "file": "podkast-dame-mann.m4a",
       "icon": "k3-pod15",
-      "duration": 404
+      "duration": 404,
+      "description": "Slik blir Python til maskinkode"
     }
   ],
   "terms": [

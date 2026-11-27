@@ -41,7 +41,8 @@
       "title": "Slik hindrer klokka kaos i prosessoren",
       "file": "podkast-dame-mann.m4a",
       "icon": "k6-pod14",
-      "duration": 983
+      "duration": 983,
+      "description": "Klokkeperiode, frekvens og hvorfor perioden må romme den kritiske veien."
     }
   ],
   "terms": [

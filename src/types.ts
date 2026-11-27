@@ -9,6 +9,8 @@ export interface Podcast {
   icon: string
   /** Lengde i sekunder (vises på knappen). */
   duration?: number
+  /** Én kort setning om podkasten, vist ved siden av ikonet. */
+  description?: string
 }
 
 /** Et fagbegrep brukt i delkapittelet, med forklaring. */
