@@ -52,11 +52,11 @@
       "def": "Et bit i en datamaskin er ikke en ting, men en tilstand: en spenning som må holdes oppe et sted i kretsen, og som faller hvis du slipper den. Derfor må en datamaskin ha strøm, mens en bok ikke trenger strøm for å lagre tekst."
     },
     {
-      "term": "VDD",
+      "term": "Forsyningsspenning (VDD)",
       "def": "Det høye punktet i kretsen og stedet strømmen kommer inn (forsyningsspenningen). VDD er logisk 1 og ligger rundt 0,8 volt i en moderne prosessor. Navnet kommer av «drain supply voltage», men i boka er det bare et navn på toppen."
     },
     {
-      "term": "GND (jord)",
+      "term": "Jord (GND)",
       "def": "Det lave punktet i kretsen, kort for ground. Det er 0 volt og referansen alt annet måles mot, og det er logisk 0. Jord er et sted så stort at det ikke merkes om du heller litt ladning i det, og derfor fungerer det som en stabil nullstrek."
     },
     {

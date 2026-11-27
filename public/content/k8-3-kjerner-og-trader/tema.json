@@ -38,7 +38,7 @@
       "def": "Et program som kjører. En prosess kan ha flere tråder."
     },
     {
-      "term": "SMT (simultan flertråding)",
+      "term": "Simultan flertråding (SMT)",
       "def": "To tråder deler én kjerne, som to gryter og én sleiv. Gevinsten er typisk 10 til 30 prosent, ikke det dobbelte."
     },
     {

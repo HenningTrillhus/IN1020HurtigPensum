@@ -2,7 +2,7 @@
   "id": "k4-2-to-ord-for-den-samme-maskinen",
   "chapter": "Kapittel 4 – Arkitektur og ALU",
   "title": "4.2 To ord for den samme maskinen",
-  "description": "",
+  "description": "Hva en maskin kan gjøre (ISA) mot hvordan den gjør det (mikroarkitektur).",
   "icon": "icon.png",
   "videos": [
     {
@@ -13,7 +13,7 @@
   ],
   "terms": [
     {
-      "term": "ISA (instruksjonssettarkitektur)",
+      "term": "Instruksjonssettarkitektur (ISA)",
       "def": "Svaret på hva en maskin kan gjøre: hvilke ordrer den forstår, hvor mange registre den har og hvordan en ordre er bygd opp. Den er avtalen mellom programvaren og maskinvaren."
     },
     {
@@ -33,11 +33,11 @@
       "def": "En ny prosessorgenerasjon er som regel en ny mikroarkitektur på en gammel ISA. Den er raskere og bruker mindre strøm, men forstår de samme ordrene, så programvaren overlever."
     },
     {
-      "term": "RISC",
+      "term": "Reduced Instruction Set Computer (RISC)",
       "def": "Reduced Instruction Set Computer: få, enkle instruksjoner av samme lengde. ARM og MIPS er RISC."
     },
     {
-      "term": "CISC",
+      "term": "Complex Instruction Set Computer (CISC)",
       "def": "Ikke i kompendiet, men nyttig å kunne: Complex Instruction Set Computer: mange og mer kompliserte instruksjoner av ulik lengde. x86, som PC-er lenge har brukt, er CISC."
     },
     {

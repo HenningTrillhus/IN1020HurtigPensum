@@ -2,7 +2,7 @@
   "id": "k4-9-kontrollenheten-og-datastien",
   "chapter": "Kapittel 4 – Arkitektur og ALU",
   "title": "4.9 Kontrollenheten og datastien",
-  "description": "",
+  "description": "Kontrollenheten, datastien og hvordan LDA 42 utføres steg for steg.",
   "icon": "icon.png",
   "videos": [
     {
@@ -75,6 +75,10 @@
     {
       "term": "Startadresse",
       "def": "Ved oppstart står programtelleren på en fast adresse, bygd inn i maskinvaren. Der ligger et lite program i et minne som ikke glemmer, som sjekker maskinvaren og laster inn operativsystemet."
+    },
+    {
+      "term": "Megahertz (MHz)",
+      "def": "En million klokketikk i sekundet. Tidlige hjemmedatamaskiner gikk på noen få MHz, i dag regner vi i GHz."
     }
   ]
 }

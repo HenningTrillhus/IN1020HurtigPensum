@@ -2,7 +2,7 @@
   "id": "k4-8-flaggene",
   "chapter": "Kapittel 4 – Arkitektur og ALU",
   "title": "4.8 Flaggene",
-  "description": "",
+  "description": "Flaggene Z, N, C og V, og hvorfor mente og overflyt ikke er det samme.",
   "icon": "icon.png",
   "videos": [
     {

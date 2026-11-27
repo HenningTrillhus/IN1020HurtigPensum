@@ -60,7 +60,7 @@
       "def": "I de få pikosekundene inngangen er på vei fra 0 til 1 eller omvendt, er begge transistorene så vidt ledende samtidig. Da renner det en liten, rak strøm fra forsyningen til jord. Den varer kort, men kommer hver gang, og er en av grunnene til at det koster å skifte."
     },
     {
-      "term": "CMOS",
+      "term": "Complementary MOS (CMOS)",
       "def": "Complementary MOS. De to transistortypene, nMOS og pMOS, utfyller hverandre, og det er det «complementary» betyr. Det er teknologien praktisk talt all digital elektronikk er bygget i."
     }
   ]

@@ -40,15 +40,15 @@
       "def": "Adressen til en maskin i et nettverk."
     },
     {
-      "term": "NAT",
+      "term": "Network Address Translation (NAT)",
       "def": "Lar mange enheter på hjemmenettet dele én offentlig IP-adresse."
     },
     {
-      "term": "DHCP",
+      "term": "Dynamic Host Configuration Protocol (DHCP)",
       "def": "Deler automatisk ut IP-adresser til enheter som kobler seg på."
     },
     {
-      "term": "DNS",
+      "term": "Domain Name System (DNS)",
       "def": "Oversetter navn som uio.no til IP-adresser."
     },
     {
@@ -56,7 +56,7 @@
       "def": "Trådløst nettverk mellom enheten og ruteren."
     },
     {
-      "term": "ARP",
+      "term": "Address Resolution Protocol (ARP)",
       "def": "Address Resolution Protocol: kobler nettverks- og linklaget, så en IP-adresse kan oversettes til MAC-adressen til maskinen."
     },
     {
@@ -72,8 +72,12 @@
       "def": "Ruteren som maskinene sender pakker til når mottakeren er utenfor det lokale nettverket."
     },
     {
-      "term": "BGP",
+      "term": "Border Gateway Protocol (BGP)",
       "def": "Border Gateway Protocol: rutingprotokollen som brukes mellom ISP-er."
+    },
+    {
+      "term": "Secure Shell (SSH)",
+      "def": "Protokoll for å logge trygt inn på en annen maskin over nettet. Bruker port 22."
     }
   ]
 }

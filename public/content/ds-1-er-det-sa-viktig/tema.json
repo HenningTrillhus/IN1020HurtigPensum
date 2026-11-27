@@ -46,8 +46,12 @@
       "def": "Hvor sannsynlig det er at noe går galt, og hvor stor skaden blir hvis det gjør det."
     },
     {
-      "term": "NSM (Nasjonal sikkerhetsmyndighet)",
+      "term": "Nasjonal sikkerhetsmyndighet (NSM)",
       "def": "Norsk myndighet for forebyggende sikkerhet."
+    },
+    {
+      "term": "Konfidensialitet, integritet og tilgjengelighet (KIT)",
+      "def": "De tre sikkerhetsmålene: bare de som skal, får se informasjonen, den endres ikke uten tillatelse, og den kan brukes når den trengs. Personvern kommer i tillegg (KIT pluss P)."
     }
   ]
 }

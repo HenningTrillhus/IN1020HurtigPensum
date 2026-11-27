@@ -2,7 +2,7 @@
   "id": "k4-4-registrene",
   "chapter": "Kapittel 4 – Arkitektur og ALU",
   "title": "4.4 Registrene",
-  "description": "",
+  "description": "Hva et register er, hvilke vi har, og hvorfor maskinen trenger dem.",
   "icon": "icon.png",
   "videos": [
     {
@@ -63,15 +63,15 @@
       "def": "Arbeidet en kompilator gjør med å bestemme hvilke variabler som skal bo i et register. Variabler programmet rører ofte, særlig inne i en løkke, gir mest igjen."
     },
     {
-      "term": "PC (program counter)",
+      "term": "Program counter (PC)",
       "def": "Registeret som holder adressen til neste instruksjon."
     },
     {
-      "term": "IR (instruction register)",
+      "term": "Instruction register (IR)",
       "def": "Registeret som holder instruksjonen som utføres nå."
     },
     {
-      "term": "ACC (akkumulator)",
+      "term": "Akkumulator (ACC)",
       "def": "Registeret som holder mellomresultater fra ALU-en."
     }
   ]

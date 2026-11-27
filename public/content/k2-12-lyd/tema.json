@@ -2,7 +2,7 @@
   "id": "k2-12-lyd",
   "chapter": "Kapittel 2 – Digital representasjon",
   "title": "2.12 Lyd",
-  "description": "",
+  "description": "Sampling og kvantisering av lyd, Nyquist, CD-standarden og komprimering.",
   "icon": "icon.png",
   "videos": [
     {
@@ -81,11 +81,11 @@
       "def": "Lagrer endringen fra forrige verdi i stedet for hele verdien. Et lite tall tar få bit, men du må vite hvor du starter."
     },
     {
-      "term": "FLAC",
+      "term": "Free Lossless Audio Codec (FLAC)",
       "def": "Tapsfri lydkomprimering. Utnytter likhet mellom kanalene og mellom nabomålinger."
     },
     {
-      "term": "MP3 og AAC",
+      "term": "MPEG-1 Layer 3 og Advanced Audio Coding (MP3 og AAC)",
       "def": "Lydformater med tap som kaster det vi ikke hører, som toner under 20 Hz eller over 20 000 Hz."
     }
   ]

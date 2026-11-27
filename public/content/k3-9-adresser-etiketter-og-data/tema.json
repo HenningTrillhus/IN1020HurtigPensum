@@ -2,7 +2,7 @@
   "id": "k3-9-adresser-etiketter-og-data",
   "chapter": "Kapittel 3 – Instruksjoner",
   "title": "3.9 Adresser, etiketter og data",
-  "description": "",
+  "description": "Etiketter, DAT og selvmodifiserende kode, og hva som skjer når data havner på feil sted.",
   "icon": "icon.png",
   "videos": [
     {
@@ -53,7 +53,7 @@
       "def": "En variabel i Python er et navn på en verdi som kan flytte seg. En etikett er et navn på en adresse, og adressen ligger fast. Det er stedet som har navn, ikke innholdet."
     },
     {
-      "term": "DAT",
+      "term": "Datapostkasse (DAT)",
       "def": "Ikke en instruksjon, maskinen har ingen opkode for den. Det er en beskjed til assembleren: sett av en postkasse her, og legg eventuelt et starttall i den."
     },
     {

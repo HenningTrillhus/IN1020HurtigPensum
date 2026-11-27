@@ -46,7 +46,7 @@
       "def": "Tabellen som oversetter virtuelle adresser til fysiske. Hvert program har sin egen."
     },
     {
-      "term": "TLB",
+      "term": "Translation lookaside buffer (TLB)",
       "def": "Liten, rask hurtigbuffer for adresseoversettelser, så ikke hver oppslag må inn i sidetabellen."
     },
     {
@@ -58,19 +58,19 @@
       "def": "Adressen et program bruker. To programmer kan begge si kasse 42 og havne i hvert sitt rom."
     },
     {
-      "term": "DMA (direct memory access)",
+      "term": "Direct memory access (DMA)",
       "def": "Maskinvare som flytter data mellom en enhet og minnet uten at prosessoren kopierer hver byte. Prosessoren setter opp overføringen og får et avbrudd når den er ferdig."
     },
     {
-      "term": "IRQ (interrupt request)",
+      "term": "Interrupt request (IRQ)",
       "def": "Signalet en enhet sender for å be om oppmerksomhet. Hver enhet har et nummer, så prosessoren vet hvilken rutine som skal kjøre."
     },
     {
-      "term": "ISR (interrupt service routine)",
+      "term": "Interrupt service routine (ISR)",
       "def": "Engelsk forkortelse for avbruddsrutinen: koden som kjører når et avbrudd kommer."
     },
     {
-      "term": "MMU (memory management unit)",
+      "term": "Memory management unit (MMU)",
       "def": "Maskinvaren som oversetter virtuelle adresser til fysiske, ved hjelp av sidetabellen og TLB-en. Den sjekker også at programmet har lov til å bruke adressen."
     },
     {

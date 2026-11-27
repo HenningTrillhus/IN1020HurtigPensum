@@ -2,7 +2,7 @@
   "id": "k3-5-hent-og-utfor",
   "chapter": "Kapittel 3 – Instruksjoner",
   "title": "3.5 Hent og utfør",
-  "description": "",
+  "description": "Hent-utfør-syklusen, de fire registrene og hvorfor programtelleren peker på neste instruksjon.",
   "icon": "icon.png",
   "videos": [
     {
@@ -72,15 +72,15 @@
       "def": "Steg 1 henter et tall, og steg 3 gjør det tallet sier. Ingen steg sjekker om tallet var ment som en ordre. Legger du data der neste ordre hentes, blir dataene utført."
     },
     {
-      "term": "PC (program counter)",
+      "term": "Program counter (PC)",
       "def": "Engelsk navn på programtelleren, registeret som peker på neste instruksjon."
     },
     {
-      "term": "IR (instruction register)",
+      "term": "Instruction register (IR)",
       "def": "Engelsk navn på instruksjonsregisteret: det som holder instruksjonen som utføres akkurat nå."
     },
     {
-      "term": "ACC (akkumulator)",
+      "term": "Akkumulator (ACC)",
       "def": "Registeret som holder mellomresultatet. Nesten all regning i LMC går via det."
     }
   ]

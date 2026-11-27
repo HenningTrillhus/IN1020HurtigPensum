@@ -56,7 +56,7 @@
       "def": "Flytter bit mellom to maskiner som er direkte koblet sammen."
     },
     {
-      "term": "TCP og UDP",
+      "term": "Transmission Control Protocol og User Datagram Protocol (TCP og UDP)",
       "def": "TCP gir pålitelig levering i riktig rekkefølge. UDP er raskere, men gir ingen garanti."
     },
     {
@@ -68,7 +68,7 @@
       "def": "Lagdelingsmodellen Internett faktisk bruker, med fem lag: fysisk, link, nettverk, transport og applikasjon."
     },
     {
-      "term": "MAC (Medium Access Control)",
+      "term": "Medium Access Control (MAC)",
       "def": "Del av linklaget som sørger for rettferdig tilgang til et delt medium."
     },
     {
@@ -94,6 +94,10 @@
     {
       "term": "QUIC",
       "def": "Transportprotokoll designet av Google for HTTP. Bruker UDP som transport, men legger til det som mangler."
+    },
+    {
+      "term": "Internet Protocol (IP)",
+      "def": "Protokollen på nettverkslaget som gir hver maskin en adresse og sender pakkene videre fra ruter til ruter. Den er den smale midten i timeglass-modellen."
     }
   ]
 }

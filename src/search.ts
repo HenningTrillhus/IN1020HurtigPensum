@@ -12,8 +12,11 @@ export function score(term: string, def: string, ws: string[]): number {
   if (!all(t + ' ' + d)) return -1
   // Forkortelser som «LDA (load)»: sammenlign også med det som står før parentesen.
   const head = t.replace(/\s*\(.*$/, '')
-  if (t === n || head === n) return 100
+  // Forkortelsen står i parentes bak navnet: «Aritmetisk-logisk enhet (ALU)». Treffer du den helt eksakt, kommer begrepet øverst.
+  const abbr = /\(([^()]+)\)\s*$/.exec(t)?.[1]
+  if (t === n || head === n || abbr === n) return 100
   if (t.startsWith(n)) return 80
+  if (abbr && abbr.startsWith(n)) return 70
   if (t.split(/[^a-z0-9]+/).some(x => x.startsWith(n))) return 60
   if (t.includes(n)) return 45
   if (all(t)) return 30

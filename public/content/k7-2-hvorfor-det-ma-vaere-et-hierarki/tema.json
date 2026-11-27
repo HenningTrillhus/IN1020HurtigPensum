@@ -57,7 +57,7 @@
       "def": "Et signal beveger seg ikke øyeblikkelig: ledningen har kapasitans som må fylles, og jo lengre ledning, jo lengre tid. Et register ligger noen mikrometer fra regneenheten, L3 på den andre siden av brikka og RAM noen centimeter unna. Også stort betyr tregt: et minne med mange adresser trenger en større dekoder med flere porter på den kritiske veien, og lengre ledninger."
     },
     {
-      "term": "SRAM og DRAM",
+      "term": "Statisk og dynamisk RAM (SRAM og DRAM)",
       "def": "SRAM brukes i cache: hvert bit holdes av seks transistorer så lenge det er strøm. DRAM brukes i RAM: hvert bit er én transistor og en liten kondensator (et lekkende badekar) som må friskes opp tusenvis av ganger i sekundet, derav «dynamisk», og derfor er den tregere. DRAM-cellen er mye mindre, og SRAM tar ti til tjue ganger så stor plass per bit."
     },
     {
@@ -77,15 +77,15 @@
       "def": "Den gjennomsnittlige tiden en tilgang tar når du regner treff og bom sammen. Med treff på 1 ns og bom på 100 ns: ved 90 prosent treff er den 0,9 + 10 = 10,9 ns, og ved 99 prosent er den 0,99 + 1 = 1,99 ns. Bommene dominerer: én bom koster mer enn alle ni treffene til sammen, så ni prosentpoeng bedre treffrate gir over fem ganger raskere tilgang."
     },
     {
-      "term": "RAM",
+      "term": "Arbeidsminne (RAM)",
       "def": "Hovedminnet, lagt utenfor prosessorbrikken. Rundt 240 klokkesykluser unna, og bygget av DRAM."
     },
     {
-      "term": "SSD",
+      "term": "Solid state drive (SSD)",
       "def": "Lagring uten bevegelige deler. Rundt 50 mikrosekunder å hente fra, altså ca. 150 000 sykluser."
     },
     {
-      "term": "HDD (harddisk)",
+      "term": "Harddisk (HDD)",
       "def": "Lagring med roterende plater. Rundt 8 millisekunder å hente fra, ca. 24 millioner sykluser."
     }
   ]

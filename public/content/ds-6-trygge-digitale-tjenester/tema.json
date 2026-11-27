@@ -32,7 +32,7 @@
   ],
   "terms": [
     {
-      "term": "HTTPS",
+      "term": "HTTP Secure (HTTPS)",
       "def": "HTTP med kryptering. Beskytter trafikken mellom nettleser og tjener."
     },
     {
@@ -48,7 +48,7 @@
       "def": "Retten til å bestemme over egne opplysninger. I Europa er den regulert av GDPR."
     },
     {
-      "term": "GDPR",
+      "term": "Personvernforordningen (GDPR)",
       "def": "EUs personvernforordning. Gir deg rettigheter over hvordan opplysninger om deg brukes."
     },
     {
@@ -56,7 +56,7 @@
       "def": "Angriperen lurer inn egen databasekode i et skjemafelt, så databasen gjør noe den ikke skulle."
     },
     {
-      "term": "XSS (cross-site scripting)",
+      "term": "Cross-site scripting (XSS)",
       "def": "Angriperen får et skadelig skript til å kjøre i en annens nettleser, via en nettside som stoler på inndata."
     },
     {

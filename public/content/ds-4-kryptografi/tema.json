@@ -65,11 +65,11 @@
       "def": "Et dokument som knytter en offentlig nøkkel til en identitet, utstedt av en pålitelig tredjepart."
     },
     {
-      "term": "AES",
+      "term": "Advanced Encryption Standard (AES)",
       "def": "Mye brukt symmetrisk blokkchiffer som krypterer i blokker på 128 bit."
     },
     {
-      "term": "PKI",
+      "term": "Offentlig-nøkkel-infrastruktur (PKI)",
       "def": "Public Key Infrastructure: rammeverk for utstedelse, administrasjon og bruk av digitale sertifikater med offentlige nøkler."
     },
     {

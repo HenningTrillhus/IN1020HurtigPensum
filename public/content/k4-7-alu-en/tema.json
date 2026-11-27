@@ -2,7 +2,7 @@
   "id": "k4-7-alu-en",
   "chapter": "Kapittel 4 – Arkitektur og ALU",
   "title": "4.7 ALU-en",
-  "description": "",
+  "description": "ALU-en med tre inn og to ut, og hva den kan regne.",
   "icon": "icon.png",
   "videos": [
     {
@@ -23,7 +23,7 @@
   ],
   "terms": [
     {
-      "term": "ALU (aritmetisk-logisk enhet)",
+      "term": "Aritmetisk-logisk enhet (ALU)",
       "def": "Stedet der to tall blir til ett. Den tegnes tradisjonelt som en bred V. I LMC var den kalkulatoren på pulten."
     },
     {

@@ -90,11 +90,11 @@
       "def": "Pipelinetrinnene: Instruction Fetch (hent), Instruction Decode (tyd), Execute (utfør), Memory (minnetilgang) og Write Back (skriv tilbake). Forkortelsene er engelske og beholdes."
     },
     {
-      "term": "IPC (instruksjoner per syklus)",
+      "term": "Instruksjoner per syklus (IPC)",
       "def": "Ikke i kompendiet, men nyttig å kunne: Hvor mange instruksjoner prosessoren fullfører per klokkeslag. En perfekt pipeline går mot 1, en superskalar maskin over 1."
     },
     {
-      "term": "NOP / boble",
+      "term": "Ingen operasjon (NOP) / boble",
       "def": "Et trinn der ingenting nyttig skjer, fordi instruksjonen må vente. Bobler gjør at pipelinen går saktere enn idealet."
     }
   ]

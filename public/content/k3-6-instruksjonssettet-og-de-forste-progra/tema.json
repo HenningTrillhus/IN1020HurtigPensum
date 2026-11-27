@@ -2,7 +2,7 @@
   "id": "k3-6-instruksjonssettet-og-de-forste-progra",
   "chapter": "Kapittel 3 – Instruksjoner",
   "title": "3.6 Instruksjonssettet og de første programmene",
-  "description": "",
+  "description": "Hele instruksjonssettet og de første programmene: addisjon, postkasse 99 og tekst.",
   "icon": "icon.png",
   "videos": [
     {
@@ -51,7 +51,7 @@
       "def": "INP leser et tall fra innkurven. OUT skriver akkumulatoren til utkurven. OTC skriver den som ett ASCII-tegn."
     },
     {
-      "term": "HLT",
+      "term": "Stopp (HLT)",
       "def": "Stopper kjøringen. Å glemme HLT på slutten er den vanligste feilen: kontoristen fortsetter inn i dataene og utfører dem."
     },
     {
@@ -67,39 +67,39 @@
       "def": "Tallet 104 er både bokstaven h i ASCII og ordren «legg til det som ligger i 04». Ingenting i tallet avgjør hvilken av delene det er."
     },
     {
-      "term": "LDA (load)",
+      "term": "Load (LDA)",
       "def": "5xx. Henter verdien i postkasse xx til akkumulatoren."
     },
     {
-      "term": "STA (store)",
+      "term": "Store (STA)",
       "def": "3xx. Lagrer akkumulatoren i postkasse xx."
     },
     {
-      "term": "ADD",
+      "term": "Legg til (ADD)",
       "def": "1xx. Legger verdien i postkasse xx til akkumulatoren."
     },
     {
-      "term": "SUB",
+      "term": "Trekk fra (SUB)",
       "def": "2xx. Trekker verdien i postkasse xx fra akkumulatoren."
     },
     {
-      "term": "INP (input)",
+      "term": "Input (INP)",
       "def": "901. Leser et tall fra innkurven inn i akkumulatoren. Har ingen adressedel: 01 utvider bare opkoden."
     },
     {
-      "term": "OUT (output)",
+      "term": "Output (OUT)",
       "def": "902. Skriver akkumulatoren til utkurven. Ingen postkasse er innom."
     },
     {
-      "term": "OTC (output character)",
+      "term": "Output character (OTC)",
       "def": "922. Skriver akkumulatoren som ett ASCII-tegn. Tallet 104 blir for eksempel til bokstaven h."
     },
     {
-      "term": "HLT (halt)",
+      "term": "Halt (HLT)",
       "def": "0xx. Stopper kjøringen. Glemmer du den, fortsetter kontoristen inn i dataene og utfører dem som instruksjoner."
     },
     {
-      "term": "DAT (data)",
+      "term": "Data (DAT)",
       "def": "Ikke en ordre, men en beskjed til assembleren om å sette av en postkasse til data."
     },
     {

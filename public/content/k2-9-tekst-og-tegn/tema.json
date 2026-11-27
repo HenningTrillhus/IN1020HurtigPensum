@@ -2,7 +2,7 @@
   "id": "k2-9-tekst-og-tegn",
   "chapter": "Kapittel 2 – Digital representasjon",
   "title": "2.9 Tekst og tegn",
-  "description": "",
+  "description": "Fra ASCII og mojibake til Unicode og UTF-8, og hvorfor tegn ikke er byte.",
   "icon": "icon.png",
   "videos": [
     {
@@ -80,7 +80,7 @@
       "def": "En tabell som gir hvert tegn et nummer. Teksten lagres som en rekke tall."
     },
     {
-      "term": "ASCII",
+      "term": "American Standard Code for Information Interchange (ASCII)",
       "def": "Den gamle standarden med 128 tegn og 7 bit. Dekker engelsk alfabet, sifre og kontrolltegn, men ingen æ, ø og å."
     },
     {
@@ -92,7 +92,7 @@
       "def": "Nummeret til ett tegn i Unicode, skrevet U+0041 for A. Et kodepunkt er ikke det samme som bytene det lagres som."
     },
     {
-      "term": "UTF-8",
+      "term": "Unicode Transformation Format, 8 bit (UTF-8)",
       "def": "Måten å lagre Unicode på som de fleste bruker. Hvert tegn tar 1 til 4 byte, og engelsk tekst tar like mye plass som i ASCII."
     },
     {
@@ -112,7 +112,7 @@
       "def": "Utvidelse av ASCII som bruker det åttende bitet, så det blir 256 plasser. De første 128 er identiske med ASCII, og de neste rommer vesteuropeiske tegn som æ, ø og å."
     },
     {
-      "term": "CR og LF",
+      "term": "Vognretur og linjeskift (CR og LF)",
       "def": "Ikke i kompendiet, men nyttig å kunne: CR (carriage return) flytter til starten av linja, og LF (line feed) går ned en linje. Windows bruker begge to som linjeskift, Linux og macOS bare LF."
     }
   ]

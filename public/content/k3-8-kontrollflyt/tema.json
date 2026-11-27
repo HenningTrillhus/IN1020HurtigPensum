@@ -2,7 +2,7 @@
   "id": "k3-8-kontrollflyt",
   "chapter": "Kapittel 3 – Instruksjoner",
   "title": "3.8 Kontrollflyt",
-  "description": "",
+  "description": "BRA, BRZ og BRP: hopp, løkker og valg, og hvorfor null er positivt.",
   "icon": "icon.png",
   "videos": [
     {
@@ -40,15 +40,15 @@
       "def": "Muligheten til å velge. Den er bygd av én ting: å kunne sette programtelleren til hva som helst. En maskin som bare kan kjøre rett fram, er en kalkulator."
     },
     {
-      "term": "BRA (ubetinget hopp)",
+      "term": "Ubetinget hopp (BRA)",
       "def": "Setter telleren til xx, alltid. Brukt alene i en løkke gir det en løkke som aldri stopper."
     },
     {
-      "term": "BRZ",
+      "term": "Hopp hvis null (BRZ)",
       "def": "Setter telleren til xx hvis akkumulatoren er null. Ellers skjer ingenting."
     },
     {
-      "term": "BRP",
+      "term": "Hopp hvis positiv eller null (BRP)",
       "def": "Setter telleren til xx hvis akkumulatoren er null eller positiv. Null regnes som positivt, og det er en klassisk felle."
     },
     {

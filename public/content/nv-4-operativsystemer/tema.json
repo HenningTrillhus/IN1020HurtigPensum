@@ -56,11 +56,11 @@
       "def": "Å la flere operativsystemer kjøre på samme maskin, hver i sin egen avgrensede verden."
     },
     {
-      "term": "API",
+      "term": "Application programming interface (API)",
       "def": "Application Programming Interface: kommandoene et program bruker for å be operativsystemet om noe, for eksempel å lagre data."
     },
     {
-      "term": "GUI",
+      "term": "Grafisk brukergrensesnitt (GUI)",
       "def": "Graphical User Interface: vinduer, ikoner, menyer og pekere."
     },
     {
@@ -70,6 +70,14 @@
     {
       "term": "UNIX",
       "def": "Operativsystemfamilie som Linux og macOS stammer fra eller ligner på."
+    },
+    {
+      "term": "Operativsystem (OS)",
+      "def": "Programmene som er mellomledd mellom maskinvaren og brukerne, og fordeler tid og plass på ressursene."
+    },
+    {
+      "term": "Inn og ut (I/O)",
+      "def": "Alt som flytter data inn og ut av maskinen, som tastatur, skjerm, disk og nettverk. Operativsystemet styrer enhetene med drivere."
     }
   ]
 }

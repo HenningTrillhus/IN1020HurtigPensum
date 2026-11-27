@@ -2,7 +2,7 @@
   "id": "k2-11-bilde",
   "chapter": "Kapittel 2 – Digital representasjon",
   "title": "2.11 Bilde",
-  "description": "",
+  "description": "Piksler og farger, hva et bilde koster i plass, og komprimering med og uten tap.",
   "icon": "icon.png",
   "videos": [
     {
@@ -55,11 +55,11 @@
       "def": "Ett bildepunkt, fra engelsk picture element. Et bilde er et rutenett av piksler."
     },
     {
-      "term": "RGB",
+      "term": "Rød, grønn og blå (RGB)",
       "def": "Fargemodellen skjermer bruker: rød, grønn og blå lys som legges sammen. Alle tre på full styrke gir hvitt."
     },
     {
-      "term": "CMYK",
+      "term": "Cyan, magenta, gul og svart (CMYK)",
       "def": "Fargemodellen for trykk: cyan, magenta, gult og svart. Blekk trekker fra lys, mens skjermen legger til."
     },
     {
@@ -95,7 +95,7 @@
       "def": "Kaster informasjon øyet knapt merker. JPEG gjør det og gir mye mindre filer."
     },
     {
-      "term": "JPEG",
+      "term": "Joint Photographic Experts Group (JPEG)",
       "def": "Format for fotografier. Deler bildet i blokker og kaster de raskeste fargevariasjonene."
     },
     {
@@ -111,11 +111,11 @@
       "def": "Lagrer oppskriften på å tegne bildet, ikke pikslene. Skarpt uansett størrelse, men passer bare for logoer, ikoner og diagrammer."
     },
     {
-      "term": "PNG",
+      "term": "Portable Network Graphics (PNG)",
       "def": "Bildeformat med tapsfri komprimering: bildet kan gjenskapes bit for bit. Virker godt når nabopiksler ofte er like, og dårlig på bilder med tilfeldig støy."
     },
     {
-      "term": "GIF",
+      "term": "Graphics Interchange Format (GIF)",
       "def": "Gammelt, tapsfritt bildeformat med bare 256 farger, kjent for korte animasjoner."
     }
   ]

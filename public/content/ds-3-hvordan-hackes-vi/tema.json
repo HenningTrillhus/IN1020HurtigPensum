@@ -62,7 +62,7 @@
       "def": "Å prøve alle mulige passord til ett virker."
     },
     {
-      "term": "DDoS",
+      "term": "Distributed denial of service (DDoS)",
       "def": "Å oversvømme en tjeneste med trafikk fra mange maskiner så den blir utilgjengelig."
     },
     {
@@ -70,7 +70,7 @@
       "def": "En sårbarhet som angriperen kjenner, men som utvikleren ikke har rukket å rette."
     },
     {
-      "term": "C2 (command and control)",
+      "term": "Command and control (C2)",
       "def": "Server angriperen bruker til å styre en infisert maskin, og som skadevaren kontakter for nye kommandoer."
     },
     {
@@ -78,7 +78,7 @@
       "def": "Angriperen får et skadelig nettsted til å dukke høyt opp i søk, så ofre klikker og laster ned skadevare."
     },
     {
-      "term": "CVE",
+      "term": "Common Vulnerabilities and Exposures (CVE)",
       "def": "Common Vulnerabilities and Exposures: en felles katalog med id-er på kjente sårbarheter, som CVE-2026-31431."
     },
     {

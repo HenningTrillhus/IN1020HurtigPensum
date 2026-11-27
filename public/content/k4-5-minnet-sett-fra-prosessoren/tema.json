@@ -2,7 +2,7 @@
   "id": "k4-5-minnet-sett-fra-prosessoren",
   "chapter": "Kapittel 4 – Arkitektur og ALU",
   "title": "4.5 Minnet sett fra prosessoren",
-  "description": "",
+  "description": "MAR og MDR, hvordan minnet leses og skrives, og hvorfor 32 bit stoppet på fire gigabyte.",
   "icon": "icon.png",
   "videos": [
     {
@@ -23,11 +23,11 @@
   ],
   "terms": [
     {
-      "term": "MAR (minneadresseregisteret)",
+      "term": "Minneadresseregisteret (MAR)",
       "def": "Holder adressen minnet skal slå opp. En ekte maskin bruker det to ganger i ordrer som rører minnet: først for å hente selve ordren, så for å hente det ordren peker på."
     },
     {
-      "term": "MDR (minnedataregisteret)",
+      "term": "Minnedataregisteret (MDR)",
       "def": "Holder verdien som er på vei inn eller ut av minnet. Det går begge veier: ved skriving fra et register ut i minnet, ved lesing fra minnet videre til et register."
     },
     {

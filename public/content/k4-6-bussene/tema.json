@@ -2,7 +2,7 @@
   "id": "k4-6-bussene",
   "chapter": "Kapittel 4 – Arkitektur og ALU",
   "title": "4.6 Bussene",
-  "description": "",
+  "description": "Adressebuss, databuss og kontrollbuss, og hvorfor smale og raske busser vinner.",
   "icon": "icon.png",
   "videos": [
     {
@@ -48,6 +48,14 @@
     {
       "term": "Minnebussen",
       "def": "Det store unntaket: avstanden er kort, og båndbredden betyr så mye at den fortsatt er bred og parallell. Inne i prosessoren er avstandene så korte at nesten alt er parallelt."
+    },
+    {
+      "term": "Universal Serial Bus (USB)",
+      "def": "En seriell buss for å koble til eksterne enheter. Få ledninger og høy fart i stedet for mange parallelle ledninger."
+    },
+    {
+      "term": "PCI Express (PCIe)",
+      "def": "Seriell buss mellom prosessoren og utvidelseskort som grafikkort. Bygget av mange raske baner i stedet for en bred parallell buss."
     }
   ]
 }

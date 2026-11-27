@@ -2,7 +2,7 @@
   "id": "k2-10-flyttall-og-presisjon",
   "chapter": "Kapittel 2 – Digital representasjon",
   "title": "2.10 Flyttall og presisjon",
-  "description": "",
+  "description": "Flyttall etter IEEE 754, og hvorfor 0,1 pluss 0,2 ikke blir 0,3.",
   "icon": "icon.png",
   "videos": [
     {
@@ -106,6 +106,10 @@
     {
       "term": "Sammenligne flyttall",
       "def": "Test aldri om to flyttall er helt like. Sjekk om forskjellen er mindre enn en liten toleranse."
+    },
+    {
+      "term": "Not a number (NaN)",
+      "def": "Spesialverdien i flyttall for et ugyldig resultat, for eksempel 0 delt på 0. NaN er ikke lik seg selv."
     }
   ]
 }

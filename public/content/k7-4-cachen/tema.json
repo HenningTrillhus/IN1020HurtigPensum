@@ -81,7 +81,7 @@
       "def": "Cachenivåene, nummerert etter hvor nær kjernen de ligger: L1 er nærmest, minst og raskest, L3 er størst og tregest."
     },
     {
-      "term": "LRU (least recently used)",
+      "term": "Least recently used (LRU)",
       "def": "Ikke i kompendiet, men nyttig å kunne: Regel for hva cachen kaster ut når den er full: den linja som har vært ubrukt lengst."
     }
   ]

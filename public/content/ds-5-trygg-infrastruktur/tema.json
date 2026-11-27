@@ -56,15 +56,15 @@
       "def": "Flere lag med beskyttelse, så ett lag som svikter ikke åpner alt."
     },
     {
-      "term": "VPN",
+      "term": "Virtuelt privat nettverk (VPN)",
       "def": "Virtual Private Network: kobler to nettverk sammen så de fungerer som ett LAN, selv om de er fysisk adskilt."
     },
     {
-      "term": "WPA",
+      "term": "Wi-Fi Protected Access (WPA)",
       "def": "WiFi Protected Access: kryptering på trådløse nettverk mellom deg og ruteren."
     },
     {
-      "term": "TLS og SSL",
+      "term": "Transport Layer Security og Secure Sockets Layer (TLS og SSL)",
       "def": "Transport Layer Security (som har tatt over for Secure Sockets Layer) gir ende-til-ende-kryptering, for eksempel for nettbank og butikker."
     }
   ]

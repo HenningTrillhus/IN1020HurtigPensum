@@ -56,7 +56,7 @@
       "def": "Klienten ber om noe, og tjeneren svarer."
     },
     {
-      "term": "HTTP",
+      "term": "Hypertext Transfer Protocol (HTTP)",
       "def": "Protokollen nettlesere bruker til å hente nettsider."
     },
     {
@@ -64,7 +64,7 @@
       "def": "Datakraft og lagring du leier over nettet i stedet for å eie selv."
     },
     {
-      "term": "CDN",
+      "term": "Content delivery network (CDN)",
       "def": "Et nett av tjenere rundt om i verden som holder kopier av innhold nær brukerne."
     },
     {
@@ -76,12 +76,20 @@
       "def": "Klienten sender en forespørsel, tjeneren sender et svar. Slik fungerer HTTP."
     },
     {
-      "term": "HTML",
+      "term": "Hypertext Markup Language (HTML)",
       "def": "Språket nettsider er skrevet i."
     },
     {
-      "term": "FTP",
+      "term": "File Transfer Protocol (FTP)",
       "def": "File Transfer Protocol: gammel protokoll for å overføre filer."
+    },
+    {
+      "term": "First in, first out (FIFO)",
+      "def": "Køprinsippet først inn, først ut. En ruter er i utgangspunktet bare en slik kø."
+    },
+    {
+      "term": "Megabit per sekund (Mbps)",
+      "def": "Enheten for hvor mange millioner bit som overføres i sekundet. 10 Mbps er ti millioner bit per sekund."
     }
   ]
 }

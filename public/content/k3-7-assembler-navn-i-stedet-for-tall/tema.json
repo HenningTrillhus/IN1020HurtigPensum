@@ -2,7 +2,7 @@
   "id": "k3-7-assembler-navn-i-stedet-for-tall",
   "chapter": "Kapittel 3 – Instruksjoner",
   "title": "3.7 Assembler: navn i stedet for tall",
-  "description": "",
+  "description": "Hvorfor tall er tungvint, og hvordan en assembler gir instruksjonene navn.",
   "icon": "icon.png",
   "videos": [
     {

@@ -39,8 +39,8 @@
       "def": "De fire første bitene i en instruksjon (opkoden, f.eks. 0101 for LDA) går inn i dekoderen. Én AND-port får fire ettall inn og slår ut, og de femten andre er mørke. Utgangen er LDA-linja, som åpner veiene i datastien. Det er hele koblingen mellom et program og en krets, og ingen tolker noe: det er en port som får fire ettall inn."
     },
     {
-      "term": "Multiplekser (mux)",
-      "def": "Den motsatte kretsen: den tar flere linjer og velger ut én av dem. Med to datainnganger og styreinngang S er F = (ikke S) · A + S · B. Er S = 0, blir F lik A, og er S = 1, blir F lik B. En bryter bygget av to AND-porter, en OR-port og en inverter."
+      "term": "Multiplekser (MUX)",
+      "def": "Den motsatte kretsen: den tar flere linjer og velger ut én av dem. Med to datainnganger og styreinngang S er F = (ikke S) · A + S · B. Er S = 0, blir F lik A, og er S = 1, blir F lik B. En bryter bygget av to AND-porter, en OR-port og en inverter. MUX er den vanlige forkortelsen i kretstegninger."
     },
     {
       "term": "AND som grind",
@@ -61,10 +61,6 @@
     {
       "term": "Fra opkode til linje",
       "def": "Fire biter av ordren (opkoden) går inn i en dekoder, og akkurat én av AND-portene treffer. Linja derfra styrer datastien."
-    },
-    {
-      "term": "MUX",
-      "def": "Vanlig forkortelse for multiplekser i kretstegninger."
     }
   ]
 }
