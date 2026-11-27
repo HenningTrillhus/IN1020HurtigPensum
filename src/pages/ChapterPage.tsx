@@ -1,5 +1,5 @@
 import { useRef, type CSSProperties } from 'react'
-import { bannerOf, delBannerOf, startBannerOf, type Chapter } from '../chapters'
+import { bannerOf, delBannerOf, podBannerOf, startBannerOf, type Chapter } from '../chapters'
 import PodButtons from '../PodButtons'
 import ChapterSearch from '../ChapterSearch'
 import { CalcButton } from '../Calculator'
@@ -107,7 +107,7 @@ export default function ChapterPage({ chapter, compendiumUrl, nextChapter }: { c
             return hasPods ? (
               <div key={t.id} className={`${cls} split`} style={style}>
                 <a className="card-main" href={href}>{main}</a>
-                <div className="card-pods"><PodButtons topic={t} banner={del} /></div>
+                <div className="card-pods"><PodButtons topic={t} banner={podBannerOf(chapter)} /></div>
               </div>
             ) : (
               <a key={t.id} className={cls} style={style} href={href}>{main}</a>

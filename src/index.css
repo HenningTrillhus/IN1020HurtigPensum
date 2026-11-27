@@ -1177,15 +1177,27 @@ html[data-nav="same"]::view-transition-new(root) { animation-name: pageIn }
 .next-chapter .chev { font-size: 24px; color: var(--mut) }
 .next-chapter img { width: 44px; height: 44px; object-fit: contain; flex: none }
 
-/* Podkasten i en egen boks: ikon og tekst sammen, med kapittelets bakgrunn bak. */
-.pod-item.boxed {
-  position: relative; overflow: hidden; padding: 8px 12px 8px 8px; border-radius: 14px;
+
+/* Hele podkastboksen er knappen: ikon til venstre, tekst ved siden av, kapittelets podkastbanner bak. */
+.pod-card {
+  position: relative; overflow: hidden; isolation: isolate; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 0;
+  padding: 10px 16px 10px 10px; border-radius: 16px; text-align: left; color: var(--fg); cursor: pointer;
   background: color-mix(in srgb, var(--ch, var(--acc)) 6%, var(--surface2)); border: 1px solid var(--line);
+  transition: border-color .2s, transform .15s var(--ease);
 }
-.pod-item.boxed.has-banner::before { opacity: .5; background-position: right center }
-.pod-item.boxed .pod-text { color: var(--txt2, var(--mut)) }
-/* Banneret i podkastboksen starter helt til venstre, uten utfading, og fyller hele boksen. */
-.pod-item.boxed.has-banner::before {
-  background-position: left center; background-size: cover; opacity: .4;
-  -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 100%); mask-image: linear-gradient(90deg, #000 40%, transparent 100%);
+.pod-card:hover { border-color: color-mix(in srgb, var(--ch, var(--acc)) 55%, var(--line)) }
+.pod-card:active { transform: scale(.99) }
+.pod-card.current { border-color: var(--ch, var(--acc)) }
+.pod-card.has-banner::before {
+  background-position: center; background-size: cover; opacity: .55;
+  -webkit-mask-image: none; mask-image: none;
 }
+.pod-card .pod-ring { flex: none; width: 60px; height: 60px }
+.pod-card:hover .pod-ring { transform: none }
+.pod-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px }
+.pod-eyebrow {
+  display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--ch, var(--acc)); padding-bottom: 5px; border-bottom: 1.5px solid color-mix(in srgb, var(--ch, var(--acc)) 55%, transparent);
+  align-self: flex-start; font-variant-numeric: tabular-nums;
+}
+.pod-card .pod-text { margin: 0; font-size: 13.5px; line-height: 1.4; color: var(--fg); -webkit-line-clamp: 3; text-shadow: 0 0 8px var(--surface2) }

@@ -16,25 +16,48 @@ export default function PodButtons({ topic, compact = false, banner }: { topic: 
         const current = player.track?.key === track.key
         const playing = current && player.playing
         const pct = current && player.duration > 0 ? (player.time / player.duration) * 100 : 0
-        return (
-          <div key={p.file} className={`pod-item${!compact ? ' boxed' : ''}${!compact && banner ? ' has-banner' : ''}`} style={banner && !compact ? ({ '--banner': `url(${banner})` } as CSSProperties) : undefined}>
-          <button
-            className={`pod${current ? ' current' : ''}${playing ? ' playing' : ''}`}
-            // Knappene kan ligge inni et kort med lenke; ikke la trykket åpne kortet.
-            onClick={e => { e.preventDefault(); e.stopPropagation(); player.toggle(track) }}
-            aria-label={`${playing ? 'Pause' : 'Spill av'} podkast: ${p.title}`}
-            aria-pressed={playing}
-            title={p.title}
-          >
-            <span className="pod-ring" style={{ '--pp': `${pct}%` } as CSSProperties}>
-              <span className="pod-img">
-                <img src={track.iconSrc} alt="" draggable={false} />
-                <span className="pod-ov">{playing ? <PauseIcon /> : <PlayIcon />}</span>
+        if (!compact) {
+          return (
+            <button
+              key={p.file}
+              className={`pod-card${banner ? ' has-banner' : ''}${current ? ' current' : ''}${playing ? ' playing' : ''}`}
+              style={banner ? ({ '--banner': `url(${banner})` } as CSSProperties) : undefined}
+              onClick={e => { e.preventDefault(); e.stopPropagation(); player.toggle(track) }}
+              aria-label={`${playing ? 'Pause' : 'Spill av'} podkast: ${p.title}`}
+              aria-pressed={playing}
+            >
+              <span className="pod-ring" style={{ '--pp': `${pct}%` } as CSSProperties}>
+                <span className="pod-img">
+                  <img src={track.iconSrc} alt="" draggable={false} />
+                  <span className="pod-ov">{playing ? <PauseIcon /> : <PlayIcon />}</span>
+                </span>
               </span>
-            </span>
-            {p.duration != null && <span className="pod-dur">{fmtTime(p.duration)}</span>}
-          </button>
-          {!compact && p.description && <p className="pod-text">{p.description}</p>}
+              <span className="pod-body">
+                <span className="pod-eyebrow">
+                  {playing ? 'Spiller nå' : current ? 'Pauset' : 'Podkast'}
+                  {p.duration != null && <span>· {fmtTime(p.duration)}</span>}
+                </span>
+                {p.description && <span className="pod-text">{p.description}</span>}
+              </span>
+            </button>
+          )
+        }
+        return (
+          <div key={p.file} className="pod-item">
+            <button
+              className={`pod${current ? ' current' : ''}${playing ? ' playing' : ''}`}
+              onClick={e => { e.preventDefault(); e.stopPropagation(); player.toggle(track) }}
+              aria-label={`${playing ? 'Pause' : 'Spill av'} podkast: ${p.title}`}
+              aria-pressed={playing}
+              title={p.title}
+            >
+              <span className="pod-ring" style={{ '--pp': `${pct}%` } as CSSProperties}>
+                <span className="pod-img">
+                  <img src={track.iconSrc} alt="" draggable={false} />
+                  <span className="pod-ov">{playing ? <PauseIcon /> : <PlayIcon />}</span>
+                </span>
+              </span>
+            </button>
           </div>
         )
       })}
