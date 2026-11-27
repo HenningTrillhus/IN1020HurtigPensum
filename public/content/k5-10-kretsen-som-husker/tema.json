@@ -69,11 +69,23 @@
     },
     {
       "term": "SR-lås (latch)",
-      "def": "Ikke i kompendiet, men nyttig å kunne: Kretsen av to NOR-porter. S (set) setter biten til 1, R (reset) setter den til 0, og uten noen av dem holder den verdien den hadde."
+      "def": "Appendiks C (ikke pensum): Kretsen av to NOR-porter. S (set) setter biten til 1, R (reset) setter den til 0, og uten noen av dem holder den verdien den hadde."
     },
     {
       "term": "Flip-flop",
-      "def": "Ikke i kompendiet, men nyttig å kunne: Lås som lagrer bitet først når klokka gir en flanke. Slik er registrene i en prosessor bygget."
+      "def": "Appendiks C (ikke pensum): Lås som lagrer bitet først når klokka gir en flanke. Slik er registrene i en prosessor bygget."
+    },
+    {
+      "term": "D-latch",
+      "def": "Appendiks C (ikke pensum): En SR-latch med en styreinngang E (enable) og én datainngang D. Så lenge E er 1, er latchen gjennomsiktig: alt som skjer med D slår rett gjennom til Q, også en vingling. I en prosessor er det uakseptabelt, og derfor trengs klokka."
+    },
+    {
+      "term": "Enable (E)",
+      "def": "Appendiks C (ikke pensum): Styreinngangen som bestemmer når en latch skal lytte. Begge veier går gjennom hver sin AND-port med E."
+    },
+    {
+      "term": "Register av vipper",
+      "def": "Appendiks C (ikke pensum): Åtte vipper med felles klokkeledning gir et register. Det er svaret på hvorfor registre er raske, dyre og få."
     }
   ]
 }

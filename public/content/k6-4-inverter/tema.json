@@ -63,6 +63,10 @@
     {
       "term": "Complementary MOS (CMOS)",
       "def": "Complementary MOS. De to transistortypene, nMOS og pMOS, utfyller hverandre, og det er det «complementary» betyr. Det er teknologien praktisk talt all digital elektronikk er bygget i."
+    },
+    {
+      "term": "Forsterkning",
+      "def": "Appendiks D (ikke pensum): Forholdet mellom endringen ut og endringen inn. I det bratte stykket av omslaget i en inverter kan en liten endring på inngangen gi en mye større på utgangen, i eksempelet i appendikset fem ganger så mye."
     }
   ]
 }

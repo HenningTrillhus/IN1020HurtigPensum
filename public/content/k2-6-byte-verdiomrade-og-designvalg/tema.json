@@ -84,11 +84,15 @@
     },
     {
       "term": "Gigabyte (GB)",
-      "def": "Ikke i kompendiet, men nyttig å kunne: 10⁹ byte, tusen megabyte. GiB er 2³⁰ byte."
+      "def": "10⁹ byte, tusen megabyte. GiB er 2³⁰ byte."
     },
     {
       "term": "Minst og mest signifikante bit (LSB og MSB)",
       "def": "Ikke i kompendiet, men nyttig å kunne: Det minst og det mest signifikante bitet: bitet lengst til høyre (verdi 1) og bitet lengst til venstre (størst verdi)."
+    },
+    {
+      "term": "Oktett",
+      "def": "Per definisjon åtte bit, verken mer eller mindre. Nettverksstandarder bruker ordet nettopp fordi de ikke kan ta for gitt hva «byte» betyr på maskinen i den andre enden. Det fantes en gang byte på 6, 7 og 9 bit."
     }
   ]
 }

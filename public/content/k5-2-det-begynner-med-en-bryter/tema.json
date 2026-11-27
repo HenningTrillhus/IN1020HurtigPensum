@@ -65,11 +65,11 @@
       "def": "To brytere som begge styrer samme lampe. Ingen av stillingene betyr «lys» i seg selv, det som avgjør er om bryterne står i samme stilling eller ikke. Mellom dem går det to ledninger, og hver bryter velger hvilken den bruker. Snur du én, skifter lyset alltid. Koblingen lar seg ikke lage med brytere etter hverandre eller ved siden av hverandre."
     },
     {
-      "term": "Port",
+      "term": "Port (logisk port)",
       "def": "Et symbol for en oppførsel, så vi slipper å tegne milliarder av brytere. En port har noen få innganger (0 eller 1), nøyaktig én utgang (0 eller 1) og en fast regel for hva utgangen blir. På engelsk heter den gate. Portene finnes ikke fysisk: bak dem sitter transistorer, som er brytere styrt av spenning (kapittel 6)."
     },
     {
-      "term": "Funksjon",
+      "term": "Funksjon (logisk funksjon)",
       "def": "Ordet har tre betydninger, men i dette kapitlet betyr det oppførselen til en krets: hva som kommer ut for hver kombinasjon av det som går inn. Den er en regel, ikke en handling, så det er ingenting som starter. Med få innganger kan du skrive opp alle tilfellene i en sannhetsverditabell."
     },
     {

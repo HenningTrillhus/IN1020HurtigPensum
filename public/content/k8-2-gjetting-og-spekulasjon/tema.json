@@ -40,7 +40,7 @@
       "def": "Prosessoren gjetter hvilken vei et hopp tar, så samlebåndet ikke stopper og venter."
     },
     {
-      "term": "Spekulativ kjøring",
+      "term": "Spekulativ utføring",
       "def": "Prosessoren begynner å utføre ordre før den vet om de trengs, og kaster resultatet hvis gjettingen var feil."
     },
     {

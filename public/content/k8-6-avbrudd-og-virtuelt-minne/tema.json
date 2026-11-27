@@ -97,6 +97,10 @@
     {
       "term": "Kontekstbytte",
       "def": "Operativsystemet lagrer tilstanden til én tråd og laster inn en annen, så kjernen kan bytte arbeid. Samme grep som ved et avbrudd, og det koster litt tid."
+    },
+    {
+      "term": "Minneavbildet inn- og utdata",
+      "def": "Maskinen slipper å ha to sett instruksjoner. De samme LDA og STA som leser og skriver minne, gjør også jobben mot enhetene, og det er bare adressen som avgjør hvor verdien går. Leser du fra adresse Y, får du for eksempel statusen til disken."
     }
   ]
 }

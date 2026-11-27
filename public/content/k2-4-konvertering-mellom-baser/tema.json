@@ -68,6 +68,10 @@
     {
       "term": "Sjekk av svaret",
       "def": "Konverter tilbake: får du ikke tallet du startet med, er noe regnet feil."
+    },
+    {
+      "term": "Modulo",
+      "def": "Operasjonen som gir resten av en heltallsdivisjon, og som divisjonsmetoden bruker. I C, Java og Python skrives den %. Uttrykket 25 % 2 gir 1."
     }
   ]
 }

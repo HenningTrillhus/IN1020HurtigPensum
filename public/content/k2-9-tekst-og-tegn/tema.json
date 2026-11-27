@@ -115,6 +115,18 @@
     {
       "term": "Vognretur og linjeskift (CR og LF)",
       "def": "Ikke i kompendiet, men nyttig å kunne: CR (carriage return) flytter til starten av linja, og LF (line feed) går ned en linje. Windows bruker begge to som linjeskift, Linux og macOS bare LF."
+    },
+    {
+      "term": "Paritet",
+      "def": "En enkel feilsjekk. Den åttende biten i en ASCII-byte, som var ledig, ble satt slik at antallet enere i byten alltid ble et partall. En byte som kom fram med ulikt antall enere, var åpenbart forvansket underveis."
+    },
+    {
+      "term": "UTF-16",
+      "def": "En koding som bruker to byte for de vanligste tegnene og fire for resten. Windows og Java bruker den internt. En emoji er ett tegn, fire byte i UTF-8 og to kodeenheter i UTF-16."
+    },
+    {
+      "term": "Surrogatpar",
+      "def": "Slik UTF-16 løser fire-byte-tilfellene: to spesielle 16-bitsverdier i området U+D800–U+DFFF som sammen peker ut ett kodepunkt. Det er grunnen til at String.length() i Java kan gi 2 for en emoji som åpenbart er ett tegn."
     }
   ]
 }

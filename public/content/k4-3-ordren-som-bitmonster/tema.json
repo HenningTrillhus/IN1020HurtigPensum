@@ -84,6 +84,18 @@
     {
       "term": "Telleren øker med fire",
       "def": "En ekte maskin adresserer minnet i byte, og en 32-bits ordre er fire byte. Ligger en ordre på adresse 1000, ligger neste på 1004. Regelen er den samme som i LMC: telleren peker på neste ordre."
+    },
+    {
+      "term": "Instruksjonsord",
+      "def": "Ordren som bitmønster, delt i felt med fast bredde."
+    },
+    {
+      "term": "Opkodebredde",
+      "def": "Antall bit i opkodefeltet. Bestemmer hvor mange ulike ordrer som finnes."
+    },
+    {
+      "term": "Adressebredde",
+      "def": "Antall bit i adressefeltet. Bestemmer hvor langt en ordre kan peke, og tar plass fra opkoden, siden ordet har fast bredde."
     }
   ]
 }

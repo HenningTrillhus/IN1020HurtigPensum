@@ -88,6 +88,14 @@
     {
       "term": "MPEG-1 Layer 3 og Advanced Audio Coding (MP3 og AAC)",
       "def": "Lydformater med tap som kaster det vi ikke hører, som toner under 20 Hz eller over 20 000 Hz."
+    },
+    {
+      "term": "Psykoakustikk",
+      "def": "Læren om hva et menneske faktisk hører. Algoritmen fjerner det som er uviktig for et menneske, ikke det som er uviktig for signalet: representasjonen er tilpasset mottakeren. Der en CD bruker 1411 kbit/s, gir MP3 akseptabel kvalitet på 128–192 kbit/s."
+    },
+    {
+      "term": "Maskering",
+      "def": "En kraftig lyd maskerer svakere lyder på nærliggende frekvenser: de er der, men vi hører dem ikke. Det utnytter komprimering med tap til å kaste det vi likevel ikke ville hørt."
     }
   ]
 }

@@ -65,6 +65,10 @@
     {
       "term": "PCI Express (PCIe)",
       "def": "Seriell buss mellom prosessoren og utvidelseskort som grafikkort. Bygget av mange raske baner i stedet for en bred parallell buss."
+    },
+    {
+      "term": "Omnibus",
+      "def": "Ordet buss kommer fra latin omnibus, «for alle», samme opphav som bussen du tar til byen. Poenget var i begge tilfeller at den er delt: mange kan bruke den, men bare én om gangen. Ikke en forkortelse, og skrives med liten bokstav."
     }
   ]
 }

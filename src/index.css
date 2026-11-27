@@ -51,7 +51,7 @@
 
 /* ============ Base ============ */
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent }
-html { -webkit-text-size-adjust: 100%; overscroll-behavior-y: none }
+html { -webkit-text-size-adjust: 100%; overscroll-behavior-y: none; overflow-x: clip }
 body {
   margin: 0; background: var(--bg); color: var(--fg);
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; line-height: 1.5;
@@ -1197,7 +1197,7 @@ html[data-nav="same"]::view-transition-new(root) { animation-name: pageIn }
 .pod-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px }
 .pod-eyebrow {
   display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
-  color: var(--ch, var(--acc)); padding-bottom: 5px; border-bottom: 1.5px solid color-mix(in srgb, var(--ch, var(--acc)) 55%, transparent);
+  color: color-mix(in srgb, var(--ch, var(--acc)) 62%, var(--fg)); padding-bottom: 5px; border-bottom: 1.5px solid color-mix(in srgb, var(--ch, var(--acc)) 55%, transparent);
   align-self: flex-start; font-variant-numeric: tabular-nums;
 }
 .pod-card .pod-text { margin: 0; font-size: 13.5px; line-height: 1.4; color: var(--fg); -webkit-line-clamp: 3; text-shadow: 0 0 8px var(--surface2) }
@@ -1228,3 +1228,59 @@ html[data-nav="same"]::view-transition-new(root) { animation-name: pageIn }
 .mini-ctrls.big .mini-btn.play { width: 64px; height: 64px; min-height: 64px }
 .mini-foot.center { justify-content: center; gap: 12px; flex: none; margin-top: 0 }
 .mini-text, .mini-icon:not(.big) { cursor: pointer }
+
+/* Kalkulatoren: litt mer ro og dybde. Tittel med merke, mykere flater og tydeligere resultat. */
+.calc { background: linear-gradient(180deg, color-mix(in srgb, var(--fg) 4%, var(--bg)), var(--bg) 140px); box-shadow: 0 30px 80px #000b, 0 0 0 1px #ffffff08 inset }
+.calc-title { display: flex; align-items: center; gap: 12px; min-width: 0 }
+.calc-title small { display: block; margin-top: 1px; font-size: 12px; color: var(--mut); font-weight: 400 }
+.calc-mark { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--surface2); border: 1px solid var(--line-strong); color: var(--fg) }
+.calc-mark svg { width: 22px; height: 22px }
+.calc-body { scroll-padding: 12px; mask-image: linear-gradient(180deg, #000 calc(100% - 22px), transparent); -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 22px), transparent); padding-bottom: 30px }
+.calc-result { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--surface2), var(--surface)); border-color: var(--line-strong) }
+.calc-result::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--fg); opacity: .55 }
+.calc-result .big { font-variant-numeric: tabular-nums }
+.calc-tabs button.on { box-shadow: 0 2px 10px #0004 }
+.calc-input { background: color-mix(in srgb, var(--fg) 4%, var(--surface)) }
+.calc-input.mono { font-variant-numeric: tabular-nums; letter-spacing: .02em }
+.calc-list .row:last-child { border-bottom: 0 }
+@media (max-width: 380px) { .calc-title small { display: none } .calc-mark { width: 34px; height: 34px } .calc-body { padding-left: 12px; padding-right: 12px } }
+@media (max-height: 560px) { .calc-title small { display: none } }
+
+/* Flyttall og tegn */
+.fl-bits { line-height: 1.5; letter-spacing: .03em }
+.fl-s { color: #ff7b7b } .fl-e { color: #ffc266 } .fl-m { color: #7bd3ff }
+.fl-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px }
+.fl-legend span::before { content: '■ '; }
+.calc-table.chars td { vertical-align: top; text-align: left }
+.calc-table.chars .glyph { font-size: 26px; line-height: 1.1; min-width: 36px }
+.calc-table.chars .small { font-size: 12px; color: var(--txt2); white-space: nowrap }
+.calc-table.chars .dim { color: var(--mut); font-weight: 400; font-size: 12px; font-family: ui-monospace, Consolas, monospace }
+:root[data-theme="light"] .fl-s { color: #c0392b } :root[data-theme="light"] .fl-e { color: #b26a00 } :root[data-theme="light"] .fl-m { color: #0a6ea8 }
+
+/* Smale og lave skjermer: lange valg bryter om, og den store spilleren tilpasser seg høyden. */
+.calc-seg button { white-space: normal; max-width: 100%; text-align: center; line-height: 1.25; padding-top: 8px; padding-bottom: 8px }
+.mini.expanded { height: min(max(60dvh, 410px), 88dvh, 580px) }
+.mini-icon.big { width: min(34vw, 150px, 17dvh); height: min(34vw, 150px, 17dvh) }
+.mini-desc { min-height: 3em }
+@media (max-height: 700px) {
+  .mini-big { gap: 6px }
+  .mini-ctrls.big { gap: 8px }
+  .mini-ctrls.big .mini-btn { width: 46px; height: 46px; min-height: 46px }
+  .mini-ctrls.big .mini-btn.play { width: 56px; height: 56px; min-height: 56px }
+  .mini-titles strong { font-size: 16px }
+  .mini-desc { font-size: 13px; line-height: 1.4 }
+}
+@media (max-height: 460px) {
+  .mini.expanded { height: 94dvh }
+  .mini-icon.big { display: none }
+}
+
+/* Mykere overganger overalt der ingenting annet er bestemt: farge, kantlinje og trykk glir i stedet for å hoppe. */
+:where(button, a, .card, .hit, .term, .tabs a, .terms-link, .start-btn) {
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, opacity .2s ease, transform .18s var(--ease), box-shadow .2s ease;
+}
+:where(button:not(:disabled), .card, .hit, .terms-link, .start-btn):active { transform: scale(.985) }
+@media (prefers-reduced-motion: reduce) {
+  :where(button, a, .card, .hit, .term, .tabs a, .terms-link, .start-btn) { transition: none }
+  .mini.expanded, .mini { transition: none !important }
+}

@@ -40,6 +40,14 @@
     {
       "term": "Tiden følger med hele veien",
       "def": "Fra en linje kode til en transistor som skifter på noen pikosekunder: tid er med i hvert lag av stabelen."
+    },
+    {
+      "term": "Abstraksjon",
+      "def": "En forenklet representasjon av noe komplekst, som fokuserer på relevante detaljer og skjuler unødvendig kompleksitet."
+    },
+    {
+      "term": "Abstraksjonsnivå",
+      "def": "Lagdelte representasjoner av et system, der hvert nivå skjuler kompleksiteten til nivåene under, og tilbyr et grensesnitt som sier hvordan andre nivåer kan bruke det, uten å vise detaljene. Det gjør det enklere å endre deler av systemet uten å påvirke resten."
     }
   ]
 }

@@ -111,6 +111,14 @@
     {
       "term": "Not a number (NaN)",
       "def": "Spesialverdien i flyttall for et ugyldig resultat, for eksempel 0 delt på 0. NaN er ikke lik seg selv."
+    },
+    {
+      "term": "Fastkommatall",
+      "def": "Motsatsen til flyttall: kommaet står alltid på samme sted. Brukes fortsatt i enkelte systemer, for eksempel når man regner i hele øre."
+    },
+    {
+      "term": "Forskyvning (bias)",
+      "def": "Eksponenten kan være negativ, og IEEE 754 bruker ikke toerkomplement til den. I stedet lagres den virkelige eksponenten pluss 127. Står det 129, er eksponenten 129 − 127 = 2, og står det 126, er den −1."
     }
   ]
 }

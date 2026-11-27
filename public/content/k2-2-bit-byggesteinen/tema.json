@@ -54,6 +54,10 @@
     {
       "term": "Mønster av bit",
       "def": "Samme mønster kan bety ulike ting avhengig av hva vi har avtalt at det representerer: tall, tekst, farge eller lyd."
+    },
+    {
+      "term": "Kubit",
+      "def": "Det forskes på maskiner som ikke er binære. En kvantedatamaskin har kubiter, som kan være i flere tilstander samtidig. Men alle maskiner du kommer til å bruke i kurset, og nesten alle som finnes i verden i dag, er binære."
     }
   ]
 }

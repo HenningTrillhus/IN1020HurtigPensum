@@ -92,7 +92,7 @@
     },
     {
       "term": "Instruksjoner per syklus (IPC)",
-      "def": "Ikke i kompendiet, men nyttig å kunne: Hvor mange instruksjoner prosessoren fullfører per klokkeslag. En perfekt pipeline går mot 1, en superskalar maskin over 1."
+      "def": "Hvor mange instruksjoner prosessoren fullfører per klokkeslag. En perfekt pipeline går mot 1, en superskalar maskin over 1."
     },
     {
       "term": "Ingen operasjon (NOP) / boble",

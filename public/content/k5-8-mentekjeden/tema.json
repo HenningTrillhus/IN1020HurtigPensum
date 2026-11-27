@@ -86,6 +86,10 @@
     {
       "term": "C-flagget ved subtraksjon",
       "def": "Samme ledning og samme krets, men motsatt fortolkning. Ved addisjon er mente ut et varsel om at svaret ble for stort. Ved subtraksjon er den 1 nøyaktig når a ≥ b, altså når regnestykket ikke trengte å låne. Prosessoren vet hvilken som gjelder, siden den vet hva M sto på."
+    },
+    {
+      "term": "Seriell adder",
+      "def": "Norsk navn på mentekjeden, som på engelsk heter ripple carry adder, fordi menten «rippler», altså bølger, gjennom rekken. Kompendiet kaller den mentekjeden når det snakker om selve problemet, siden det er kjeden som er poenget."
     }
   ]
 }

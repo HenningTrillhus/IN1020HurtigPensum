@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { CalcIcon, CloseIcon } from './Icons'
 import { Field, Head, Q, fmt, num } from './calcparts'
 import { Network, Perf, Security } from './CalcMore'
+import { Chars, Float } from './CalcData'
 
 const group = (s: string, n = 4) => s.replace(new RegExp(`\\B(?=(.{${n}})+$)`, 'g'), ' ')
 
@@ -251,7 +252,11 @@ function Bits() {
 type Node = (env: Record<string, boolean>) => boolean
 
 /** Liten parser for boolske uttrykk (rekursiv nedstigning). Kaster Error ved feil. */
-function parseExpr(src: string): { fn: Node; vars: string[] } {
+function parseExpr(raw: string): { fn: Node; vars: string[] } {
+  // Ordene AND/OG, OR/ELLER, XOR/ENTEN og NOT/IKKE går også an å skrive.
+  const src = raw
+    .replace(/\b(?:and|og)\b/gi, '·').replace(/\b(?:xor|enten)\b/gi, '^')
+    .replace(/\b(?:or|eller)\b/gi, '+').replace(/\b(?:not|ikke)\b/gi, '!')
   const toks: string[] = []
   const vars = new Set<string>()
   for (const ch of src.replace(/\s+/g, '')) {
@@ -338,7 +343,7 @@ function Table() {
 
   return (
     <div className="calc-pane">
-      <p className="calc-hint">Skriv et uttrykk med bokstavene som innganger, så lages tabellen.</p>
+      <p className="calc-hint">Skriv et uttrykk med bokstavene som innganger, så lages tabellen. Du kan bruke symboler (· + ^ ! ') eller ordene AND, OR, XOR og NOT.</p>
       <Field
         label="F ="
         help={<>
@@ -511,6 +516,8 @@ function Clock() {
 const TABS = [
   { id: 'konv', label: 'Konverter', C: Convert },
   { id: 'bit', label: 'Bitbredde', C: Width },
+  { id: 'flytt', label: 'Flyttall', C: Float },
+  { id: 'tegn', label: 'Tegn', C: Chars },
   { id: 'op', label: 'Bitoperasjoner', C: Bits },
   { id: 'tab', label: 'Sannhetstabell', C: Table },
   { id: 'klokke', label: 'Klokke og tid', C: Clock },
@@ -556,7 +563,7 @@ function CalcDialog({ onClose }: { onClose: () => void }) {
     <div className={`calc-backdrop${closing ? ' closing' : ''}`} onClick={close}>
       <div className="calc" role="dialog" aria-modal="true" aria-label="Kalkulator" onClick={e => e.stopPropagation()}>
         <div className="calc-head">
-          <strong>Kalkulator</strong>
+          <div className="calc-title"><span className="calc-mark" aria-hidden><CalcIcon /></span><div><strong>Kalkulator</strong><small>Verktøy til pensum</small></div></div>
           <button className="calc-close" onClick={close} aria-label="Lukk"><CloseIcon /></button>
         </div>
         <div className="calc-tabs" role="tablist" ref={tabsRef}>

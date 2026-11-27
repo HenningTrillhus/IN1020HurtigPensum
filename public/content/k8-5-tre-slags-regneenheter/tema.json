@@ -93,6 +93,26 @@
     {
       "term": "Kunstig intelligens (KI)",
       "def": "Programmer som lærer mønstre fra data i stedet for å følge faste regler. Regnes ut på GPU og NPU, fordi arbeidet er mange like multiplikasjoner."
+    },
+    {
+      "term": "Perceptron",
+      "def": "Appendiks G (ikke pensum): Et tidlig kunstig nevron. Mark I Perceptron, bygget rundt 1958–1960, hadde 400 fotoceller i et rutenett på 20 ganger 20, og vektene var potensiometre, justerbare motstander. Minsky og Papert viste i 1969 at en enkelt ikke kan løse oppgaver der punktene som skal gi 1, ligger diagonalt."
+    },
+    {
+      "term": "Multiply–accumulate (MAC)",
+      "def": "Appendiks G (ikke pensum): Gang-og-akkumuler: én ganging pluss én addisjon. Operasjonen går igjen i alt som er skrevet om maskinvare for kunstig intelligens."
+    },
+    {
+      "term": "Systolisk matrise",
+      "def": "Appendiks G (ikke pensum): Regneceller i et rutenett. Hver celle holder én vekt, tar imot et tall fra venstre og en delsum ovenfra, ganger, legger til og sender begge videre på neste klokkeslag. Beskrevet av Kung og Leiserson i 1979, og navnet kommer fra systole, hjertets sammentrekning."
+    },
+    {
+      "term": "Memristor",
+      "def": "Appendiks G (ikke pensum): Et fjerde grunnleggende kretselement ved siden av motstanden, kondensatoren og spolen, foreslått av Leon Chua i 1971. HP publiserte «The missing memristor found» i 2008, men det har vært omstridt siden."
+    },
+    {
+      "term": "Neuromorf",
+      "def": "Appendiks G (ikke pensum): Brukes på to måter. I løs forstand betyr det «hjerneinspirert», og da er enhver KI-brikke neuromorf. I streng forstand er det maskinvare som etterligner noe konkret ved nerveceller: kommunikasjon med korte pulser i stedet for tall, en celle som bare gjør noe når den får en puls, og minne og regning på samme sted."
     }
   ]
 }

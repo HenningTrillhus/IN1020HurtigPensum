@@ -67,6 +67,14 @@
     {
       "term": "Strømmen går fra VDD mot GND",
       "def": "Strømmen går alltid fra høyt til lavt, aldri andre veien. Derfor har enhver ledning i kretsen en spenning et sted mellom 0 og 0,8 volt."
+    },
+    {
+      "term": "Motstand (ohm)",
+      "def": "Appendiks D (ikke pensum): Det tredje ordet: i vannbildet hvor trangt røret er. Måles i ohm (Ω), etter Georg Ohm. En transistor som står stengt, gir så enorm motstand at det nesten ikke renner noe."
+    },
+    {
+      "term": "Ohms lov",
+      "def": "Appendiks D (ikke pensum): Spenningen over noe er lik motstanden ganger strømmen gjennom det: U = R · I. Publisert av Georg Ohm i 1827 og den mest brukte ligningen i all elektronikk."
     }
   ]
 }

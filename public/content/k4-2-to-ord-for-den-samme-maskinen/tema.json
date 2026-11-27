@@ -47,7 +47,7 @@
     },
     {
       "term": "Complex Instruction Set Computer (CISC)",
-      "def": "Ikke i kompendiet, men nyttig å kunne: Complex Instruction Set Computer: mange og mer kompliserte instruksjoner av ulik lengde. x86, som PC-er lenge har brukt, er CISC."
+      "def": "Complex Instruction Set Computer: mange og mer kompliserte instruksjoner av ulik lengde. x86, som PC-er lenge har brukt, er CISC."
     },
     {
       "term": "ARM",
@@ -55,7 +55,7 @@
     },
     {
       "term": "x86",
-      "def": "Ikke i kompendiet, men nyttig å kunne: Instruksjonssettet i de fleste PC-er og servere, fra Intel og AMD. Har holdt seg kompatibelt i flere tiår."
+      "def": "Instruksjonssettet i de fleste PC-er og servere, fra Intel og AMD. Har holdt seg kompatibelt i flere tiår."
     }
   ]
 }

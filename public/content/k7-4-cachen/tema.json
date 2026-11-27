@@ -83,7 +83,31 @@
     },
     {
       "term": "Least recently used (LRU)",
-      "def": "Ikke i kompendiet, men nyttig å kunne: Regel for hva cachen kaster ut når den er full: den linja som har vært ubrukt lengst."
+      "def": "Appendiks F (ikke pensum): Regel for hva cachen kaster ut når den er full: den linja som har vært ubrukt lengst."
+    },
+    {
+      "term": "Tag, indeks og offset",
+      "def": "Appendiks F (ikke pensum): En adresse deles i tre: offset peker på byten inne i linja (6 bit for 64 byte), indeks peker på plassen i cachen (9 bit for 512 plasser), og tag er resten og forteller hvilken av alle mulige linjer som ligger der."
+    },
+    {
+      "term": "Direkte avbildet cache",
+      "def": "Appendiks F (ikke pensum): Den enkleste cachen: indeksen bestemmer plassen helt og holdent, så en linje kan bare ligge ett sted. Oppslaget er raskt: les indeksen, se på taggen på plassen, og er den lik taggen i adressen, er det treff."
+    },
+    {
+      "term": "Gyldigbit",
+      "def": "Appendiks F (ikke pensum): Ett bit per plass som sier om det står noe ekte der. Uten den kunne cachen svare med søppel fra oppstart, fordi taggene tilfeldigvis kan stemme."
+    },
+    {
+      "term": "Konfliktbom",
+      "def": "Appendiks F (ikke pensum): Når to linjer som ligger langt fra hverandre i minnet treffer samme plass, kaster de hverandre ut gang på gang, selv om resten av cachen står tom. Usynlig for programmereren: to programmer som gjør det samme, kan ha ulik fart."
+    },
+    {
+      "term": "Assosiativ cache",
+      "def": "Appendiks F (ikke pensum): Hver linje får flere steder å bo. I en toveis assosiativ cache deles plassene i par, og indeksen krymper en bit. Jo flere veier, jo færre konflikter, men oppslaget blir dyrere. Åtte til seksten veier er vanlig i dag."
+    },
+    {
+      "term": "Fullassosiativ cache",
+      "def": "Appendiks F (ikke pensum): En linje kan ligge hvor som helst, så det er ingen indeks, og cachen må sammenligne taggen mot alle plassene samtidig. Raskt nok for åtte plasser og helt uaktuelt for 512."
     }
   ]
 }

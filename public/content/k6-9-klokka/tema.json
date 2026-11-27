@@ -77,6 +77,46 @@
     {
       "term": "Global og lokal klokke",
       "def": "En moderne brikke har flere klokker. Kjernene kan gå i én takt, minnegrensesnittet i en annen og grafikken i en tredje. Deler som ikke er i bruk, kan få klokka slått helt av. Når noen oppgir at en maskin går i 3,5 GHz, er det den globale klokka til prosessorkjernene."
+    },
+    {
+      "term": "Klokketre",
+      "def": "Appendiks E (ikke pensum): Klokkesignalet skal fram til hver eneste vippe, og én port kan ikke drive dem alle. Derfor sendes det gjennom forsterkere (to invertere etter hverandre) som deler signalet i to, og to, og to igjen. Alle veiene skal være like lange, og en vanlig form er et H-tre."
+    },
+    {
+      "term": "Clock skew (forskyvning)",
+      "def": "Appendiks E (ikke pensum): Forskjellen i ankomsttid for klokka mellom to punkter på brikken. Fire ting lager den: ledningene er ikke helt like lange, noen forsterkere driver flere vipper enn andre, brikken er varmere i midten enn i kanten, og to transistorer som skulle vært like, kommer aldri helt like ut av fabrikken."
+    },
+    {
+      "term": "Useful skew",
+      "def": "Appendiks E (ikke pensum): Har et trinn i kretsen litt tid til overs, kan man forsinke klokka til den ene vippa litt. Da låner det trange trinnet tid av det romslige. Et av de få stedene der en feilkilde har blitt et verktøy."
+    },
+    {
+      "term": "Faselåst sløyfe (PLL)",
+      "def": "Appendiks E (ikke pensum): Klokka starter i en liten kvartskrystall utenfor brikken, typisk rundt 25 megahertz. Inne på brikken ganger en faselåst sløyfe tallet opp til gigahertz. Den er en analog krets og følsom for støy."
+    },
+    {
+      "term": "Clock gating",
+      "def": "Appendiks E (ikke pensum): Å slå av klokka til de delene som ikke gjør noe. Det er en AND-port på klokkeledningen: den ene inngangen er klokka, den andre er et på-signal fra styringslogikken. Er på-signalet 0, står utgangen stille, og vippene bak får ingen flanker å reagere på."
+    },
+    {
+      "term": "Power gating",
+      "def": "Appendiks E (ikke pensum): Å kutte forsyningen til en hel blokk, så også lekkasjen forsvinner. Prisen er høy: blokka glemmer alt den sto med, og det tar ofte mange mikrosekunder å våkne. Korte pauser tar clock gating, lange tar power gating."
+    },
+    {
+      "term": "Metastabilitet",
+      "def": "Appendiks E (ikke pensum): Ser en vippe signalet midt i en overgang, kan den vake mellom 0 og 1 en stund. Ser kretsen bak på vippa mens den vaker, leser den søppel. Kuren er å sette to vipper etter hverandre: den første får lov til å vake."
+    },
+    {
+      "term": "Håndtrykk (asynkron)",
+      "def": "Appendiks E (ikke pensum): Å klare seg uten felles klokke: avsender og mottaker avtaler hver overføring med signaler, som når en rekker en kaffekopp til en annen. Det koster ekstra ledninger og logikk, og verktøyene er bygget for synkrone design."
+    },
+    {
+      "term": "GALS",
+      "def": "Appendiks E (ikke pensum): Globally asynchronous, locally synchronous. Brikken deles i øyer. Inne på hver øy går alt i takt med én klokke, og mellom øyene brukes håndtrykk. Kompromisset de fleste har landet på."
+    },
+    {
+      "term": "Uncore",
+      "def": "Appendiks E (ikke pensum): Det Intel kalte delen av brikken utenfor kjernene, fra Nehalem i 2008: den delte L3-cachen, minnekontrolleren og koblingene ut. Den fikk egen klokke, adskilt fra kjernene."
     }
   ]
 }

@@ -65,6 +65,10 @@
     {
       "term": "Common Vulnerabilities and Exposures (CVE)",
       "def": "Et nummer i den felles listen over kjente sikkerhetshull. Spectre har flere CVE-er, siden det finnes flere varianter."
+    },
+    {
+      "term": "Abstraksjonslekkasje",
+      "def": "At detaljer fra et lavere lag siver opp gjennom et lag som skulle skjult dem. Spectre er en lekkasje av akkurat den typen, og den siver opp hele veien fra mikroarkitekturen til nettleseren din."
     }
   ]
 }

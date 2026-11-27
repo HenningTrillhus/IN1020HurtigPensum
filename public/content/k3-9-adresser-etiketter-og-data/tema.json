@@ -88,6 +88,10 @@
     {
       "term": "Skriving til feil adresse",
       "def": "Et program som skriver til feil adresse, overskriver noe som tilfeldigvis lå der. Er det en instruksjon, kjører maskinen noe annet, og kan en utenforstående påvirke adressen, kan vedkommende bestemme hva som blir kjørt. Det ligger under mange sikkerhetshull."
+    },
+    {
+      "term": "Indeksregister",
+      "def": "Slik en ekte prosessor går gjennom en liste uten selvmodifiserende kode. Instruksjonen sier «hent fra adressen som står i registeret», og så teller du opp registeret i stedet for instruksjonen. Programmet ligger i ro."
     }
   ]
 }

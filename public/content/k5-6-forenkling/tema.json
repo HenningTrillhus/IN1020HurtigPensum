@@ -89,6 +89,14 @@
     {
       "term": "Karnaugh-diagram",
       "def": "En systematisk metode som garanterer at du er i mål for små uttrykk, og som gjør samme arbeid på et rutenett i stedet for i en lang rekke omskrivninger. Står i appendiks B og er ikke pensum."
+    },
+    {
+      "term": "Gray-kode",
+      "def": "Rekkefølgen 00, 01, 11, 10 på kantene av Karnaugh-rutenettet, oppkalt etter Frank Gray. Fra ett tall til det neste endrer nøyaktig én bit seg, så ruter som ligger inntil hverandre alltid hører sammen. (Appendiks B, ikke pensum.)"
+    },
+    {
+      "term": "Karnaugh-grupper",
+      "def": "Ruter med 1 samles i grupper på 2, 4 eller 8. Bare da forsvinner en hel variabel: en gruppe på to stryker én variabel, en gruppe på fire stryker to. (Appendiks B, ikke pensum.)"
     }
   ]
 }

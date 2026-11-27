@@ -79,6 +79,14 @@
     {
       "term": "Inn og ut (I/O)",
       "def": "Alt som flytter data inn og ut av maskinen, som tastatur, skjerm, disk og nettverk. Operativsystemet styrer enhetene med drivere."
+    },
+    {
+      "term": "Maskinvareabstraksjonslag (HAL)",
+      "def": "Lar operativsystemer snakke med maskinvaren gjennom et standardisert grensesnitt, uavhengig av de spesifikke maskinvarekomponentene."
+    },
+    {
+      "term": "Hypervisor",
+      "def": "Programmet som styrer virtualiseringen. Det skjuler detaljene ved den fysiske maskinvaren og fordeler ressursene mellom de virtuelle maskinene, som hver kan kjøre sitt eget operativsystem."
     }
   ]
 }
