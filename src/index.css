@@ -1284,3 +1284,4 @@ html[data-nav="same"]::view-transition-new(root) { animation-name: pageIn }
   :where(button, a, .card, .hit, .term, .tabs a, .terms-link, .start-btn) { transition: none }
   .mini.expanded, .mini { transition: none !important }
 }
+.mini [hidden] { display: none !important }

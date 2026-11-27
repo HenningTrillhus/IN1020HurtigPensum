@@ -481,11 +481,11 @@ export function MiniPlayer() {
       if (mode === 'open') {
         drag.current = null
         // Slipper du etter en god dra, gli helt opp. Ellers tilbake til baren.
-        if (-dy >= 40 || Date.now() - s.t < 250 && -dy > 15) setY(0, true)
+        if (-dy >= offset() * 0.4 || Date.now() - s.t < 250 && -dy > 25) setY(0, true)
         else { setY(offset(), true); timer.current = window.setTimeout(() => setExpanded(false), 300) }
       } else if (mode === 'close') {
         drag.current = null
-        if (dy >= 40 || Date.now() - s.t < 250 && dy > 15) closeSheet()
+        if (dy >= offset() * 0.4 || Date.now() - s.t < 250 && dy > 25) closeSheet()
         else setY(0, true)
       }
       return
@@ -505,24 +505,28 @@ export function MiniPlayer() {
       {expanded && <div className="mini-backdrop" ref={backdrop} onClick={closeSheet} aria-hidden />}
       <div ref={mini} className={`mini${expanded ? ' expanded' : ''}`} role="region" aria-label="Podkastspiller" onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd}
            onTouchCancel={() => { start.current = null; settle(360); window.setTimeout(() => setPeek(null), 230); if (drag.current === 'open') closeSheet(); else if (drag.current === 'close') { drag.current = null; setY(0, true) } }}>
-        {expanded ? (
+        {expanded && (
           <div className="mini-head">
             <button className="mini-btn small" onClick={closeSheet} aria-label="Lukk den store spilleren"><ChevronDown /></button>
             <span className="mini-grab" aria-hidden />
             <button className="mini-btn small" onClick={close} aria-label="Lukk podkasten helt"><CloseIcon /></button>
           </div>
-        ) : (
-          <>
-            <button className="mini-grab-btn" onClick={openSheet} aria-label="Åpne den store spilleren"><span className="mini-grab" aria-hidden /></button>
-            <button className="mini-close" onClick={close} aria-label="Lukk spilleren"><CloseIcon /></button>
-          </>
         )}
+        <button className="mini-grab-btn" hidden={expanded} onClick={openSheet} aria-label="Åpne den store spilleren"><span className="mini-grab" aria-hidden /></button>
+        <button className="mini-close" hidden={expanded} onClick={close} aria-label="Lukk spilleren"><CloseIcon /></button>
         {prev && <span className="mini-hint prev" aria-hidden>‹</span>}
         {next && <span className="mini-hint next" aria-hidden>›</span>}
         <div className="mini-clip">
           <div className="mini-slide" ref={slide}>
-            <PodPane track={track} playing={playing} time={time} duration={duration} auto={auto} big={expanded}
-              onToggle={() => toggle(track)} onSkip={skip} onSeek={seek} onAuto={() => setAuto(!auto)} onOpen={openSheet} />
+            {/* Den lille står alltid i DOM-en (skjult når den store er oppe). Fjernes elementet fingeren startet på midt i en dra, mister vi resten av berøringen. */}
+            <div className="mini-small" hidden={expanded}>
+              <PodPane track={track} playing={playing} time={time} duration={duration} auto={auto}
+                onToggle={() => toggle(track)} onSkip={skip} onSeek={seek} onAuto={() => setAuto(!auto)} onOpen={openSheet} />
+            </div>
+            {expanded && (
+              <PodPane track={track} playing={playing} time={time} duration={duration} auto={auto} big
+                onToggle={() => toggle(track)} onSkip={skip} onSeek={seek} onAuto={() => setAuto(!auto)} />
+            )}
           </div>
           {other && (
             <div className="mini-ghost" ref={ghost} aria-hidden style={{ transform: `translateX(${peek === 'next' ? '100%' : '-100%'})` }}>
