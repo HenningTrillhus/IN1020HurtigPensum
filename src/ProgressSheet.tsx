@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useScrollLock } from './scrollLock'
 import { createPortal } from 'react-dom'
 import { bannerOf, seenCount, videoCount, type Chapter } from './chapters'
 import { CloseIcon, LockIcon } from './Icons'
@@ -85,6 +86,7 @@ export default function ProgressSheet({ chapters, onClose }: { chapters: Chapter
   useEffect(() => { const t = window.setTimeout(() => setSettled(true), 700); return () => window.clearTimeout(t) }, [])
   const closeRef = useRef(close)
   closeRef.current = close
+  useScrollLock(backdropRef)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') closeRef.current() }
     document.addEventListener('keydown', onKey)

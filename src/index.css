@@ -1285,3 +1285,6 @@ html[data-nav="same"]::view-transition-new(root) { animation-name: pageIn }
   .mini.expanded, .mini { transition: none !important }
 }
 .mini [hidden] { display: none !important }
+
+/* Siden bak et åpent vindu står stille. */
+html.scroll-locked, html.scroll-locked body { overflow: hidden; overscroll-behavior: none }

@@ -4,6 +4,7 @@ import { CalcIcon, CloseIcon } from './Icons'
 import { Field, Head, Q, fmt, num } from './calcparts'
 import { Network, Perf, Security } from './CalcMore'
 import { Chars, Float } from './CalcData'
+import { useScrollLock } from './scrollLock'
 
 const group = (s: string, n = 4) => s.replace(new RegExp(`\\B(?=(.{${n}})+$)`, 'g'), ' ')
 
@@ -533,6 +534,8 @@ function CalcDialog({ onClose }: { onClose: () => void }) {
   const Active = TABS.find(t => t.id === tab)!.C
   const tabsRef = useRef<HTMLDivElement>(null)
   const bodyRef = useRef<HTMLDivElement>(null)
+  const backdropRef = useRef<HTMLDivElement>(null)
+  useScrollLock(backdropRef)
 
   // Fanen du velger glir på plass midt i fanelista, og innholdet starter øverst.
   const pick = (id: (typeof TABS)[number]['id']) => {
@@ -560,7 +563,7 @@ function CalcDialog({ onClose }: { onClose: () => void }) {
   }, [])
 
   return (
-    <div className={`calc-backdrop${closing ? ' closing' : ''}`} onClick={close}>
+    <div ref={backdropRef} className={`calc-backdrop${closing ? ' closing' : ''}`} onClick={close}>
       <div className="calc" role="dialog" aria-modal="true" aria-label="Kalkulator" onClick={e => e.stopPropagation()}>
         <div className="calc-head">
           <div className="calc-title"><span className="calc-mark" aria-hidden><CalcIcon /></span><div><strong>Kalkulator</strong><small>Verktøy til pensum</small></div></div>
