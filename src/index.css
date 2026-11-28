@@ -1322,3 +1322,13 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; overscroll-behav
 .exphil-part .pod-row { gap: 10px }
 .exphil-start .start-btn:not(.alt) { background: color-mix(in srgb, var(--ch) 38%, #000); border-color: color-mix(in srgb, var(--ch) 60%, #000) }
 :root[data-theme="light"] .exphil-start .start-btn:not(.alt) { background: color-mix(in srgb, var(--ch) 55%, #000) }
+
+/* Exphil-knappen viser navnet, så det er tydelig hva den gjør. */
+.tool-row .exphil-toggle { width: auto; min-width: 0; padding: 0 13px 0 11px; gap: 6px; border-radius: 99px; flex: none }
+.exphil-toggle .exphil-label { font: 600 14px/1 system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: .01em }
+.exphil-toggle > span:first-child { font-size: 19px }
+@media (max-width: 345px) {
+  .tool-row .exphil-toggle { width: auto; min-width: 0; padding: 0 10px 0 9px; gap: 4px }
+  .exphil-toggle .exphil-label { font-size: 12.5px }
+}
+.tool-row .exphil-toggle { display: inline-flex; flex-direction: row; align-items: center; justify-content: center; white-space: nowrap }
