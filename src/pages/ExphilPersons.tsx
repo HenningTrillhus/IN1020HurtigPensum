@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import type { Podcast, Topic } from '../types'
 import PodButtons from '../PodButtons'
 import BugButton from '../BugButton'
 import { addPodcastQueues } from '../player'
@@ -8,7 +9,13 @@ import NotFound from './NotFound'
 
 const base = import.meta.env.BASE_URL + 'content/exphil/'
 
-interface Person { id: string; name: string; tag: string; who: string; idea: string; podcasts: string[] }
+interface Person { id: string; name: string; tag: string; who: string; idea: string; podcasts: string[]; podcast?: Podcast }
+
+/** Alle personpodkastene som ett tema, så spilleren kan bla mellom dem. */
+const personTopic = (people: Person[]): Topic => ({
+  id: 'exphil/personer', chapter: 'Exphil', chapterKey: 'exphil', title: 'Personer', description: 'Én podkast om hver filosof', videos: [],
+  podcasts: people.flatMap(p => (p.podcast ? [p.podcast] : [])),
+})
 
 /** Boksene i delen «Personer»: trykk for å åpne og se hvem de var, ideen deres og podkastene som tar dem opp. */
 function PeopleList({ people, parts }: { people: Person[]; parts: Part[] }) {
@@ -34,6 +41,12 @@ function PeopleList({ people, parts }: { people: Person[]; parts: Part[] }) {
                   <p>{pe.who}</p>
                   <h3>Ideologi og ideer</h3>
                   <p>{pe.idea}</p>
+                  {pe.podcast && (
+                    <div className="person-pods">
+                      <h3>Podkast · {pe.name}</h3>
+                      <PodButtons topic={{ ...personTopic(people), podcasts: [pe.podcast] }} banner={`${base}personer/${pe.id}.webp`} />
+                    </div>
+                  )}
                   {topics.map(({ part, list }) => (
                     <div key={part.id} className="person-pods">
                       <h3>Podkast · {part.title}</h3>
@@ -63,7 +76,7 @@ export default function ExphilPersons() {
       fetch(base + 'personer.json').then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<Person[]> }),
       fetch(base + 'index.json').then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<{ parts: Part[] }> }),
     ])
-      .then(([pe, d]) => { if (alive) { setPeople(pe); setParts(d.parts); addPodcastQueues(d.parts.map(asTopic)) } })
+      .then(([pe, d]) => { if (alive) { setPeople(pe); setParts(d.parts); addPodcastQueues([...d.parts.map(asTopic), personTopic(pe)]) } })
       .catch(() => { if (alive) setError(true) })
     return () => { alive = false }
   }, [])

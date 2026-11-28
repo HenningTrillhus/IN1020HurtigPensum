@@ -7,7 +7,13 @@
     "idea": "Hans visdom er å vite at han ikke vet. Med spørsmål og kryssforhør (elenktisk metode) avslører han innbilt visdom, og han ville ikke slutte å filosofere selv om det kostet ham livet.",
     "podcasts": [
       "vite/vite-2.m4a"
-    ]
+    ],
+    "podcast": {
+      "title": "Sokrates: forsvarstale til exphil-eksamen",
+      "file": "sokrates.m4a",
+      "icon": "exphil-person-sokrates",
+      "duration": 323
+    }
   },
   {
     "id": "platon",
@@ -19,7 +25,13 @@
       "tekster/tekst-1.m4a",
       "vite/vite-2.m4a",
       "vaere/vaere-1.m4a"
-    ]
+    ],
+    "podcast": {
+      "title": "Hvorfor all læring er gjenerindring",
+      "file": "platon.m4a",
+      "icon": "exphil-person-platon",
+      "duration": 272
+    }
   },
   {
     "id": "aristoteles",
@@ -32,7 +44,13 @@
       "tekster/tekst-3.m4a",
       "vaere/vaere-1.m4a",
       "gjore/gjore-1.m4a"
-    ]
+    ],
+    "podcast": {
+      "title": "Aristoteles om naturens hensikt og lykke",
+      "file": "aristoteles.m4a",
+      "icon": "exphil-person-aristoteles",
+      "duration": 355
+    }
   },
   {
     "id": "galilei",
@@ -42,7 +60,13 @@
     "idea": "Kunnskap om naturen skal hvile på observasjon. Med teleskopet viste han at solflekkene sitter på solen og at himmelen er foranderlig, i strid med Aristoteles.",
     "podcasts": [
       "vite/vite-1.m4a"
-    ]
+    ],
+    "podcast": {
+      "title": "Solflekkene som knuste Aristoteles",
+      "file": "galilei.m4a",
+      "icon": "exphil-person-galilei",
+      "duration": 327
+    }
   },
   {
     "id": "locke",
@@ -53,7 +77,13 @@
     "podcasts": [
       "tekster/tekst-5.m4a",
       "gjore/gjore-2.m4a"
-    ]
+    ],
+    "podcast": {
+      "title": "Derfor trenger vi staten ifølge Locke",
+      "file": "locke.m4a",
+      "icon": "exphil-person-locke",
+      "duration": 351
+    }
   },
   {
     "id": "mill",
@@ -64,7 +94,13 @@
     "podcasts": [
       "tekster/tekst-7.m4a",
       "gjore/gjore-1.m4a"
-    ]
+    ],
+    "podcast": {
+      "title": "John Stuart Mills utilitarisme forklart",
+      "file": "mill.m4a",
+      "icon": "exphil-person-mill",
+      "duration": 439
+    }
   },
   {
     "id": "einstein",
@@ -75,7 +111,13 @@
     "podcasts": [
       "tekster/tekst-8.m4a",
       "vite/vite-2.m4a"
-    ]
+    ],
+    "podcast": {
+      "title": "Ren og anvendt geometri hos Einstein",
+      "file": "einstein.m4a",
+      "icon": "exphil-person-einstein",
+      "duration": 341
+    }
   },
   {
     "id": "lakatos",
@@ -85,7 +127,13 @@
     "idea": "Skillet mellom vitenskap og pseudovitenskap går ved forskningsprogrammer, ikke enkeltteorier: en hard kjerne, et beskyttelsesbelte og en heuristikk. Et program er progressivt hvis det forutsier nye fakta, og degenererende hvis det bare redder seg med ad hoc-hypoteser.",
     "podcasts": [
       "vite/vite-1.m4a"
-    ]
+    ],
+    "podcast": {
+      "title": "Slik skiller Lakatos vitenskap fra pseudovitenskap",
+      "file": "lakatos.m4a",
+      "icon": "exphil-person-lakatos",
+      "duration": 288
+    }
   },
   {
     "id": "foot",
@@ -95,7 +143,13 @@
     "idea": "Dydsetikken brukt på eutanasi: rettferdighet og barmhjertighet gir to grunner til å spørre om det er riktig å forårsake død. Ikke-frivillig aktiv eutanasi krenker retten til liv, og hun advarer mot misbruk ved legalisering.",
     "podcasts": [
       "gjore/gjore-1.m4a"
-    ]
+    ],
+    "podcast": {
+      "title": "Philippa Foots syn på dødshjelp",
+      "file": "foot.m4a",
+      "icon": "exphil-person-foot",
+      "duration": 405
+    }
   },
   {
     "id": "naess",
@@ -115,7 +169,13 @@
     "idea": "Genene er replikatorer, og vi er deres overlevelsesmaskiner. Genene er «egoistiske» på genets nivå, men det betyr ikke at vi må være det: vi kan lære altruisme og trosse genene.",
     "podcasts": [
       "vaere/vaere-2.m4a"
-    ]
+    ],
+    "podcast": {
+      "title": "Er vi bare genenes overlevelsesmaskiner",
+      "file": "dawkins.m4a",
+      "icon": "exphil-person-dawkins",
+      "duration": 342
+    }
   },
   {
     "id": "street",
@@ -125,7 +185,13 @@
     "idea": "Evolusjonen har formet verdiene våre etter reproduktiv suksess. Er verdi sinnsuavhengig, har vi ingen grunn til å tro at vi treffer sannheten, så antirealismen er mer rimelig enn realismen.",
     "podcasts": [
       "vaere/vaere-2.m4a"
-    ]
+    ],
+    "podcast": {
+      "title": "Sharon Street og det darwinistiske dilemmaet",
+      "file": "street.m4a",
+      "icon": "exphil-person-street",
+      "duration": 337
+    }
   },
   {
     "id": "haslanger",
@@ -135,7 +201,13 @@
     "idea": "Kategorier som kjønn kan være sosialt konstruert som idé, objekt og slag. Konstruert betyr ikke illusjon: kjønn (gender) er en posisjon i sosiale relasjoner, ikke anatomi (sex).",
     "podcasts": [
       "vaere/vaere-2.m4a"
-    ]
+    ],
+    "podcast": {
+      "title": "Sally Haslangers teori om sosialt kjønn",
+      "file": "haslanger.m4a",
+      "icon": "exphil-person-haslanger",
+      "duration": 333
+    }
   },
   {
     "id": "wikforss",
@@ -145,7 +217,13 @@
     "idea": "Vi er ikke faktaresistente, men kunnskapsresistente: vi unngår informasjon og tror det vi vil tro. Kunnskap krever overbevisning, sannhet og evidens, og fallibilisme er noe annet enn skeptisisme.",
     "podcasts": [
       "vite/vite-1.m4a"
-    ]
+    ],
+    "podcast": {
+      "title": "Åsa Wikforss og kunnskapsresistens til exphil",
+      "file": "wikforss.m4a",
+      "icon": "exphil-person-wikforss",
+      "duration": 321
+    }
   },
   {
     "id": "velleman",
@@ -155,7 +233,13 @@
     "idea": "Går gjennom argumentene for en rett til å forkorte livet, bygget på velvære og autonomi. Han kritiserer at verdi skal være relativ til personlige interesser, og mener at et liv har verdi også for andre, så det finnes ingen generell rett til å velge mellom liv og død. Legalisering har dessuten bivirkninger.",
     "podcasts": [
       "gjore/gjore-1.m4a"
-    ]
+    ],
+    "podcast": {
+      "title": "Velleman om verdighet og assistert selvmord",
+      "file": "velleman.m4a",
+      "icon": "exphil-person-velleman",
+      "duration": 323
+    }
   },
   {
     "id": "benatar",
@@ -165,6 +249,12 @@
     "idea": "Å bli til er en skade, så det er moralsk galt å få barn. Livet er verre enn folk tror etter både hedonisme, begjærtilfredsstillelse og objektive lister, og risikoen for alvorlig skade, «reproduktiv russisk rulett», bæres av barnet.",
     "podcasts": [
       "gjore/gjore-1.m4a"
-    ]
+    ],
+    "podcast": {
+      "title": "Hvorfor det er galt å få barn",
+      "file": "benatar.m4a",
+      "icon": "exphil-person-benatar",
+      "duration": 271
+    }
   }
 ]

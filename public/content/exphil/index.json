@@ -24,6 +24,13 @@
           "icon": "exphil-pod4",
           "duration": 1395,
           "description": "Tekster: Sokrates, Menon, Kant (Kritikk av den rene fornuft), Einstein"
+        },
+        {
+          "title": "Oppsummering: Vite",
+          "file": "vite-3.m4a",
+          "icon": "exphil-oppsummering",
+          "duration": 378,
+          "description": "Kort oppsummering av hele delen"
         }
       ]
     },
@@ -45,6 +52,13 @@
           "icon": "exphil-pod5",
           "duration": 1376,
           "description": "Tekster: Dawkins, Street, Haslanger, Appiah"
+        },
+        {
+          "title": "Oppsummering: Være",
+          "file": "vaere-3.m4a",
+          "icon": "exphil-oppsummering",
+          "duration": 333,
+          "description": "Kort oppsummering av hele delen"
         }
       ]
     },
@@ -66,6 +80,13 @@
           "icon": "exphil-pod6",
           "duration": 1763,
           "description": "Tekster: Locke, Held, Næss, Sylvan"
+        },
+        {
+          "title": "Oppsummering: Gjøre",
+          "file": "gjore-3.m4a",
+          "icon": "exphil-oppsummering",
+          "duration": 334,
+          "description": "Kort oppsummering av hele delen"
         }
       ]
     },
