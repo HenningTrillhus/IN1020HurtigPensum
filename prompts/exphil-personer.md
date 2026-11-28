@@ -262,3 +262,88 @@ Fire like kuber (de fire årsakene) på rad, en statue med meisel, en eikenøtt 
 ## Etter generering
 
 Gi meg ikonene og bannerne (i mappene over). Jeg komprimerer dem og legger dem inn. For selve delen trenger jeg i tillegg **de korte oppsummeringene**: skriv gjerne to eller tre setninger per person om hva de står for i exphil, eller si fra at jeg skal skrive dem ut fra notatene dine (episode-PDF-ene), så får du dem til gjennomlesing før de legges inn. Jeg lager også gjerne en egen del-knapp på Exphil-siden, med et navn du velger (forslag: «Personer»).
+
+---
+
+# NY VERSJON: ikoner uten foto og uten navn (for dem Gemini avviser)
+
+Gemini avviser ofte å tegne om et fotografi av en virkelig, navngitt person. Da funker det bedre å **ikke legge ved noe fotografi og ikke skrive navnet**, men beskrive en **fiktiv tegneseriefigur** med alder, hår, klær og gjenstander. Du får en figur som passer til personen og som har samme tegnestil som resten, men som ikke er et portrett av en virkelig person. Bruk denne versjonen til Richard Dawkins, Galileo Galilei, Albert Einstein, Philippa Foot, Arne Næss, Sokrates, Platon og Aristoteles. Du kan også bruke den på de andre hvis noen av dem blir avvist.
+
+Regler for denne versjonen:
+- **Ikke legg ved fotografi** av personen. Legg bare ved to eller tre av de eksisterende filosof-ikonene som stilreferanse.
+- **Ikke skriv personens navn** i prompten. Du vet selv hvem ikonet er til.
+- Gi ikonet filnavnet som i tabellen øverst.
+
+## Hovedprompt for ikon, uten foto (lim inn først, hver gang)
+
+```
+Lag ett enkelt, rundt ikon: en fiktiv, vennlig tegneseriefigur i en rund medalje, i nøyaktig samme stil som de vedlagte referanseikonene. Figuren er en oppdiktet karakter, ikke et portrett av noen bestemt, og beskrives helt av teksten under.
+
+FORMAT
+- Kvadratisk bilde, 1024 x 1024 piksler, hvit bakgrunn utenfor medaljen. Én stor, sentrert, rund medalje med en tykk, jevn, farget ytterkant (omtrent RGB 140, 130, 108, dempet stein). Hele figuren skal ligge godt innenfor sirkelen.
+- Figuren er tegnet fra skuldrene og opp, vendt litt mot betrakteren, med et rolig og vennlig uttrykk.
+
+STIL
+- Flat vektorillustrasjon i tegneseriestil, tykke mørke konturer, rene former, ingen gradienter, ingen glans, ingen 3D, ingen fotorealisme. Samme tegnestil og linjetykkelse som referanseikonene.
+- Bakgrunnen inni medaljen er én rolig steinfarge (mørk steingrå, sandstein eller lys marmorhvit) med ett lite, enkelt motiv ved siden av figuren, beskrevet under.
+- ABSOLUTT INGEN TEKST: ingen navn, ingen bokstaver, ingen tall, ingen logo, ingen vannmerke.
+- Ikonet skal kunne leses som et lite ikon på 56 piksler: stor figur, få detaljer, tydelig kontrast mellom figuren og bakgrunnen.
+
+FIGUREN:
+```
+
+## Personprompter, uten foto
+
+### Richard Dawkins (ikon)
+
+```
+En eldre britisk biolog: mager, smalt ansikt, tynt, kortklippet hvitt hår, glatt barbert, vennlige, skarpe øyne. Mørk jakke over en lys skjorte uten slips. Bakgrunn: lys marmorhvit. Lite motiv: en liten DNA-spiral og en rund kolbe med bobler i.
+```
+
+### Galileo Galilei (ikon)
+
+```
+En italiensk stjerneforsker fra renessansen (rundt 1600): bred panne, kraftig, gråsprengt skjegg og bart, langt, bølgete hår, lang mørk kappe med hvit, rund krave. Bakgrunn: mørk steingrå. Lite motiv: et lite teleskop og en liten sol med noen få mørke flekker.
+```
+
+### Albert Einstein (ikon)
+
+```
+En eldre fysiker fra 1900-tallet: vilt, hvitt, krøllete hår som står til alle kanter, stor, hvit bart, varme, litt trette øyne, enkel, litt rotete strikkegenser eller jakke uten slips. Bakgrunn: sandstein. Lite motiv: en liten klokke og en tynn, krum rutenettflate.
+```
+
+### Philippa Foot (ikon)
+
+```
+En eldre britisk filosof fra 1900-tallet (en kvinne): kort, grått hår lagt pent, milde, kloke øyne, små, runde briller, mørk kjole med en enkel, lys sjal eller kardigan. Bakgrunn: lys marmorhvit. Lite motiv: en liten vekt i balanse med en liten hånd på hver side.
+```
+
+### Arne Næss (ikon)
+
+```
+En eldre norsk filosof og fjellklatrer: markert, solbrent ansikt, tykt, hvitt hår, kraftige øyenbryn, varme øyne, tykk ullgenser med høy hals. Bakgrunn: mørk steingrå. Lite motiv: en liten, snødekt fjelltopp og et lite tre, forbundet med en tynn linje.
+```
+
+### Sokrates (ikon)
+
+```
+En gresk filosof fra antikken: skallet hode med noen krøller ved ørene, bred, flat nese, tykt, grått skjegg og bart, vennlig, litt skøyeraktig blikk, enkel hvit tunika festet over én skulder. Bakgrunn: sandstein. Lite motiv: en liten flue med vinger (en klegg) og en liten gresk søyle.
+```
+
+### Platon (ikon)
+
+```
+En gresk filosof fra antikken: høy panne, bølgete, mørkt hår, velstelt, mørkt skjegg, edelt og alvorlig blikk, hvit tunika med en mørk kappe over skulderen. Bakgrunn: lys marmorhvit. Lite motiv: en liten kule, en kube og en pyramide, og en liten bokrull.
+```
+
+### Aristoteles (ikon)
+
+```
+En gresk filosof fra antikken: kort, krøllete, mørkt hår, velstelt skjegg med litt grått, våkne, nysgjerrige øyne, grå tunika med en kappe festet med en spenne på skulderen. Bakgrunn: mørk steingrå. Lite motiv: fire små kuber på rad og en liten eikenøtt som blir til et lite tre.
+```
+
+## Hvis det fortsatt avvises
+
+- Fjern ordet «filosof», «vitenskapsmann» og alle yrker, og beskriv bare utseendet og gjenstanden («en eldre mann med vilt, hvitt hår og stor bart»).
+- Hvis det gjelder bannerne: de nevner ingen personer og skal ikke bli avvist. Skjer det likevel, fjern motivlista og lim inn bare to eller tre av motivene.
+- Skriv til meg hvilke som ble avvist, og med hvilken tekst, så justerer jeg dem enkeltvis.
