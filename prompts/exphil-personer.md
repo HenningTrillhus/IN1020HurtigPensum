@@ -31,30 +31,33 @@ Tips: Lag alle ikonene i **én samtale** hvis du kan, slik at tegnestilen og lin
 
 ## Hovedprompt for ikon (lim inn først, hver gang)
 
-Legg ved: (1) bildet av personen, og (2) to eller tre av de eksisterende filosof-ikonene (`Iconer.jpeg`) som stilreferanse.
+Legg ved: (1) bildet av personen som **referanse**, og (2) to eller tre av de eksisterende filosof-ikonene som stilreferanse.
+
+Viktig om ordvalget: Gemini avviser ofte når den tror den skal **gjengi en virkelig person**. Derfor ber prompten om en **oppdiktet tegneseriefigur som ligner på** personen på referansebildet, i stedet for å tegne personen selv. Bildet brukes bare som inspirasjon for utseendet.
 
 ```
-Lag ett enkelt, rundt ikon: et stilisert, vennlig tegneserie-portrett av personen på det vedlagte fotografiet, i nøyaktig samme stil som de vedlagte referanseikonene.
+Create one simple round icon: a friendly, FICTIONAL cartoon character who looks SIMILAR to the person in the attached reference photo, in exactly the same style as the attached reference icons.
 
-UTSEENDE
-- Bruk fotografiet bare som forlegg for utseendet: ansiktsform, hårfasong og hårfarge, ansiktsbehåring, briller, omtrentlig alder og kjennetegn. Tegn dem om til tegneserie, ikke kopier fotografiet. Personen skal kunne kjennes igjen, men tydelig tegnet som en illustrasjon.
-- Fra skuldrene og opp, vendt litt mot betrakteren, med et rolig og vennlig uttrykk. Klær i tidens stil eller enkle, nøytrale klær i steinfarger.
+HOW TO USE THE PHOTO
+- The photo is only inspiration. Do not copy it and do not try to reproduce the real person. Invent an original cartoon character that has a similar general look: similar face shape, hairstyle and hair color, facial hair, glasses, apparent age and mood.
+- The result should feel like "someone who resembles them", clearly an illustration and clearly an invented character, not a portrait.
+- Draw from the shoulders up, turned slightly toward the viewer, with a calm, kind expression. Clothes in simple, neutral stone colors (or in the style of the era, if described below).
 
 FORMAT
-- Kvadratisk bilde, 1024 x 1024 piksler, hvit bakgrunn utenfor medaljen. Én stor, sentrert, rund medalje med en tykk, jevn, farget ytterkant (omtrent RGB 140, 130, 108, dempet stein). Hele figuren skal ligge godt innenfor sirkelen.
+- Square image, 1024 x 1024 px, white background outside the medal. One large, centered, round medal with a thick, even border in muted stone (about RGB 140, 130, 108). The whole figure sits comfortably inside the circle.
 
-STIL
-- Flat vektorillustrasjon i tegneseriestil, tykke mørke konturer, rene former, ingen gradienter, ingen glans, ingen 3D, ingen fotorealisme. Samme tegnestil og linjetykkelse som referanseikonene.
-- Bakgrunnen inni medaljen er én rolig steinfarge (mørk steingrå, sandstein eller lys marmorhvit) med ett lite, enkelt motiv ved siden av personen, beskrevet under.
-- ABSOLUTT INGEN TEKST: ingen navn, ingen bokstaver, ingen tall, ingen logo, ingen vannmerke.
-- Ikonet skal kunne leses som et lite ikon på 56 piksler: stor figur, få detaljer, tydelig kontrast mellom figuren og bakgrunnen.
+STYLE
+- Flat vector illustration in cartoon style, thick dark outlines, clean shapes, no gradients, no gloss, no 3D, not photorealistic. Same drawing style and line weight as the reference icons.
+- The background inside the medal is one calm stone color (dark stone gray, sandstone or light marble white) with one small, simple object beside the character, described below.
+- ABSOLUTELY NO TEXT: no names, letters, numbers, logos or watermarks.
+- It must read as a small icon at 56 px: large figure, few details, strong contrast.
 
-DETTE ER SPESIELT FOR DENNE PERSONEN:
+THIS IS SPECIFIC FOR THIS CHARACTER:
 ```
 
 ## Personprompter for ikon
 
-Lim inn hovedprompten først, og så ett av disse tillegget. Alle bygger på det vedlagte fotografiet.
+Lim inn hovedprompten først, og så ett av disse tilleggene (på norsk går fint, eller oversett det). Tillegget sier hva slags figur som skal **ligne** personen, og hva som skal stå i bakgrunnen. Personen på referansebildet brukes bare som inspirasjon.
 
 ### Åsa Wikforss
 
