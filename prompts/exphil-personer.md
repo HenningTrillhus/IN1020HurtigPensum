@@ -347,3 +347,100 @@ En gresk filosof fra antikken: kort, krøllete, mørkt hår, velstelt skjegg med
 - Fjern ordet «filosof», «vitenskapsmann» og alle yrker, og beskriv bare utseendet og gjenstanden («en eldre mann med vilt, hvitt hår og stor bart»).
 - Hvis det gjelder bannerne: de nevner ingen personer og skal ikke bli avvist. Skjer det likevel, fjern motivlista og lim inn bare to eller tre av motivene.
 - Skriv til meg hvilke som ble avvist, og med hvilken tekst, så justerer jeg dem enkeltvis.
+
+---
+
+# VERSJON 3: engelsk, helt generiske figurer, og en reserve uten personer
+
+Hvis Gemini fortsatt avviser, kan det være at beskrivelsene er så spesifikke at den leser dem som en bestemt, virkelig person (vilt hvitt hår og stor bart er for eksempel veldig gjenkjennelig). Her er derfor figurene gjort mer **generiske** (alder, rolig uttrykk, klær, én gjenstand), og promptene er på **engelsk**, som bildegeneratorer ofte tar bedre. Den enkleste måten å få det til å gå gjennom er å la **gjenstanden** vise hvem det er.
+
+Legg ved bare filosof-ikonene som stilreferanse. Ingen foto, ingen navn.
+
+## Hovedprompt for ikon, engelsk (lim inn først, hver gang)
+
+```
+Create one simple round icon: a friendly, fictional cartoon character inside a round medal, in exactly the same style as the attached reference icons. The character is an invented figure, not a portrait of anyone.
+
+FORMAT
+- Square image, 1024 x 1024 px, white background outside the medal. One large, centered, round medal with a thick, even border in muted stone (about RGB 140, 130, 108). The whole figure sits comfortably inside the circle.
+- The character is drawn from the shoulders up, turned slightly toward the viewer, with a calm, kind expression.
+
+STYLE
+- Flat vector illustration in cartoon style, thick dark outlines, clean shapes, no gradients, no gloss, no 3D, not photorealistic. Same drawing style and line weight as the reference icons.
+- The background inside the medal is one calm stone color (dark stone gray, sandstone, or light marble white) with one small, simple object beside the character, described below.
+- ABSOLUTELY NO TEXT: no names, letters, numbers, logos or watermarks.
+- It must read as a small icon at 56 px: large figure, few details, strong contrast.
+
+THE CHARACTER AND THE OBJECT:
+```
+
+## Personprompter, engelsk og generisk
+
+### Dawkins (ikon)
+
+```
+An elderly scientist with short, thin white hair, clean-shaven, a gentle smile, dark jacket over a light shirt. Background: light marble white. Object: a small DNA helix and a round flask with bubbles.
+```
+
+### Galilei (ikon)
+
+```
+A bearded scholar from around the year 1600, with a thoughtful look, long wavy hair, a dark gown with a white round collar. Background: dark stone gray. Object: a small telescope and a small sun with a few dark spots.
+```
+
+### Einstein (ikon)
+
+```
+A kindly elderly physicist with untidy gray hair and a bushy mustache, a warm, tired smile, a simple knitted cardigan. Background: sandstone. Object: a small clock and a thin curved grid surface.
+```
+
+### Foot (ikon)
+
+```
+An elderly woman scholar with short gray hair, small round glasses and a calm, wise expression, a dark dress with a light cardigan. Background: light marble white. Object: a small balance scale with a tiny hand on each side.
+```
+
+### Næss (ikon)
+
+```
+An elderly outdoorsman professor with thick white hair, strong eyebrows and weathered skin, a chunky wool sweater with a high collar. Background: dark stone gray. Object: a small snow-capped mountain peak and a small tree joined by a thin line.
+```
+
+### Sokrates (ikon)
+
+```
+An ancient Greek thinker, bald with a few curls at the ears, a broad snub nose, a thick gray beard, a mischievous kind look, a simple white tunic over one shoulder. Background: sandstone. Object: a small winged fly and a small Greek column.
+```
+
+### Platon (ikon)
+
+```
+An ancient Greek thinker with a high forehead, wavy dark hair, a neat dark beard, a noble, serious look, a white tunic with a dark cloak. Background: light marble white. Object: a small sphere, cube and pyramid, and a small scroll.
+```
+
+### Aristoteles (ikon)
+
+```
+An ancient Greek thinker with short curly dark hair, a neat beard with a little gray, curious bright eyes, a gray tunic with a cloak fastened by a brooch. Background: dark stone gray. Object: four small cubes in a row and a small acorn growing into a tiny tree.
+```
+
+## Reserve: ikon uten person (virker alltid)
+
+Hvis en person fortsatt blir avvist, lager du et ikon som bare viser **gjenstandene**, i samme medalje. Det er tryggere, og ikonene hører fortsatt tydelig sammen. Bruk den engelske hovedprompten, men bytt ut avsnittet «The character is drawn…» med dette, og lim inn objektlinjen under.
+
+```
+Instead of a character, the medal shows only the objects below, large and centered, arranged as a simple, balanced still life on a calm stone-colored background. No people, no faces, no hands.
+```
+
+| Person | Objekter (lim inn som siste linje) |
+|---|---|
+| Dawkins | A large DNA helix with a round flask with bubbles beside it. |
+| Galilei | A large telescope on a stand pointing at a small sun with a few dark spots. |
+| Einstein | A large clock above a thin curved grid surface, with a small planet orbiting a sun. |
+| Foot | A large balance scale with a small key on one side and a small heart outline on the other. |
+| Næss | A snow-capped mountain peak with a tree in front of it and a thin web of lines connecting them. |
+| Sokrates | A large winged fly beside a Greek column and a small torch. |
+| Platon | A sphere, a cube and a pyramid floating above a ladder that leads to a light, with a scroll. |
+| Aristoteles | Four equal cubes in a row, a small statue with a chisel, and an acorn growing into a tree. |
+
+Skriv til meg hva Gemini svarer hvis noen av disse fortsatt blir avvist (kopier teksten), så retter jeg dem enkeltvis.
