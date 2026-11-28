@@ -17,6 +17,7 @@ import { MiniPlayer, PlayerProvider, registerPodcastQueues } from './player'
 import NotFound from './pages/NotFound'
 import ChapterTerms from './pages/ChapterTerms'
 import Shuffle from './pages/Shuffle'
+import Exphil from './pages/Exphil'
 import ConsentBanner from './ConsentBanner'
 import MovedNotice from './MovedNotice'
 import WelcomeModal from './WelcomeModal'
@@ -30,6 +31,7 @@ const SITE = 'IN1020 Hurtigpensum'
 const pageOf = (hash: string): { key: string | null; depth: number } => {
   const [, a, b, c] = hash.replace('#', '').split('/')
   if (!a) return { key: 'home', depth: 0 }
+  if (a === 'exphil') return { key: 'exphil', depth: 1 }
   if (a === 'kap' && b && !c) return { key: `kap/${b}`, depth: 1 }
   if (a === 'kap' && b && c === 'begreper') return { key: `kap/${b}/begreper`, depth: 2 }
   return { key: null, depth: 3 }
@@ -150,6 +152,8 @@ function AppInner({ onChapters }: { onChapters: (c: Chapter[]) => void }) {
       title = 'Statistikk'
     } else if (a === 'shuffle') {
       title = `Bland videoer · ${SITE}`
+    } else if (a === 'exphil') {
+      title = `Exphil · ${SITE}`
     } else if (a === 'kap') {
       const c = chapters.find(x => x.key === b)
       if (c) title = `${sub === 'begreper' ? 'Fagbegreper i ' : ''}${c.label}${c.title ? ` – ${c.title}` : ''} · ${SITE}`
@@ -163,6 +167,7 @@ function AppInner({ onChapters }: { onChapters: (c: Chapter[]) => void }) {
     // Beskrivelsen følger siden, så delte lenker og søkemotorer ikke bare ser forsidens tekst.
     let desc: string | undefined
     if (a === 'kap') desc = chapters.find(x => x.key === b)?.title
+    else if (a === 'exphil') desc = 'Eksamensforberedelse i filosofi: vite, være og gjøre'
     else if (a !== 'admin' && a !== 'shuffle') desc = topics.find(x => x.id === a)?.description
     const meta = document.querySelector('meta[name="description"]')
     if (meta) {
@@ -194,6 +199,7 @@ function AppInner({ onChapters }: { onChapters: (c: Chapter[]) => void }) {
   // Skjult statistikkside. Finnes bare som lenke (#/admin/<nøkkel>), og nøkkelen sjekkes på serveren.
   if (a === 'admin') return <Admin topics={topics} secret={b ?? ''} />
   if (a === 'shuffle') return <Shuffle topics={topics} root={base} />
+  if (a === 'exphil') return <Exphil />
 
   const topic = topics.find(t => t.id === a)
   if (!topic) return a ? <NotFound /> : <Overview chapters={chapters} courseUrl={courseUrl} exam={exam} />

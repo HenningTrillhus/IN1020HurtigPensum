@@ -1,0 +1,28 @@
+{
+  "exam": {
+    "date": "2026-12-01T09:30",
+    "label": "Eksamen i exphil"
+  },
+  "title": "Exphil",
+  "description": "Eksamensforberedelse i filosofi i tre deler: vite, være og gjøre.",
+  "parts": [
+    {
+      "id": "vite",
+      "title": "Vite",
+      "description": "Hva kan vi vite, og hvordan kan vi vite det?",
+      "podcasts": []
+    },
+    {
+      "id": "vaere",
+      "title": "Være",
+      "description": "Hva er det som finnes, og hva vil det si å være noe?",
+      "podcasts": []
+    },
+    {
+      "id": "gjore",
+      "title": "Gjøre",
+      "description": "Hva bør vi gjøre, og hvorfor?",
+      "podcasts": []
+    }
+  ]
+}

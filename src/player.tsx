@@ -37,10 +37,21 @@ export const trackFor = (topic: Topic, p: Podcast): Track => ({
 // Alle episodene, per kapittel og i kapittelets rekkefølge. Brukes til å finne neste og forrige episode.
 let queues = new Map<string, Track[]>()
 let topicChapter = new Map<string, string>()
+let mainTopics: Topic[] = []
+let extraTopics: Topic[] = []
 export function registerPodcastQueues(topics: Topic[]) {
+  mainTopics = topics
+  rebuild()
+}
+/** Temaer utenfor kapittellista (Exphil) tas med i rekkefølgen, så sveip og Auto virker der også. */
+export function addPodcastQueues(topics: Topic[]) {
+  extraTopics = topics
+  rebuild()
+}
+function rebuild() {
   const m = new Map<string, Track[]>()
   const tc = new Map<string, string>()
-  for (const t of topics) {
+  for (const t of [...mainTopics, ...extraTopics]) {
     tc.set(t.id, chapterInfo(t).key)
     for (const p of t.podcasts ?? []) {
       const tr = trackFor(t, p)
@@ -182,7 +193,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     if (!track || !auto) return
     const on = () => {
       const [, a, b] = location.hash.replace('#', '').split('/')
-      const ch = a === 'kap' ? b : topicChapter.get(a ?? '')
+      const ch = a === 'kap' ? b : a === 'exphil' ? 'exphil' : topicChapter.get(a ?? '')
       if (ch !== track.chapter) setAuto(false)
     }
     window.addEventListener('hashchange', on)

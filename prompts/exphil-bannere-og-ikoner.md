@@ -1,0 +1,121 @@
+# Exphil: bannere og podkastikoner
+
+Exphil-siden har tre delkapitler: **Vite**, **Være** og **Gjøre**. Siden trenger fire bannere (ett hovedbanner og ett per delkapittel) og seks podkastikoner (to per delkapittel, ett per filosof).
+
+Fargen er **stein**: dempet, varm steingrå, som marmor og sandstein. Det er en egen fargefamilie, så Exphil ikke ligner noe av IN1020-kapitlene (blå, oransje, petrol, lilla, gul, grønn, turkis, plomme og rød).
+
+| Fil du lager | Bruk | Format |
+|---|---|---|
+| `ExphilBanner.jpeg` | Hovedbanner bak overskriften øverst på siden | 4:1, f.eks. 2400 x 600 |
+| `ExphilVite.jpeg` | Bak delkapittelkortet «Vite» | 2:1, f.eks. 2400 x 1200 |
+| `ExphilVaere.jpeg` | Bak delkapittelkortet «Være» | 2:1, f.eks. 2400 x 1200 |
+| `ExphilGjore.jpeg` | Bak delkapittelkortet «Gjøre» | 2:1, f.eks. 2400 x 1200 |
+| `PodIconerExphil.jpeg` | Seks podkastikoner i ett rutenett | kvadratisk, 2048 x 2048 |
+
+Legg filene i `KapBanners/` (bannere) og `PodkastIconer/` (ikonene). Gi meg beskjed, så komprimerer jeg dem og legger dem inn.
+
+---
+
+## Bannere
+
+Legg ved ett av de eksisterende kapittelbannerne som stilreferanse (for eksempel `KapBanners/kap5Banner.jpeg`). Be om at **linjestilen og lavt kontrast** følges nøyaktig, men at **fargene er steinfargene under**.
+
+### Felles hovedprompt (lim inn først, hver gang)
+
+```
+Lag et bakgrunnsbilde til en studieapp, i nøyaktig samme visuelle stil som det vedlagte referansebanneret (flat vektorstil, tynne jevne linjer, ingen gradienter, ingen skygger, ingen glans, ingen 3D, ingen fotorealisme), men i en annen fargefamilie.
+
+FARGER (bare disse tre tonene)
+- Bakgrunn: mørk, varm steingrå, omtrent RGB 38, 35, 31.
+- Linjer: dempet sandstein, omtrent RGB 201, 191, 165.
+- En svak, lys aksent av marmorhvit, omtrent RGB 235, 229, 214, brukt sjelden.
+- Alt har LAVT kontrast mot bakgrunnen, så bildet fungerer som en subtil tekstur bak hvit tekst. Ingen knall-farger, ingen andre fargefamilier.
+
+STIL
+- Bare konturer og tynne linjer, litt prikker i knutepunkter. Ingen utfylte flater, bortsett fra helt små prikker.
+- Ingen tekst, ingen bokstaver, ingen tall, ingen mennesker, ingen ansikter, ingen emojis.
+
+UTRYKK
+Rolig, ryddig og lowkey. Skal passe bak hvit tekst uten å forstyrre.
+```
+
+### Hovedbanner (`ExphilBanner.jpeg`, 4:1)
+
+```
+FORMAT: 4:1 (2400 x 600 piksler). Kantene skal tåle å beskjæres vilkårlig.
+KOMPOSISJON: den venstre tredjedelen og midten er rolige og nesten tomme (der ikon og tittel ligger). Mønsteret ligger i en bue langs høyre kant og blir tettere og tydeligere mot høyre.
+MOTIV: filosofiens verden i antikk stil. Tynne konturer av greske søyler med enkle kapiteler, en laurbærgrein, en amfora, en åpen bokrull og en liten steinbue, forbundet av noen få tynne linjer med prikker. Færre motiver, god luft mellom dem.
+```
+
+### Delkapittelbanner: Vite (`ExphilVite.jpeg`, 2:1)
+
+```
+FORMAT: 2:1 (2400 x 1200 piksler). Skal tåle å beskjæres til både 2:1 og 3:1.
+KOMPOSISJON: den øvre venstre halvdelen og den venstre tredjedelen er rolige og nesten tomme (der nummer, tittel og tekst ligger). Mønsteret ligger i en bue langs høyre kant og nederst til høyre, og blir tettere mot nedre høyre hjørne. Ikke dekk midten.
+MOTIV: å vite og å erkjenne. Tynne konturer av et øye, et forstørrelsesglass, en lommelykt eller olje­lampe som kaster en stråle med tynne linjer, et teleskop, en liten vekt med to skåler (som veier bevis), et omriss av et hode i profil med tynne linjer inni (uten ansikt).
+```
+
+### Delkapittelbanner: Være (`ExphilVaere.jpeg`, 2:1)
+
+```
+FORMAT: 2:1 (2400 x 1200 piksler). Skal tåle å beskjæres til både 2:1 og 3:1.
+KOMPOSISJON: den øvre venstre halvdelen og den venstre tredjedelen er rolige og nesten tomme. Mønsteret ligger i en bue langs høyre kant og nederst til høyre, og blir tettere mot nedre høyre hjørne.
+MOTIV: å være og å finnes. Tynne konturer av en kule, en kube og en pyramide (grunnformene), et tre med grener som deler seg (som et kategoritre), konsentriske sirkler som brer seg utover, et speil som viser en tom ramme, et timeglass, og et omriss som gradvis blir stiplet (noe som finnes og ikke finnes). Rolig og abstrakt.
+```
+
+### Delkapittelbanner: Gjøre (`ExphilGjore.jpeg`, 2:1)
+
+```
+FORMAT: 2:1 (2400 x 1200 piksler). Skal tåle å beskjæres til både 2:1 og 3:1.
+KOMPOSISJON: den øvre venstre halvdelen og den venstre tredjedelen er rolige og nesten tomme. Mønsteret ligger i en bue langs høyre kant og nederst til høyre, og blir tettere mot nedre høyre hjørne.
+MOTIV: å handle og å velge. Tynne konturer av en veiskille-sti som deler seg i to, fotspor på stien, et kompass, en vekt i balanse, to hender som rekker mot hverandre (bare enkle omriss, uten detaljer), en hammer og et par enkle redskaper, og en liten port. Stien løper nedover mot nedre høyre hjørne.
+```
+
+---
+
+## Podkastikoner (`PodIconerExphil.jpeg`)
+
+Seks ikoner, ett per filosof, to per delkapittel. Rutenettet er **3 kolonner x 2 rader**: kolonnene er **Vite, Være og Gjøre**, og de to radene er de to podkastene i hvert delkapittel.
+
+Legg ved to eller tre av de eksisterende podkastikonene som stilreferanse (for eksempel `public/podcast-icons/k5-pod9.png`). Jeg gir alle ikonene lik ring i steinfargen når jeg legger dem inn.
+
+**Fyll inn filosofene før du limer inn:**
+
+| Plass | Delkapittel | Podkast | Filosof (navn) | Kjennetegn å tegne (for eksempel klær, gjenstand) |
+|---|---|---|---|---|
+| 1 | Vite | 1 | ______ | ______ |
+| 2 | Være | 1 | ______ | ______ |
+| 3 | Gjøre | 1 | ______ | ______ |
+| 4 | Vite | 2 | ______ | ______ |
+| 5 | Være | 2 | ______ | ______ |
+| 6 | Gjøre | 2 | ______ | ______ |
+
+```
+Lag ett bilde med et rutenett på 3 kolonner og 2 rader, altså 6 like store, runde podkast-ikoner. Hvert ikon er et lite tegneserie-portrett av en filosof i en rund medalje, i samme stil som de vedlagte referansebildene.
+
+RUTENETT OG FORMAT
+- Kvadratisk bilde, 2048 x 2048 piksler, hvit bakgrunn. 6 sirkler i 3 kolonner og 2 rader, alle nøyaktig like store og jevnt fordelt med god, hvit avstand mellom (omtrent en tiendedel av sirkelens bredde). Ingen overlapp, ingen tekst utenfor sirklene, ingen rammer rundt rutenettet.
+- Hver sirkel er en rund medalje med en tykk, jevn, farget ytterkant (omtrent RGB 140, 130, 108, dempet stein). Kantene har samme tykkelse og farge i alle seks.
+
+INNHOLD (rekkefølgen er rad for rad, fra venstre)
+1. [FILOSOF 1: navn og kjennetegn]
+2. [FILOSOF 2: navn og kjennetegn]
+3. [FILOSOF 3: navn og kjennetegn]
+4. [FILOSOF 4: navn og kjennetegn]
+5. [FILOSOF 5: navn og kjennetegn]
+6. [FILOSOF 6: navn og kjennetegn]
+- Hver filosof er tegnet som et stilisert, vennlig tegneserieportrett fra skuldrene og opp, ikke et fotografi og ikke et realistisk portrett. Tegn dem som illustrasjoner i tegneseriestil med personlighet.
+- Bakgrunnen i hver sirkel varierer innenfor steinfargene (mørk steingrå, sandstein og lys marmorhvit), med et lite motiv som hører til filosofen: en bokrull, en lampe, en søyle, en fjærpenn eller lignende. Ingen to ikoner skal se helt like ut, men alle hører tydelig sammen.
+
+STIL
+- Flat vektorillustrasjon i tegneseriestil, tykke mørke konturer, rene former, ingen gradienter, ingen glans, ingen fotorealisme. Samme tegnestil og samme linjetykkelse i alle seks.
+- ABSOLUTT INGEN TEKST i selve illustrasjonene: ingen navn, ingen bokstaver, ingen sifre, ingen logoer, ingen vannmerke.
+- Hver sirkel skal kunne leses som et lite ikon på 56 piksler: stor figur, få detaljer, tydelig kontrast mellom figuren og bakgrunnen.
+```
+
+---
+
+## Etter generering
+
+- Gi meg bannerne og ikonbildet, og skriv hvilke filosofer som står på hvilken plass.
+- Når podkastene er laget, gi dem navnene `vite-1.m4a`, `vite-2.m4a`, `vaere-1.m4a`, `vaere-2.m4a`, `gjore-1.m4a`, `gjore-2.m4a`, så legger jeg dem inn med ikon, lengde og en kort tekst. Siden er allerede bygget for dem: de dukker opp i delkapittelkortene så snart de ligger i mappen `content/exphil/`.

@@ -1292,3 +1292,15 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; overscroll-behav
 /* Kalkulatoren står fast: samme plass og samme størrelse uansett fane, så fanelista aldri hopper. */
 .calc-backdrop:has(> .calc:not(.prog-sheet)) { align-items: flex-start; padding-top: max(12px, env(safe-area-inset-top)) }
 .calc:not(.prog-sheet) { height: min(700px, calc(100dvh - 24px)); max-height: none }
+
+/* Exphil: egen fargetone (stein), en liten Φ-knapp i verktøyraden og Φ-merket i kapittelhodet. */
+[data-ch="exphil"] { --ch: #c9bfa5 }
+.exphil-toggle { font: 700 22px/1 Georgia, 'Times New Roman', serif; display: inline-grid; place-items: center; text-decoration: none; color: var(--fg) }
+.exphil-mark {
+  display: grid; place-items: center; width: 72px; height: 72px; border-radius: 20px; flex: none;
+  font: 700 38px/1 Georgia, 'Times New Roman', serif; color: var(--ch); background: color-mix(in srgb, var(--ch) 14%, var(--surface2)); border: 1px solid color-mix(in srgb, var(--ch) 45%, var(--line));
+}
+@media (max-width: 345px) {
+  .tool-row { gap: 6px }
+  .tool-row .theme-toggle { width: 40px; min-width: 40px; height: 40px; min-height: 40px }
+}

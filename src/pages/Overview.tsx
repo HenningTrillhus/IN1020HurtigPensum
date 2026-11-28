@@ -4,6 +4,7 @@ import Disclaimer from '../Disclaimer'
 import { CalcButton } from '../Calculator'
 import BugButton from '../BugButton'
 import ShuffleButton from '../ShuffleButton'
+import ExphilButton from '../ExphilButton'
 import { setConsent } from '../consent'
 import { RatingLine } from '../Rating'
 import { GlobalSearchBox, GlobalSearchResults, SearchSuggestions } from '../GlobalSearch'
@@ -82,6 +83,7 @@ export default function Overview({ chapters, courseUrl, exam }: { chapters: Chap
           </button>
         ) : <BugButton />}
         <GlobalSearchBox q={q} setQ={setQ} searching={searching} onFocus={() => setFocus(true)} onBlur={() => setFocus(false)} />
+        {!searching && <ExphilButton />}
         {!searching && <ShuffleButton />}
         {!searching && <CalcButton />}
       </div>
