@@ -1351,3 +1351,4 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; overscroll-behav
 .exphil-name small { color: var(--mut); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
 .exphil-link .chev { margin-left: auto; font-size: 22px; color: var(--mut) }
 .exphil-icon { flex: none; width: 36px; height: 36px; border-radius: 50%; object-fit: cover; user-select: none; -webkit-user-drag: none }
+.exam-text small.exam-days { color: var(--txt2) }
