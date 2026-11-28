@@ -11,6 +11,8 @@ export interface Podcast {
   duration?: number
   /** Én kort setning om podkasten, vist ved siden av ikonet. */
   description?: string
+  /** Eget bakgrunnsbilde til podkastboksen (sti fra roten, f.eks. content/exphil/pod-vite.webp). Går foran delens bilde. */
+  banner?: string
 }
 
 /** Et fagbegrep brukt i delkapittelet, med forklaring. */

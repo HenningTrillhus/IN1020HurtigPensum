@@ -79,58 +79,67 @@
           "file": "tekst-1.m4a",
           "icon": "exphil-tekst1",
           "duration": 1421,
-          "description": "Læring som gjenerindring i Platons Menon"
+          "description": "Læring som gjenerindring i Platons Menon",
+          "banner": "content/exphil/pod-vite.webp"
         },
         {
           "title": "Aristoteles: De fire årsakene",
           "file": "tekst-2.m4a",
           "icon": "exphil-tekst2",
           "duration": 1284,
-          "description": "Aristoteles og de fire årsakene"
+          "description": "Aristoteles og de fire årsakene",
+          "banner": "content/exphil/pod-vaere.webp"
         },
         {
           "title": "Aristoteles: Det gode liv",
           "file": "tekst-3.m4a",
           "icon": "exphil-tekst3",
           "duration": 1577,
-          "description": "Det gode liv ifølge Aristoteles"
+          "description": "Det gode liv ifølge Aristoteles",
+          "banner": "content/exphil/pod-gjore.webp"
         },
         {
           "title": "Descartes: Fra metodisk tvil til cogito",
           "file": "tekst-4.m4a",
           "icon": "exphil-tekst4",
           "duration": 1413,
-          "description": "Descartes fra metodisk tvil til Cogito"
+          "description": "Descartes fra metodisk tvil til Cogito",
+          "banner": "content/exphil/pod-vite.webp"
         },
         {
           "title": "Locke: Naturtilstand og samfunnskontrakt",
           "file": "tekst-5.m4a",
           "icon": "exphil-tekst5",
           "duration": 1312,
-          "description": "John Lockes naturtilstand og samfunnskontrakt"
+          "description": "John Lockes naturtilstand og samfunnskontrakt",
+          "banner": "content/exphil/pod-gjore.webp"
         },
         {
           "title": "Kant: Pliktetikken",
           "file": "tekst-6.m4a",
           "icon": "exphil-tekst6",
           "duration": 1529,
-          "description": "Immanuel Kants kompromissløse pliktetikk"
+          "description": "Immanuel Kants kompromissløse pliktetikk",
+          "banner": "content/exphil/pod-gjore.webp"
         },
         {
           "title": "Mill: Utilitarismen",
           "file": "tekst-7.m4a",
           "icon": "exphil-tekst7",
           "duration": 1298,
-          "description": "Mills utilitarisme fra grisen til Sokrates"
+          "description": "Mills utilitarisme fra grisen til Sokrates",
+          "banner": "content/exphil/pod-gjore.webp"
         },
         {
           "title": "Einstein: Kants geometri",
           "file": "tekst-8.m4a",
           "icon": "exphil-tekst8",
           "duration": 1519,
-          "description": "Slik knuste Einstein Kants geometri"
+          "description": "Slik knuste Einstein Kants geometri",
+          "banner": "content/exphil/pod-vite.webp"
         }
-      ]
+      ],
+      "banner": "banner.webp"
     }
   ]
 }

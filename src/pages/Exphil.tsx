@@ -11,7 +11,7 @@ import NotFound from './NotFound'
 const base = import.meta.env.BASE_URL + 'content/exphil/'
 const LAST = 'exphil-last'
 
-interface Part { id: string; title: string; description: string; podcasts: Podcast[] }
+interface Part { id: string; title: string; description: string; banner?: string; podcasts: Podcast[] }
 interface ExphilData { exam: Exam; title: string; description: string; parts: Part[] }
 
 /** Delkapitlene som temaer, så podkastene kan bruke samme spiller og knapper som resten av siden. */
@@ -104,7 +104,7 @@ export default function Exphil() {
       {data && (
         <div className="exphil-parts">
           {data.parts.map((p, i) => (
-            <section key={p.id} className="exphil-part has-banner" style={{ '--i': i, '--banner': `url(${base}${p.id}.webp)` } as CSSProperties} aria-label={p.title}>
+            <section key={p.id} className="exphil-part has-banner" style={{ '--i': i, '--banner': `url(${base}${p.banner ?? `${p.id}.webp`})` } as CSSProperties} aria-label={p.title}>
               <h2>{p.title}</h2>
               <p>{p.description}</p>
               {p.podcasts.length > 0 && <PodButtons topic={asTopic(p)} banner={`${base}pod-${p.id}.webp`} />}

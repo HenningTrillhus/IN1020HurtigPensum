@@ -13,6 +13,7 @@ export default function PodButtons({ topic, compact = false, banner }: { topic: 
     <div className={`pod-row${compact ? ' compact' : ''}`} role="group" aria-label="Podkaster">
       {list.map(p => {
         const track = trackFor(topic, p)
+        const pb = p.banner ? `${import.meta.env.BASE_URL}${p.banner}` : banner
         const current = player.track?.key === track.key
         const playing = current && player.playing
         const pct = current && player.duration > 0 ? (player.time / player.duration) * 100 : 0
@@ -20,8 +21,8 @@ export default function PodButtons({ topic, compact = false, banner }: { topic: 
           return (
             <button
               key={p.file}
-              className={`pod-card${banner ? ' has-banner' : ''}${current ? ' current' : ''}${playing ? ' playing' : ''}`}
-              style={banner ? ({ '--banner': `url(${banner})` } as CSSProperties) : undefined}
+              className={`pod-card${pb ? ' has-banner' : ''}${current ? ' current' : ''}${playing ? ' playing' : ''}`}
+              style={pb ? ({ '--banner': `url(${pb})` } as CSSProperties) : undefined}
               onClick={e => { e.preventDefault(); e.stopPropagation(); player.toggle(track) }}
               aria-label={`${playing ? 'Pause' : 'Spill av'} podkast: ${p.title}`}
               aria-pressed={playing}
