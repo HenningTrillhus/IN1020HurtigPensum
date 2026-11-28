@@ -1352,3 +1352,7 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; overscroll-behav
 .exphil-link .chev { margin-left: auto; font-size: 22px; color: var(--mut) }
 .exphil-icon { flex: none; width: 36px; height: 36px; border-radius: 50%; object-fit: cover; user-select: none; -webkit-user-drag: none }
 .exam-text small.exam-days { color: var(--txt2) }
+
+.search-chip.on { background: var(--fg); color: var(--bg); border-color: var(--fg) }
+.exphil-filter { margin-bottom: 4px }
+.exphil-page .terms-link { margin-bottom: 14px }

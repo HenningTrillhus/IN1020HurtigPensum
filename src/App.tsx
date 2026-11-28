@@ -18,6 +18,7 @@ import NotFound from './pages/NotFound'
 import ChapterTerms from './pages/ChapterTerms'
 import Shuffle from './pages/Shuffle'
 import Exphil from './pages/Exphil'
+import ExphilTerms from './pages/ExphilTerms'
 import ConsentBanner from './ConsentBanner'
 import MovedNotice from './MovedNotice'
 import WelcomeModal from './WelcomeModal'
@@ -31,6 +32,7 @@ const SITE = 'IN1020 Hurtigpensum'
 const pageOf = (hash: string): { key: string | null; depth: number } => {
   const [, a, b, c] = hash.replace('#', '').split('/')
   if (!a) return { key: 'home', depth: 0 }
+  if (a === 'exphil' && b === 'begreper') return { key: 'exphil/begreper', depth: 2 }
   if (a === 'exphil') return { key: 'exphil', depth: 1 }
   if (a === 'kap' && b && !c) return { key: `kap/${b}`, depth: 1 }
   if (a === 'kap' && b && c === 'begreper') return { key: `kap/${b}/begreper`, depth: 2 }
@@ -153,7 +155,7 @@ function AppInner({ onChapters }: { onChapters: (c: Chapter[]) => void }) {
     } else if (a === 'shuffle') {
       title = `Bland videoer · ${SITE}`
     } else if (a === 'exphil') {
-      title = `Exphil · ${SITE}`
+      title = sub === 'begreper' ? `Fagbegreper i exphil · ${SITE}` : `Exphil · ${SITE}`
     } else if (a === 'kap') {
       const c = chapters.find(x => x.key === b)
       if (c) title = `${sub === 'begreper' ? 'Fagbegreper i ' : ''}${c.label}${c.title ? ` – ${c.title}` : ''} · ${SITE}`
@@ -199,7 +201,7 @@ function AppInner({ onChapters }: { onChapters: (c: Chapter[]) => void }) {
   // Skjult statistikkside. Finnes bare som lenke (#/admin/<nøkkel>), og nøkkelen sjekkes på serveren.
   if (a === 'admin') return <Admin topics={topics} secret={b ?? ''} />
   if (a === 'shuffle') return <Shuffle topics={topics} root={base} />
-  if (a === 'exphil') return <Exphil />
+  if (a === 'exphil') return b === 'begreper' ? <ExphilTerms /> : <Exphil />
 
   const topic = topics.find(t => t.id === a)
   if (!topic) return a ? <NotFound /> : <Overview chapters={chapters} courseUrl={courseUrl} exam={exam} />

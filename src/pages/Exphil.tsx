@@ -94,6 +94,14 @@ export default function Exphil() {
       )}
 
       {data && (
+        <a className="terms-link" href="#/exphil/begreper">
+          <span>Fagbegreper</span>
+          <small>Begrepene fra pensumtekstene, A til Å</small>
+          <span aria-hidden>›</span>
+        </a>
+      )}
+
+      {data && (
         <div className="exphil-parts">
           {data.parts.map((p, i) => (
             <section key={p.id} className="exphil-part has-banner" style={{ '--i': i, '--banner': `url(${base}${p.id}.webp)` } as CSSProperties} aria-label={p.title}>
