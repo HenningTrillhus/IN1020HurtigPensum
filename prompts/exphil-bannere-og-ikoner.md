@@ -1,18 +1,38 @@
 # Exphil: bannere og podkastikoner
 
-Exphil-siden har tre delkapitler: **Vite**, **Være** og **Gjøre**. Siden trenger fire bannere (ett hovedbanner og ett per delkapittel) og seks podkastikoner (to per delkapittel, ett per filosof).
+Exphil er én side med tre deler: **Vite**, **Være** og **Gjøre**, og podkastene ligger rett i delene. Siden trenger et hovedikon, fire bannere (ett hovedbanner og ett bak hver del) og seks podkastikoner (to per del, ett per filosof).
 
 Fargen er **stein**: dempet, varm steingrå, som marmor og sandstein. Det er en egen fargefamilie, så Exphil ikke ligner noe av IN1020-kapitlene (blå, oransje, petrol, lilla, gul, grønn, turkis, plomme og rød).
 
 | Fil du lager | Bruk | Format |
 |---|---|---|
+| `ExphilIkon.jpeg` | Hovedikonet til faget, ved siden av overskriften øverst | kvadratisk, 1024 x 1024 |
 | `ExphilBanner.jpeg` | Hovedbanner bak overskriften øverst på siden | 4:1, f.eks. 2400 x 600 |
-| `ExphilVite.jpeg` | Bak delkapittelkortet «Vite» | 2:1, f.eks. 2400 x 1200 |
-| `ExphilVaere.jpeg` | Bak delkapittelkortet «Være» | 2:1, f.eks. 2400 x 1200 |
-| `ExphilGjore.jpeg` | Bak delkapittelkortet «Gjøre» | 2:1, f.eks. 2400 x 1200 |
+| `ExphilVite.jpeg` | Bak delen «Vite» | 2:1, f.eks. 2400 x 1200 |
+| `ExphilVaere.jpeg` | Bak delen «Være» | 2:1, f.eks. 2400 x 1200 |
+| `ExphilGjore.jpeg` | Bak delen «Gjøre» | 2:1, f.eks. 2400 x 1200 |
 | `PodIconerExphil.jpeg` | Seks podkastikoner i ett rutenett | kvadratisk, 2048 x 2048 |
 
 Legg filene i `KapBanners/` (bannere) og `PodkastIconer/` (ikonene). Gi meg beskjed, så komprimerer jeg dem og legger dem inn.
+
+---
+
+## Hovedikon (`ExphilIkon.jpeg`)
+
+Faget får sitt eget ikon, som kapittelikonene i IN1020: et rundt merke som står ved siden av overskriften «Exphil». Legg ved to eller tre av de eksisterende kapittelikonene (for eksempel `public/chapter-icons/ch3.png` og `ch5.png`) som stilreferanse. Jeg beskjærer det til en rund 192 x 192 og gir det ringen i steinfargen.
+
+```
+Lag ett enkelt, rundt ikon til faget «Exphil» (innføring i filosofi) i en studieapp, i nøyaktig samme stil som de vedlagte kapittelikonene: flat vektorillustrasjon, tykke jevne konturer, rene former, ingen gradienter, ingen glans, ingen 3D, ingen fotorealisme.
+
+FORMAT
+- Kvadratisk bilde, 1024 x 1024 piksler. Ett stort sentrert motiv i en rund medalje med en tykk, jevn ytterkant i dempet stein (omtrent RGB 140, 130, 108). Hvit bakgrunn utenfor medaljen.
+
+MOTIV
+- En enkel, gjenkjennelig filosofi-scene i antikk stil: en gresk søyle ved siden av et stort, åpent øye, eller en laurbærgrein rundt en åpen bokrull med en liten lampe over. Velg ett av dem, og hold det enkelt og tydelig.
+- Farger: varm steingrå bakgrunn (omtrent RGB 60, 56, 50), sandstein (omtrent RGB 201, 191, 165) og marmorhvit (omtrent RGB 235, 229, 214) som hovedfarger, med en liten, dempet aksent i dyp rødbrun eller gull.
+- ABSOLUTT INGEN TEKST: ingen bokstaver, ingen tall, ingen greske bokstaver, ingen logo, ingen vannmerke.
+- Ikonet skal kunne leses som et lite ikon på 72 piksler: store former, få detaljer, tydelig kontrast.
+```
 
 ---
 

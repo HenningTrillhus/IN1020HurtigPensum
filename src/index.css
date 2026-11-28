@@ -1304,3 +1304,21 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; overscroll-behav
   .tool-row { gap: 6px }
   .tool-row .theme-toggle { width: 40px; min-width: 40px; height: 40px; min-height: 40px }
 }
+
+/* Exphil: én side. Knappene øverst, og tre deler med podkastene rett i seg. */
+.exphil-start { display: grid; gap: 10px; margin: 0 0 14px }
+.exphil-start .start-btn { width: 100%; margin: 0; font: inherit; text-align: left; cursor: pointer }
+.exphil-start .start-btn.alt { background: var(--surface); border: 1px solid var(--line-strong); color: var(--fg) }
+.exphil-start .start-btn.alt .chev, .exphil-start .start-btn.alt small { color: var(--txt2) }
+.back-in1020 { font-weight: 600 }
+.exphil-parts { display: grid; gap: 14px }
+.exphil-part {
+  position: relative; overflow: hidden; isolation: isolate; padding: 16px 14px 14px; border-radius: var(--r);
+  background: var(--surface); border: 1px solid var(--line); animation: cardIn .4s var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms);
+}
+.exphil-part::before { background-position: right bottom; opacity: .3; -webkit-mask-image: linear-gradient(115deg, transparent 30%, #000 95%); mask-image: linear-gradient(115deg, transparent 30%, #000 95%) }
+.exphil-part h2 { margin: 0 0 2px; font-size: 20px; letter-spacing: -.01em }
+.exphil-part > p { margin: 0 0 12px; color: var(--txt2); font-size: 14px; line-height: 1.45 }
+.exphil-part .pod-row { gap: 10px }
+.exphil-start .start-btn:not(.alt) { background: color-mix(in srgb, var(--ch) 38%, #000); border-color: color-mix(in srgb, var(--ch) 60%, #000) }
+:root[data-theme="light"] .exphil-start .start-btn:not(.alt) { background: color-mix(in srgb, var(--ch) 55%, #000) }
