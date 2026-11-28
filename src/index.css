@@ -1358,9 +1358,9 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; overscroll-behav
 .exphil-page .terms-link { margin-bottom: 14px }
 
 /* Personer: én boks per filosof, åpner seg med hvem, ideer og podkaster */
-.persons { display: grid; gap: 10px; margin-top: 22px }
-.persons-title { margin: 0; font-size: 22px; letter-spacing: -.01em }
-.persons-sub { margin: -4px 0 4px; color: var(--txt2); font-size: 14px; line-height: 1.45 }
+.persons { display: grid; gap: 10px; margin-top: 14px }
+
+
 .person {
   position: relative; overflow: hidden; isolation: isolate; border-radius: var(--r);
   background: var(--surface); border: 1px solid var(--line); animation: cardIn .4s var(--ease) both; animation-delay: calc(var(--i, 0) * 30ms);
