@@ -52,6 +52,7 @@ export default function Exphil() {
 
   const tracks = useMemo<Track[]>(() => (data ? data.parts.flatMap(p => p.podcasts.map(pod => trackFor(asTopic(p), pod))) : []), [data])
   const first = tracks[0]
+  const startBanner = { '--banner': `url(${base}start.webp)` } as CSSProperties
   const resume = last ? tracks.find(t => t.key === last) : undefined
 
   if (error) return <NotFound />
@@ -76,14 +77,14 @@ export default function Exphil() {
       {first && (
         <div className="exphil-start">
           {resume && (
-            <button type="button" className="start-btn" onClick={() => player.toggle(resume)}>
+            <button type="button" className="start-btn has-banner" style={startBanner} onClick={() => player.toggle(resume)}>
               <span className="start-ic" aria-hidden><span className="start-play"><PlayIcon /></span></span>
               <span className="start-txt"><strong>Fortsett der du slapp</strong><small>{resume.subtitle}</small></span>
               <span className="chev" aria-hidden>›</span>
             </button>
           )}
           {!resume && (
-            <button type="button" className="start-btn" onClick={() => player.toggle(first)}>
+            <button type="button" className="start-btn has-banner" style={startBanner} onClick={() => player.toggle(first)}>
               <span className="start-ic" aria-hidden><span className="start-play"><PlayIcon /></span></span>
               <span className="start-txt"><strong>Start</strong><small>{first.subtitle}</small></span>
               <span className="chev" aria-hidden>›</span>
