@@ -12,18 +12,18 @@
       "description": "Hva kan vi vite, og hvordan kan vi vite det?",
       "podcasts": [
         {
-          "title": "Vite 1",
+          "title": "Tenk selv: tvil, erfaring og vitenskap",
           "file": "vite-1.m4a",
           "icon": "exphil-pod1",
           "duration": 1165,
-          "description": "Samtale 1 av 2 om å vite"
+          "description": "Tekster: Kant, Descartes, Galilei, Lakatos, Wikforss, Jaggar"
         },
         {
-          "title": "Vite 2",
+          "title": "Hva kan vi vite uten å ha erfart det?",
           "file": "vite-2.m4a",
           "icon": "exphil-pod4",
           "duration": 1395,
-          "description": "Samtale 2 av 2 om å vite"
+          "description": "Tekster: Sokrates, Menon, Kant (Kritikk av den rene fornuft), Einstein"
         }
       ]
     },
@@ -33,18 +33,18 @@
       "description": "Hva er det som finnes, og hva vil det si å være noe?",
       "podcasts": [
         {
-          "title": "Være 1",
+          "title": "Hva er virkelig? Formene, årsakene og sjelen",
           "file": "vaere-1.m4a",
           "icon": "exphil-pod2",
           "duration": 1254,
-          "description": "Samtale 1 av 2 om å være"
+          "description": "Tekster: Faidon, Aristoteles (Fysikken), Elisabeth og Descartes"
         },
         {
-          "title": "Være 2",
+          "title": "Hvem er vi? Gener, verdier, kjønn og kultur",
           "file": "vaere-2.m4a",
           "icon": "exphil-pod5",
           "duration": 1376,
-          "description": "Samtale 2 av 2 om å være"
+          "description": "Tekster: Dawkins, Street, Haslanger, Appiah"
         }
       ]
     },
@@ -54,18 +54,18 @@
       "description": "Hva bør vi gjøre, og hvorfor?",
       "podcasts": [
         {
-          "title": "Gjøre 1",
+          "title": "Hvordan bør vi leve? Dyd, plikt og nytte",
           "file": "gjore-1.m4a",
           "icon": "exphil-pod3",
           "duration": 1753,
-          "description": "Samtale 1 av 2 om å gjøre"
+          "description": "Tekster: Aristoteles (etikken), Foot, Kant (Grunnlegging), Maria von Herbert, Velleman, Mill, Benatar"
         },
         {
-          "title": "Gjøre 2",
+          "title": "Hvordan bør vi leve sammen? Stat, omsorg og natur",
           "file": "gjore-2.m4a",
           "icon": "exphil-pod6",
           "duration": 1763,
-          "description": "Samtale 2 av 2 om å gjøre"
+          "description": "Tekster: Locke, Held, Næss, Sylvan"
         }
       ]
     },
