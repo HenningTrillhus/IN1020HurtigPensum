@@ -1338,3 +1338,15 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; overscroll-behav
 .mini-icon.big { width: min(34vw, 150px, 15dvh); height: min(34vw, 150px, 15dvh) }
 .mini-desc { min-height: 2.6em }
 .mini-big { padding-bottom: 4px }
+
+/* Exphil-lenken ligger i egen rad under søkefeltet. */
+.exphil-link {
+  display: flex; align-items: center; gap: 12px; min-height: 52px; margin: -4px 0 14px; padding: 8px 14px 8px 10px; border-radius: 14px;
+  background: var(--surface); border: 1px solid var(--line); color: var(--fg); text-decoration: none; --ch: #c9bfa5;
+}
+.exphil-link:hover { border-color: color-mix(in srgb, var(--ch) 60%, var(--line)) }
+.exphil-phi { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font: 700 20px/1 Georgia, 'Times New Roman', serif; color: var(--ch); background: color-mix(in srgb, var(--ch) 14%, var(--surface2)); border: 1px solid color-mix(in srgb, var(--ch) 45%, var(--line)) }
+.exphil-name { display: flex; flex-direction: column; min-width: 0; line-height: 1.25 }
+.exphil-name strong { font-size: 15px }
+.exphil-name small { color: var(--mut); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.exphil-link .chev { margin-left: auto; font-size: 22px; color: var(--mut) }

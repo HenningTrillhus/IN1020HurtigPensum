@@ -139,3 +139,90 @@ STIL
 
 - Gi meg bannerne og ikonbildet, og skriv hvilke filosofer som står på hvilken plass.
 - Når podkastene er laget, gi dem navnene `vite-1.m4a`, `vite-2.m4a`, `vaere-1.m4a`, `vaere-2.m4a`, `gjore-1.m4a`, `gjore-2.m4a`, så legger jeg dem inn med ikon, lengde og en kort tekst. Siden er allerede bygget for dem: de dukker opp i delkapittelkortene så snart de ligger i mappen `content/exphil/`.
+
+---
+
+# Tillegg: delen «Tekster»
+
+Exphil har nå en fjerde del, **Tekster**, med åtte tekster og en podkast til hver. Den trenger et eget delbanner, åtte ikoner med forfatterne, og alle fire delene trenger et bakgrunnsbanner til podkastboksene.
+
+| Fil du lager | Bruk | Format |
+|---|---|---|
+| `ExphilTekster.jpeg` | Bak delen «Tekster» | 2:1, f.eks. 2400 x 1200 |
+| `ExphilPodVite.jpeg` | Bak podkastboksene i «Vite» | 4:1, f.eks. 2400 x 600 |
+| `ExphilPodVaere.jpeg` | Bak podkastboksene i «Være» | 4:1 |
+| `ExphilPodGjore.jpeg` | Bak podkastboksene i «Gjøre» | 4:1 |
+| `ExphilPodTekster.jpeg` | Bak podkastboksene i «Tekster» | 4:1 |
+| `PodIconerTekster.jpeg` | Åtte forfatterikoner i ett rutenett | 2048 x 1024 (4 kolonner x 2 rader) |
+
+Bruk den felles hovedprompten (steinfargene) øverst i dette dokumentet først, hver gang.
+
+## Delbanner: Tekster (`ExphilTekster.jpeg`, 2:1)
+
+```
+FORMAT: 2:1 (2400 x 1200 piksler). Skal tåle å beskjæres til både 2:1 og 3:1.
+KOMPOSISJON: den øvre venstre halvdelen og den venstre tredjedelen er rolige og nesten tomme. Mønsteret ligger i en bue langs høyre kant og nederst til høyre, og blir tettere mot nedre høyre hjørne.
+MOTIV: lesing og tekster. Tynne konturer av en åpen bok, en bokrull, en fjærpenn og et blekkhus, en stabel med bøker, en leselampe, et forstørrelsesglass over en tekstlinje (bare tynne streker som antyder tekst, aldri ekte bokstaver), og en liten bokhylle med søyler på sidene.
+```
+
+## Bakgrunnsbannere til podkastboksene (4:1, én per del)
+
+Boksene er brede og lave (omtrent 340 x 90 piksler), og teksten ligger over. Bildet skal dekke hele boksen, være svært rolig og ha en tynn lydbølge som løper fra kant til kant, med noen få små podkastmotiver (hodetelefoner, mikrofon, radiobølge) i tillegg til delens eget motiv.
+
+Felles for alle fire:
+
+```
+FORMAT: 4:1 (2400 x 600 piksler). Skal tåle å beskjæres til både 3:1 og 5:1.
+KOMPOSISJON: en lang, rolig lydbølge løper fra venstre til høyre kant midt i bildet, med små stolper som blir høyere og lavere, og tynnere parallelle linjer over og under. Det venstre hjørnet (der et rundt ikon ligger) og midten (der tekst ligger) er roligst. De tydeligste motivene ligger helt til høyre og spredt i små grupper langs topp- og bunnkanten. Ikke mer enn fem eller seks små motiver i hele bildet.
+```
+
+Legg til ett av disse (delens eget motiv):
+
+- **Vite:** et lite øye, et forstørrelsesglass og en lampe med stråle.
+- **Være:** en kule, en kube, et timeglass og konsentriske sirkler.
+- **Gjøre:** et kompass, en vekt i balanse og fotspor på en sti som deler seg.
+- **Tekster:** en åpen bok, en fjærpenn og en bokrull.
+
+## Ikoner til tekstene (`PodIconerTekster.jpeg`)
+
+Åtte ikoner, **4 kolonner x 2 rader**, ett per tekst, rad for rad fra venstre. Hvert ikon er et lite tegneserieportrett av forfatteren i en rund medalje, i samme stil som de vedlagte ikonene (bruk gjerne det forrige filosofarket, `Iconer.jpeg`, som stilreferanse). Forfatterens navn og tittelen på teksten står i podkasttittelen, så ikonene har ingen tekst.
+
+| Plass | Forfatter | Tekst | Gjenstand å tegne i bakgrunnen |
+|---|---|---|---|
+| 1 | Platon | Menon | en bokrull og en liten geometrisk figur (en firkant med diagonal) |
+| 2 | Aristoteles | De fire årsakene | en liten statue og meisel (en gjenstand som lages) |
+| 3 | Aristoteles | Det gode liv | en laurbærkrans |
+| 4 | Descartes | Fra metodisk tvil til cogito | et lysende lite lys i mørket og en liten bokstavløs tankeboble |
+| 5 | Locke | Naturtilstand og samfunnskontrakt | en skogkant og et sammenrullet dokument |
+| 6 | Kant | Pliktetikken | en liten vekt og stjernehimmel |
+| 7 | Mill | Utilitarismen | en vekt med mange små figurer på den ene skåla |
+| 8 | Einstein | Kants geometri | en klokke og en krum rutenett-flate |
+
+```
+Lag ett bilde med et rutenett på 4 kolonner og 2 rader, altså 8 like store, runde ikoner. Hvert ikon er et lite tegneserie-portrett av en kjent filosof eller vitenskapsmann i en rund medalje, i samme stil som de vedlagte referansebildene.
+
+RUTENETT OG FORMAT
+- Bilde på 2048 x 1024 piksler, hvit bakgrunn. 8 sirkler i 4 kolonner og 2 rader, alle nøyaktig like store og jevnt fordelt med god, hvit avstand mellom (omtrent en tiendedel av sirkelens bredde). Ingen overlapp, ingen tekst utenfor sirklene, ingen rammer rundt rutenettet.
+- Hver sirkel er en rund medalje med en tykk, jevn, farget ytterkant (omtrent RGB 140, 130, 108, dempet stein). Kantene har samme tykkelse og farge i alle åtte.
+
+INNHOLD (rad for rad, fra venstre)
+1. Platon, med en bokrull og en liten geometrisk figur i bakgrunnen.
+2. Aristoteles (med bart og krøllete hår), med en liten statue og en meisel i bakgrunnen.
+3. Aristoteles (samme person, annen vinkel og annen genser), med en laurbærkrans i bakgrunnen.
+4. Descartes (17. århundre, med langt hår og stor krage), med et lite lys i mørket i bakgrunnen.
+5. John Locke (17. århundre, med parykk), med en skogkant og et sammenrullet dokument.
+6. Immanuel Kant (18. århundre, med pudret hår), med en liten vekt og stjernehimmel.
+7. John Stuart Mill (19. århundre, med bart og mørk dress), med en vekt som har mange små figurer på den ene skåla.
+8. Albert Einstein (med vilt, hvitt hår og bart), med en klokke og en krum rutenett-flate i bakgrunnen.
+- Hver person er tegnet som et stilisert, vennlig tegneserieportrett fra skuldrene og opp, ikke et fotografi og ikke et realistisk portrett.
+- Bakgrunnen i hver sirkel varierer innenfor steinfargene (mørk steingrå, sandstein og lys marmorhvit), med gjenstanden fra listen.
+
+STIL
+- Flat vektorillustrasjon i tegneseriestil, tykke mørke konturer, rene former, ingen gradienter, ingen glans, ingen fotorealisme. Samme tegnestil og samme linjetykkelse i alle åtte.
+- ABSOLUTT INGEN TEKST i selve illustrasjonene: ingen navn, ingen bokstaver, ingen sifre, ingen logoer, ingen vannmerke.
+- Hvert ikon skal kunne leses som et lite ikon på 56 piksler: stor figur, få detaljer, tydelig kontrast mellom figuren og bakgrunnen.
+```
+
+## Etter generering
+
+Gi meg filene (legg dem i `KapBanners/` og `PodkastIconer/`). Jeg legger dem inn som `tekster.webp`, `pod-vite.webp`, `pod-vaere.webp`, `pod-gjore.webp`, `pod-tekster.webp` og `exphil-tekst1` til `exphil-tekst8`. Til de er klare, står midlertidige ikoner på tekstene.

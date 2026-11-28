@@ -83,10 +83,10 @@ export default function Overview({ chapters, courseUrl, exam }: { chapters: Chap
           </button>
         ) : <BugButton />}
         <GlobalSearchBox q={q} setQ={setQ} searching={searching} onFocus={() => setFocus(true)} onBlur={() => setFocus(false)} />
-        {!searching && <ExphilButton />}
         {!searching && <ShuffleButton />}
         {!searching && <CalcButton />}
       </div>
+      {!searching && <ExphilButton />}
       {searching && <SearchSuggestions chapters={chapters} q={q} setQ={setQ} />}
       {!searching && <header className="hero">
         <h1>IN1020 Hurtigpensum</h1>

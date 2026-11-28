@@ -82,11 +82,13 @@ export default function Exphil() {
               <span className="chev" aria-hidden>›</span>
             </button>
           )}
-          <button type="button" className={`start-btn${resume ? ' alt' : ''}`} onClick={() => player.toggle(first)}>
-            <span className="start-ic" aria-hidden><span className="start-play"><PlayIcon /></span></span>
-            <span className="start-txt"><strong>Start fra begynnelsen</strong><small>{first.subtitle}</small></span>
-            <span className="chev" aria-hidden>›</span>
-          </button>
+          {!resume && (
+            <button type="button" className="start-btn" onClick={() => player.toggle(first)}>
+              <span className="start-ic" aria-hidden><span className="start-play"><PlayIcon /></span></span>
+              <span className="start-txt"><strong>Start</strong><small>{first.subtitle}</small></span>
+              <span className="chev" aria-hidden>›</span>
+            </button>
+          )}
         </div>
       )}
 
@@ -96,7 +98,7 @@ export default function Exphil() {
             <section key={p.id} className="exphil-part has-banner" style={{ '--i': i, '--banner': `url(${base}${p.id}.webp)` } as CSSProperties} aria-label={p.title}>
               <h2>{p.title}</h2>
               <p>{p.description}</p>
-              {p.podcasts.length > 0 && <PodButtons topic={asTopic(p)} />}
+              {p.podcasts.length > 0 && <PodButtons topic={asTopic(p)} banner={`${base}pod-${p.id}.webp`} />}
             </section>
           ))}
         </div>

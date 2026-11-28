@@ -68,6 +68,69 @@
           "description": "Samtale 2 av 2 om å gjøre"
         }
       ]
+    },
+    {
+      "id": "tekster",
+      "title": "Tekster",
+      "description": "Åtte tekster fra pensum, med en podkast til hver.",
+      "podcasts": [
+        {
+          "title": "Platon: Menon, læring som gjenerindring",
+          "file": "tekst-1.m4a",
+          "icon": "exphil-tekst1",
+          "duration": 1421,
+          "description": "Læring som gjenerindring i Platons Menon"
+        },
+        {
+          "title": "Aristoteles: De fire årsakene",
+          "file": "tekst-2.m4a",
+          "icon": "exphil-tekst2",
+          "duration": 1284,
+          "description": "Aristoteles og de fire årsakene"
+        },
+        {
+          "title": "Aristoteles: Det gode liv",
+          "file": "tekst-3.m4a",
+          "icon": "exphil-tekst3",
+          "duration": 1577,
+          "description": "Det gode liv ifølge Aristoteles"
+        },
+        {
+          "title": "Descartes: Fra metodisk tvil til cogito",
+          "file": "tekst-4.m4a",
+          "icon": "exphil-tekst4",
+          "duration": 1413,
+          "description": "Descartes fra metodisk tvil til Cogito"
+        },
+        {
+          "title": "Locke: Naturtilstand og samfunnskontrakt",
+          "file": "tekst-5.m4a",
+          "icon": "exphil-tekst5",
+          "duration": 1312,
+          "description": "John Lockes naturtilstand og samfunnskontrakt"
+        },
+        {
+          "title": "Kant: Pliktetikken",
+          "file": "tekst-6.m4a",
+          "icon": "exphil-tekst6",
+          "duration": 1529,
+          "description": "Immanuel Kants kompromissløse pliktetikk"
+        },
+        {
+          "title": "Mill: Utilitarismen",
+          "file": "tekst-7.m4a",
+          "icon": "exphil-tekst7",
+          "duration": 1298,
+          "description": "Mills utilitarisme fra grisen til Sokrates"
+        },
+        {
+          "title": "Einstein: Kants geometri",
+          "file": "tekst-8.m4a",
+          "icon": "exphil-tekst8",
+          "duration": 1519,
+          "description": "Slik knuste Einstein Kants geometri"
+        }
+      ]
     }
   ]
 }
