@@ -78,14 +78,14 @@ export default function Exphil() {
         <div className="exphil-start">
           {resume && (
             <button type="button" className="start-btn has-banner" style={startBanner} onClick={() => player.toggle(resume)}>
-              <span className="start-ic" aria-hidden><span className="start-play"><PlayIcon /></span></span>
+              <span className="start-ic" aria-hidden><img src={resume.iconSrc} alt="" draggable={false} /><span className="start-play"><PlayIcon /></span></span>
               <span className="start-txt"><strong>Fortsett der du slapp</strong><small>{resume.subtitle}</small></span>
               <span className="chev" aria-hidden>›</span>
             </button>
           )}
           {!resume && (
             <button type="button" className="start-btn has-banner" style={startBanner} onClick={() => player.toggle(first)}>
-              <span className="start-ic" aria-hidden><span className="start-play"><PlayIcon /></span></span>
+              <span className="start-ic" aria-hidden><img src={first.iconSrc} alt="" draggable={false} /><span className="start-play"><PlayIcon /></span></span>
               <span className="start-txt"><strong>Start</strong><small>{first.subtitle}</small></span>
               <span className="chev" aria-hidden>›</span>
             </button>
