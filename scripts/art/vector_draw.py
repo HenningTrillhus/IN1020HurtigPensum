@@ -106,6 +106,19 @@ class Canvas:
         pts = [(cx + r * math.cos(math.radians(a0 + (a1 - a0) * i / n)), cy + r * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
         self.stroke(pts, color, w)
 
+    def crescent(self, pts, color, dx=-26, dy=-8, smooth=True):
+        """Shades the edge of a shape: the part of the shape not covered by a copy of itself moved by (dx, dy)."""
+        if smooth:
+            pts = spline(pts, closed=True)
+        a = Image.new("L", (self.n, self.nh), 0)
+        b = Image.new("L", (self.n, self.nh), 0)
+        ImageDraw.Draw(a).polygon(self._pts(pts), fill=255)
+        ImageDraw.Draw(b).polygon(self._pts([(x + dx, y + dy) for x, y in pts]), fill=255)
+        from PIL import ImageChops
+        m = ImageChops.subtract(a, b)
+        self.img.paste(Image.new("RGBA", (self.n, self.nh), rgb(color) + (255,)), (0, 0), m)
+        self.d = ImageDraw.Draw(self.img)
+
     # ---- helpers
     def clip_circle(self, cx, cy, r):
         """Everything outside the circle becomes transparent."""
