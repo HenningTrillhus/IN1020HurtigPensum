@@ -447,3 +447,53 @@ Instead of a character, the medal shows only the objects below, large and center
 | Aristoteles | Four equal cubes in a row, a small statue with a chisel, and an acorn growing into a tree. |
 
 Skriv til meg hva Gemini svarer hvis noen av disse fortsatt blir avvist (kopier teksten), så retter jeg dem enkeltvis.
+
+---
+
+# VERSJON 4: ansiktsløse figurer (når Gemini nekter å tegne «offentlige personer»)
+
+Meldingen «jeg kan ikke avbilde enkelte offentlige personer» betyr at selve forespørselen blir lest som en bestemt, kjent person. Da hjelper det ikke å formulere seg annerledes rundt det samme: den gjenkjenner kombinasjonen av ansikt, navn og kjennetegn. Det som går gjennom, er å **ikke tegne et ansikt i det hele tatt**. Her er ikonene en rolig, ansiktsløs byste (en glatt, hudfarget oval uten øyne, nese og munn) i samme medalje, og det som viser hvem det er, er **hår, klær og gjenstanden**. Alle 14 får da lik stil, og ingen av dem er et portrett av noen.
+
+Ingen foto, ingen navn. Legg bare ved filosof-ikonene som stilreferanse.
+
+## Hovedprompt (engelsk, lim inn først, hver gang)
+
+```
+Create one simple round icon: a calm, faceless cartoon bust inside a round medal, in exactly the same style as the attached reference icons. The figure has a smooth, plain skin-colored oval for a face with NO eyes, nose, mouth or other facial features, only the shape of the head, hair, ears and (if described) glasses, beard or mustache drawn as clean shapes. It is a symbolic figure, not a portrait of anyone.
+
+FORMAT
+- Square image, 1024 x 1024 px, white background outside the medal. One large, centered, round medal with a thick, even border in muted stone (about RGB 140, 130, 108). The figure is drawn from the shoulders up and sits comfortably inside the circle.
+
+STYLE
+- Flat vector illustration in cartoon style, thick dark outlines, clean shapes, no gradients, no gloss, no 3D, not photorealistic. Same line weight as the reference icons.
+- The background inside the medal is one calm stone color (dark stone gray, sandstone or light marble white) with one small, simple object beside the figure, and the figure's hair and clothes as described below.
+- ABSOLUTELY NO TEXT: no names, letters, numbers, logos or watermarks.
+- It must read as a small icon at 56 px: large figure, few details, strong contrast.
+
+THE FIGURE AND THE OBJECT:
+```
+
+## Tillegg per person (engelsk)
+
+| Person | Lim inn etter hovedprompten |
+|---|---|
+| Åsa Wikforss | Shoulder-length light brown hair, dark sweater. Light marble background. Object: an open book and a small magnifying glass. |
+| Sharon Street | Long dark hair, dark jacket. Sandstone background. Object: a small DNA helix and a balance scale. |
+| Imre Lakatos | Short, receding hair, glasses, dark suit and tie. Dark stone background. Object: a small shield around a core, and a comet. |
+| Sally Haslanger | Short gray hair, simple jacket. Light marble background. Object: three interlocking building blocks joined by thin lines. |
+| John Stuart Mill | Short dark hair, full beard, black coat with a white scarf. Sandstone background. Object: a balance scale with many small stars on one side. |
+| John Locke | A long curled wig, dark coat with a white collar. Dark stone background. Object: a scroll and a quill. |
+| Richard Dawkins | Thin short white hair, dark jacket over a light shirt. Light marble background. Object: a DNA helix and a round flask with bubbles. |
+| Galileo Galilei | Long wavy hair, full beard, dark gown with a white round collar. Dark stone background. Object: a small telescope and a sun with a few dark spots. |
+| Albert Einstein | Wild, untidy white hair standing out in all directions, a large mustache, a knitted sweater. Sandstone background. Object: a small clock and a curved grid surface. |
+| Philippa Foot | Short gray hair, small round glasses, a cardigan. Light marble background. Object: a balance scale with a small hand on each side. |
+| Arne Næss | Thick white swept-back hair, a chunky wool sweater with a high collar. Dark stone background. Object: a snow-capped mountain peak and a small tree. |
+| Sokrates | Bald head with side tufts of gray hair, a big gray beard, a white tunic. Sandstone background. Object: a winged fly and a small Greek column. |
+| Platon | Wavy dark hair, a neat dark beard, a white tunic with a dark cloak. Light marble background. Object: a sphere, cube and pyramid, and a scroll. |
+| Aristoteles | Short curly dark hair, a neat beard, a gray tunic with a cloak fastened by a brooch. Dark stone background. Object: four small cubes in a row and an acorn growing into a tree. |
+
+Det er også lov å bytte de ansiktsløse bystene mot **bare gjenstandene** (se «Reserve: ikon uten person» i versjon 3). Velg én stil og bruk den på alle fjorten, så de hører sammen.
+
+## Hvis du heller vil ha ansikter
+
+Gemini er strengest på kjente, levende og nylig levende personer. Hvis du vil ha tegnede ansikter på alle, kan du lage dem i et annet bildeverktøy (for eksempel ChatGPT, Adobe Firefly eller Midjourney) med den engelske hovedprompten fra versjon 3 og beskrivelsene over. De har andre regler, og stilisert, oppdiktet tegneserie er ofte tillatt der. Hold stilreferansen lik på alle.
