@@ -1356,3 +1356,30 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; overscroll-behav
 .search-chip.on { background: var(--fg); color: var(--bg); border-color: var(--fg) }
 .exphil-filter { margin-bottom: 4px }
 .exphil-page .terms-link { margin-bottom: 14px }
+
+/* Personer: én boks per filosof, åpner seg med hvem, ideer og podkaster */
+.persons { display: grid; gap: 10px; margin-top: 22px }
+.persons-title { margin: 0; font-size: 22px; letter-spacing: -.01em }
+.persons-sub { margin: -4px 0 4px; color: var(--txt2); font-size: 14px; line-height: 1.45 }
+.person {
+  position: relative; overflow: hidden; isolation: isolate; border-radius: var(--r);
+  background: var(--surface); border: 1px solid var(--line); animation: cardIn .4s var(--ease) both; animation-delay: calc(var(--i, 0) * 30ms);
+  transition: border-color .25s var(--ease);
+}
+.person.open { border-color: var(--line-strong) }
+.person::before { bottom: auto; height: 80px; background-position: right center; background-size: cover; opacity: .85 }
+.person-head { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer }
+.person-ic { flex: none; width: 56px; height: 56px; border-radius: 50%; user-select: none; -webkit-user-drag: none; box-shadow: 0 2px 10px rgba(0,0,0,.35) }
+.person-name { display: flex; flex-direction: column; min-width: 0; line-height: 1.25 }
+.person-name strong { font-size: 17px; text-shadow: 0 1px 6px rgba(0,0,0,.6) }
+.person-name small { color: var(--txt2); font-size: 12.5px; text-shadow: 0 1px 6px rgba(0,0,0,.6) }
+.person-head .chev { margin-left: auto; font-size: 24px; color: var(--mut); transition: transform .3s var(--ease) }
+.person.open .person-head .chev { transform: rotate(90deg) }
+.person-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s var(--ease) }
+.person.open .person-panel { grid-template-rows: 1fr }
+.person-inner { overflow: hidden; min-height: 0 }
+.person-body { padding: 4px 14px 14px; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--surface) 88%, transparent) 30px) }
+.person-body h3 { margin: 12px 0 3px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--mut) }
+.person-body p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--fg) }
+.person-pods .pod-row { margin-top: 6px; gap: 10px }
+@media (prefers-reduced-motion: reduce) { .person-panel, .person-head .chev { transition: none } }
