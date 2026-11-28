@@ -1332,3 +1332,9 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; overscroll-behav
   .exphil-toggle .exphil-label { font-size: 12.5px }
 }
 .tool-row .exphil-toggle { display: inline-flex; flex-direction: row; align-items: center; justify-content: center; white-space: nowrap }
+
+/* Den store spilleren: plass til hjemlinja (safe area) under innholdet, og alt innholdet får plass også på lave skjermer. */
+.mini.expanded { height: calc(min(max(60dvh, 440px), 90dvh, 600px) + env(safe-area-inset-bottom, 0px)) }
+.mini-icon.big { width: min(34vw, 150px, 15dvh); height: min(34vw, 150px, 15dvh) }
+.mini-desc { min-height: 2.6em }
+.mini-big { padding-bottom: 4px }
