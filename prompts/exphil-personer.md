@@ -1,0 +1,264 @@
+# Exphil: delen «Personer» (kort oppsummering av 14 personer)
+
+Hver person får **to bilder**: et **ikon** (rundt portrett i samme stil som filosofene på podkastikonene) og et **banner** (bakgrunn bak personens boks). Totalt 28 bilder. Jeg lager prompter i to nivåer: en **felles hovedprompt** du limer inn først hver gang (stilen og reglene), og en **kort personprompt** med det som er spesielt for akkurat den personen.
+
+Du legger ved **et ekte bilde av personen** på ikon-promptene. Bildet brukes bare som forlegg for utseendet (ansiktsform, hår, briller, alder), og tegnes om til samme tegneseriestil som resten. På banner-promptene legger du ved et eksisterende banner (for eksempel `Banner/Vite.jpeg`) som stilreferanse, og **uten** personbildet.
+
+| Person | Ikonfil | Bannerfil |
+|---|---|---|
+| Åsa Wikforss | `Person_Wikforss_Ikon.jpeg` | `Person_Wikforss_Banner.jpeg` |
+| Sharon Street | `Person_Street_Ikon.jpeg` | `Person_Street_Banner.jpeg` |
+| Imre Lakatos | `Person_Lakatos_Ikon.jpeg` | `Person_Lakatos_Banner.jpeg` |
+| Sally Haslanger | `Person_Haslanger_Ikon.jpeg` | `Person_Haslanger_Banner.jpeg` |
+| John Stuart Mill | `Person_Mill_Ikon.jpeg` | `Person_Mill_Banner.jpeg` |
+| John Locke | `Person_Locke_Ikon.jpeg` | `Person_Locke_Banner.jpeg` |
+| Richard Dawkins | `Person_Dawkins_Ikon.jpeg` | `Person_Dawkins_Banner.jpeg` |
+| Galileo Galilei | `Person_Galilei_Ikon.jpeg` | `Person_Galilei_Banner.jpeg` |
+| Albert Einstein | `Person_Einstein_Ikon.jpeg` | `Person_Einstein_Banner.jpeg` |
+| Philippa Foot | `Person_Foot_Ikon.jpeg` | `Person_Foot_Banner.jpeg` |
+| Arne Næss | `Person_Naess_Ikon.jpeg` | `Person_Naess_Banner.jpeg` |
+| Sokrates | `Person_Sokrates_Ikon.jpeg` | `Person_Sokrates_Banner.jpeg` |
+| Platon | `Person_Platon_Ikon.jpeg` | `Person_Platon_Banner.jpeg` |
+| Aristoteles | `Person_Aristoteles_Ikon.jpeg` | `Person_Aristoteles_Banner.jpeg` |
+
+Legg ikonene i `PodkastIconer/Personer/` og bannerne i `KapBanners/Personer/`.
+
+Tips: Lag alle ikonene i **én samtale** hvis du kan, slik at tegnestilen og linjetykkelsen blir lik. Kjør bannerne i en annen samtale.
+
+---
+
+# DEL 1: Ikonene
+
+## Hovedprompt for ikon (lim inn først, hver gang)
+
+Legg ved: (1) bildet av personen, og (2) to eller tre av de eksisterende filosof-ikonene (`Iconer.jpeg`) som stilreferanse.
+
+```
+Lag ett enkelt, rundt ikon: et stilisert, vennlig tegneserie-portrett av personen på det vedlagte fotografiet, i nøyaktig samme stil som de vedlagte referanseikonene.
+
+UTSEENDE
+- Bruk fotografiet bare som forlegg for utseendet: ansiktsform, hårfasong og hårfarge, ansiktsbehåring, briller, omtrentlig alder og kjennetegn. Tegn dem om til tegneserie, ikke kopier fotografiet. Personen skal kunne kjennes igjen, men tydelig tegnet som en illustrasjon.
+- Fra skuldrene og opp, vendt litt mot betrakteren, med et rolig og vennlig uttrykk. Klær i tidens stil eller enkle, nøytrale klær i steinfarger.
+
+FORMAT
+- Kvadratisk bilde, 1024 x 1024 piksler, hvit bakgrunn utenfor medaljen. Én stor, sentrert, rund medalje med en tykk, jevn, farget ytterkant (omtrent RGB 140, 130, 108, dempet stein). Hele figuren skal ligge godt innenfor sirkelen.
+
+STIL
+- Flat vektorillustrasjon i tegneseriestil, tykke mørke konturer, rene former, ingen gradienter, ingen glans, ingen 3D, ingen fotorealisme. Samme tegnestil og linjetykkelse som referanseikonene.
+- Bakgrunnen inni medaljen er én rolig steinfarge (mørk steingrå, sandstein eller lys marmorhvit) med ett lite, enkelt motiv ved siden av personen, beskrevet under.
+- ABSOLUTT INGEN TEKST: ingen navn, ingen bokstaver, ingen tall, ingen logo, ingen vannmerke.
+- Ikonet skal kunne leses som et lite ikon på 56 piksler: stor figur, få detaljer, tydelig kontrast mellom figuren og bakgrunnen.
+
+DETTE ER SPESIELT FOR DENNE PERSONEN:
+```
+
+## Personprompter for ikon
+
+Lim inn hovedprompten først, og så ett av disse tillegget. Alle bygger på det vedlagte fotografiet.
+
+### Åsa Wikforss
+
+```
+Bakgrunn: lys marmorhvit. Lite motiv: en åpen bok uten tekst og et forstørrelsesglass med en liten hake (bare to streker i V-form) ved siden av, som symboliserer å sjekke fakta. Alder: moderne, rundt femti år. Klær: enkel, mørk genser.
+```
+
+### Sharon Street
+
+```
+Bakgrunn: sandstein. Lite motiv: en liten DNA-spiral og en tynn vekt i balanse bak skulderen. Moderne, mellom førti og femti. Klær: enkel, mørk jakke.
+```
+
+### Imre Lakatos
+
+```
+Bakgrunn: mørk steingrå. Lite motiv: et lite skjold som omgir en liten kjerne (en ring innenfor en ring) og en liten komet med hale. Ungarsk filosof fra 1900-tallet: dress og slips i dempede farger, rundt femti år.
+```
+
+### Sally Haslanger
+
+```
+Bakgrunn: lys marmorhvit. Lite motiv: tre små, sammenlåste byggeklosser og en tynn linje med prikker som forbinder dem (et lite nettverk). Moderne, rundt seksti år. Klær: enkel jakke i dempede farger.
+```
+
+### John Stuart Mill
+
+```
+Bakgrunn: sandstein. Lite motiv: en liten vekt som har mange små stjerner på den ene skåla. Viktoriansk stil fra 1800-tallet: mørk frakk og et hvitt skjerf, rolig og alvorlig, med skjegg slik det vises på fotografiet.
+```
+
+### John Locke
+
+```
+Bakgrunn: mørk steingrå. Lite motiv: en liten rullet pergamentrull og en fjærpenn. 1600-tallet: lang parykk med krøller og en enkel, mørk frakk med hvit krave.
+```
+
+### Richard Dawkins
+
+```
+Bakgrunn: lys marmorhvit. Lite motiv: en liten DNA-spiral og en rund kolbe med bobler i (urtsuppen). Moderne, eldre mann med hvitt hår, mørk dress uten slips.
+```
+
+### Galileo Galilei
+
+```
+Bakgrunn: mørk steingrå. Lite motiv: et lite teleskop og en liten sol med noen få mørke flekker. Renessanse (rundt 1600): skjegg, lang mørk kappe med hvit krave.
+```
+
+### Albert Einstein
+
+```
+Bakgrunn: sandstein. Lite motiv: en liten klokke og en tynn, krum rutenettflate (rom og tid). Vilt, hvitt hår og bart slik det vises på fotografiet, enkel genser eller jakke.
+```
+
+### Philippa Foot
+
+```
+Bakgrunn: lys marmorhvit. Lite motiv: en liten vekt i balanse med to små hender på hver sin side (rettferdighet og barmhjertighet). Britisk filosof fra 1900-tallet: eldre kvinne, enkel, mørk kjole eller jakke.
+```
+
+### Arne Næss
+
+```
+Bakgrunn: mørk steingrå. Lite motiv: en liten snødekt fjelltopp og et tre, forbundet med en tynn linje. Norsk filosof og fjellklatrer: eldre mann, ullgenser og klatrelue om fotografiet viser det, ellers enkel genser.
+```
+
+### Sokrates
+
+```
+Bakgrunn: sandstein. Lite motiv: en liten klegg (en flue med vinger) og en liten gresk søyle. Antikk: skallet hode med bart og skjegg, bred nese, en enkel hvit tunika over én skulder. (Det finnes ikke noe ekte fotografi, så bruk et vedlagt skulpturbilde som forlegg om du har det, ellers tegn en klassisk Sokrates-skikkelse.)
+```
+
+### Platon
+
+```
+Bakgrunn: lys marmorhvit. Lite motiv: en liten kule, en kube og en pyramide (formene) og en bokrull. Antikk: skjegg og bølgete hår, hvit tunika med mørk kappe. (Ingen ekte fotografi: bruk et vedlagt skulpturbilde som forlegg om du har det.)
+```
+
+### Aristoteles
+
+```
+Bakgrunn: mørk steingrå. Lite motiv: fire små kuber på rad (de fire årsakene) og et lite eikenøtt som blir til et lite tre. Antikk: bølgete hår og skjegg, grå tunika med en kappe festet på skulderen. (Ingen ekte fotografi: bruk et vedlagt skulpturbilde som forlegg om du har det.)
+```
+
+---
+
+# DEL 2: Bannerne
+
+Bannerne ligger bak hver persons boks (med navn og kort oppsummering). De er brede og lave, så teksten kan leses over.
+
+## Hovedprompt for banner (lim inn først, hver gang)
+
+Legg ved ett eksisterende banner (for eksempel `Banner/Vite.jpeg`) som stilreferanse. **Ikke** legg ved personbildet.
+
+```
+Lag et bakgrunnsbilde til en studieapp, i nøyaktig samme visuelle stil som det vedlagte referansebanneret: flat vektorstil, tynne jevne linjer, ingen gradienter, ingen skygger, ingen glans, ingen 3D, ingen fotorealisme.
+
+FORMAT
+- 3:1 (2400 x 800 piksler). Skal tåle å beskjæres til både 2:1 og 4:1 uten at noe viktig forsvinner.
+- Den venstre tredjedelen og midten er rolige og nesten tomme (der ikon, navn og tekst ligger). Motivene ligger i høyre halvdel og langs høyre kant, og blir gradvis tydeligere mot høyre.
+
+FARGER (bare disse tre tonene)
+- Bakgrunn: mørk, varm steingrå, omtrent RGB 38, 35, 31.
+- Linjer: dempet sandstein, omtrent RGB 201, 191, 165.
+- En svak aksent av marmorhvit, omtrent RGB 235, 229, 214, brukt sjelden.
+- Alt har LAVT kontrast mot bakgrunnen, så bildet fungerer som en subtil tekstur bak hvit tekst. Ingen knall-farger.
+
+REGLER
+- Bare konturer og tynne linjer, litt prikker. Ingen utfylte flater.
+- ABSOLUTT INGEN personer, ingen ansikter, ingen tekst, ingen bokstaver, ingen tall.
+- Rolig, ryddig og lowkey. Maks fem eller seks små motiver, med god luft mellom.
+
+MOTIVER FOR DENNE PERSONEN (tegnes som tomme konturer):
+```
+
+## Personprompter for banner
+
+### Åsa Wikforss
+
+```
+Forstørrelsesglass, en åpen bok uten tekst, en enkel sjekkliste med tomme hakebokser (bare firkanter og streker), en liten lysstråle fra en lampe og noen kryssende tynne linjer som antyder kilder som peker mot hverandre.
+```
+
+### Sharon Street
+
+```
+En DNA-spiral, et lite evolusjonstre med grener og prikker, en vekt i balanse, noen fotspor på en sti og en liten krum linje som viser hvordan noe utvikler seg over tid.
+```
+
+### Imre Lakatos
+
+```
+Konsentriske ringer som viser en hard kjerne omgitt av et beskyttelsesbelte, en komet med hale, noen små piler som treffer beltet og preller av, og en tynn, stigende kurve som viser fremgang.
+```
+
+### Sally Haslanger
+
+```
+Sammenlåste byggeklosser og stillas, et nettverk av noder med tynne linjer mellom, en tegnet «form» som deles i to deler, og noen små figurer av enkle former (sirkel, firkant, trekant) som henger sammen.
+```
+
+### John Stuart Mill
+
+```
+En vekt med mange små stjerner på den ene skåla, en liten stige med sol øverst (høyere gleder), et vingeslag av en fjærpenn og en bokstabel, i viktoriansk stil med tynne dekorative kanter.
+```
+
+### John Locke
+
+```
+Et tre, et gjerde rundt en liten åker, en rullet pergamentrull med et segl (uten tekst), en fjærpenn, en vekt, en liten bro mellom to bygninger og noen tynne linjer som antyder en kontrakt.
+```
+
+### Richard Dawkins
+
+```
+En DNA-spiral, en rund kolbe med bobler (urtsuppen), små, like kopier av et molekyl på rad, en liten kropp-robot i omriss, og et par prikker som fører fra et gen til en kropp.
+```
+
+### Galileo Galilei
+
+```
+Et teleskop på stativ, en sirkel som viser solen med noen få mørke flekker i parallelle baner, en måne med kratere og noen stjerner forbundet med tynne linjer.
+```
+
+### Albert Einstein
+
+```
+En klokke, en krum rutenettflate (romtid), en liten planetbane rundt en sol, en lysstråle som bøyer seg, og et speil der lyset reflekteres.
+```
+
+### Philippa Foot
+
+```
+En vekt i balanse mellom to hender, en liten nøkkel (rettigheter) og et hjerte i omriss (barmhjertighet), en tynn sti som deler seg og en lys som brenner.
+```
+
+### Arne Næss
+
+```
+Snødekte fjelltopper, et tre med røtter som brer seg i et nett, en isøks og en tau-linje, en bekk og noen forbundne sirkler som viser et økosystem (relasjonell helhet).
+```
+
+### Sokrates
+
+```
+En klegg (flue med vinger), greske søyler fra torget, en tynn spørsmålslinje (en krum linje med en prikk under, uten å være en bokstav), en fakkel og en liten lykt som lyser i mørket.
+```
+
+### Platon
+
+```
+Geometriske former (kule, kube, pyramide) som svever over en stige opp mot et lys, en bokrull, en tynn sirkel og en trekant som antyder geometri, og søyler ved siden.
+```
+
+### Aristoteles
+
+```
+Fire like kuber (de fire årsakene) på rad, en statue med meisel, en eikenøtt som blir til et tre, en bokrull og en liten lyre.
+```
+
+---
+
+## Etter generering
+
+Gi meg ikonene og bannerne (i mappene over). Jeg komprimerer dem og legger dem inn. For selve delen trenger jeg i tillegg **de korte oppsummeringene**: skriv gjerne to eller tre setninger per person om hva de står for i exphil, eller si fra at jeg skal skrive dem ut fra notatene dine (episode-PDF-ene), så får du dem til gjennomlesing før de legges inn. Jeg lager også gjerne en egen del-knapp på Exphil-siden, med et navn du velger (forslag: «Personer»).
