@@ -1,86 +1,170 @@
 [
   {
-    "id": "sokrates", "name": "Sokrates", "tag": "Å vite at man ikke vet · ca. 470–399 f.Kr.",
+    "id": "sokrates",
+    "name": "Sokrates",
+    "tag": "Å vite at man ikke vet · ca. 470–399 f.Kr.",
     "who": "Athener som ikke skrev noe selv. Anklaget for å forderve ungdommen og for gudsfornektelse, og dømt til døden i 399 f.Kr.",
     "idea": "Hans visdom er å vite at han ikke vet. Med spørsmål og kryssforhør (elenktisk metode) avslører han innbilt visdom, og han ville ikke slutte å filosofere selv om det kostet ham livet.",
-    "podcasts": ["vite/vite-2.m4a"]
+    "podcasts": [
+      "vite/vite-2.m4a"
+    ]
   },
   {
-    "id": "platon", "name": "Platon", "tag": "Formlæren · ca. 427–347 f.Kr.",
+    "id": "platon",
+    "name": "Platon",
+    "tag": "Formlæren · ca. 427–347 f.Kr.",
     "who": "Athener og elev av Sokrates. Skrev dialoger som Menon, Faidon og Sokrates' forsvarstale.",
     "idea": "Det virkelige er formene, som ligger utenfor sansene, og sansbare ting er bare ufullkomne kopier. Læring er gjenerindring (anamnesis), og sjelen eksisterte før kroppen.",
-    "podcasts": ["tekster/tekst-1.m4a", "vite/vite-2.m4a", "vaere/vaere-1.m4a"]
+    "podcasts": [
+      "tekster/tekst-1.m4a",
+      "vite/vite-2.m4a",
+      "vaere/vaere-1.m4a"
+    ]
   },
   {
-    "id": "aristoteles", "name": "Aristoteles", "tag": "Fire årsaker og dydsetikk · 384–322 f.Kr.",
+    "id": "aristoteles",
+    "name": "Aristoteles",
+    "tag": "Fire årsaker og dydsetikk · 384–322 f.Kr.",
     "who": "Elev av Platon. Skrev blant annet Fysikken og Den nikomakiske etikk.",
     "idea": "Formen ligger i tingene, og alt forklares med fire årsaker, også formålet (teleologi). Det høyeste gode er eudaimonia: sjelens virksomhet i samsvar med dyd, på middelveien mellom for mye og for lite.",
-    "podcasts": ["tekster/tekst-2.m4a", "tekster/tekst-3.m4a", "vaere/vaere-1.m4a", "gjore/gjore-1.m4a"]
+    "podcasts": [
+      "tekster/tekst-2.m4a",
+      "tekster/tekst-3.m4a",
+      "vaere/vaere-1.m4a",
+      "gjore/gjore-1.m4a"
+    ]
   },
   {
-    "id": "galilei", "name": "Galileo Galilei", "tag": "Empirisme · 1564–1642",
+    "id": "galilei",
+    "name": "Galileo Galilei",
+    "tag": "Empirisme · 1564–1642",
     "who": "Italiensk astronom og fysiker. Skrev i 1612 brev om solflekkene og fikk senere konflikt med kirken.",
     "idea": "Kunnskap om naturen skal hvile på observasjon. Med teleskopet viste han at solflekkene sitter på solen og at himmelen er foranderlig, i strid med Aristoteles.",
-    "podcasts": ["vite/vite-1.m4a"]
+    "podcasts": [
+      "vite/vite-1.m4a"
+    ]
   },
   {
-    "id": "locke", "name": "John Locke", "tag": "Samfunnskontrakt og eiendom · 1632–1704",
+    "id": "locke",
+    "name": "John Locke",
+    "tag": "Samfunnskontrakt og eiendom · 1632–1704",
     "who": "Engelsk filosof. Om borgerstyret (Two Treatises of Government) kom i 1689.",
     "idea": "Mennesker er frie og like i naturtilstanden. Eiendom oppstår ved arbeid, og staten oppstår ved samtykke for å sikre liv, frihet og eiendom. Makten er legitim bare med faste lover, upartiske dommere og folkets beste som mål.",
-    "podcasts": ["tekster/tekst-5.m4a", "gjore/gjore-2.m4a"]
+    "podcasts": [
+      "tekster/tekst-5.m4a",
+      "gjore/gjore-2.m4a"
+    ]
   },
   {
-    "id": "mill", "name": "John Stuart Mill", "tag": "Utilitarisme · 1806–1873",
+    "id": "mill",
+    "name": "John Stuart Mill",
+    "tag": "Utilitarisme · 1806–1873",
     "who": "Britisk filosof og økonom, venn og elev av Bentham. Utilitarisme kom i 1863.",
     "idea": "Handlinger er riktige i den grad de fremmer lykke, og alles lykke teller likt. Gleder har ulik kvalitet: bedre å være en utilfredsstilt Sokrates enn en tilfredsstilt tåpe. Moralregler er sekundære prinsipper.",
-    "podcasts": ["tekster/tekst-7.m4a", "gjore/gjore-1.m4a"]
+    "podcasts": [
+      "tekster/tekst-7.m4a",
+      "gjore/gjore-1.m4a"
+    ]
   },
   {
-    "id": "einstein", "name": "Albert Einstein", "tag": "Geometri og erfaring · 1879–1955",
+    "id": "einstein",
+    "name": "Albert Einstein",
+    "tag": "Geometri og erfaring · 1879–1955",
     "who": "Tyskfødt fysiker. Geometri og erfaring er fra 1921.",
     "idea": "Matematikkens setninger er enten sikre uten å handle om virkeligheten, eller de handler om virkeligheten og er usikre. Hvilken geometri som gjelder for universet, avgjør erfaringen, så Kants syntetiske a priori-geometri holder ikke.",
-    "podcasts": ["tekster/tekst-8.m4a", "vite/vite-2.m4a"]
+    "podcasts": [
+      "tekster/tekst-8.m4a",
+      "vite/vite-2.m4a"
+    ]
   },
   {
-    "id": "lakatos", "name": "Imre Lakatos", "tag": "Forskningsprogrammer · 1922–1974",
+    "id": "lakatos",
+    "name": "Imre Lakatos",
+    "tag": "Forskningsprogrammer · 1922–1974",
     "who": "Født i Ungarn og virket i London. Foredraget om vitenskap og pseudovitenskap ble utgitt i 1974.",
     "idea": "Skillet mellom vitenskap og pseudovitenskap går ved forskningsprogrammer, ikke enkeltteorier: en hard kjerne, et beskyttelsesbelte og en heuristikk. Et program er progressivt hvis det forutsier nye fakta, og degenererende hvis det bare redder seg med ad hoc-hypoteser.",
-    "podcasts": ["vite/vite-1.m4a"]
+    "podcasts": [
+      "vite/vite-1.m4a"
+    ]
   },
   {
-    "id": "foot", "name": "Philippa Foot", "tag": "Dydsetikk og eutanasi · 1920–2010",
+    "id": "foot",
+    "name": "Philippa Foot",
+    "tag": "Dydsetikk og eutanasi · 1920–2010",
     "who": "Britisk filosof ved Oxford. Eutanasi kom i 1977.",
     "idea": "Dydsetikken brukt på eutanasi: rettferdighet og barmhjertighet gir to grunner til å spørre om det er riktig å forårsake død. Ikke-frivillig aktiv eutanasi krenker retten til liv, og hun advarer mot misbruk ved legalisering.",
-    "podcasts": ["gjore/gjore-1.m4a"]
+    "podcasts": [
+      "gjore/gjore-1.m4a"
+    ]
   },
   {
-    "id": "naess", "name": "Arne Næss", "tag": "Dyp økologi · 1912–2009",
+    "id": "naess",
+    "name": "Arne Næss",
+    "tag": "Dyp økologi · 1912–2009",
     "who": "Norsk filosof og professor ved Universitetet i Oslo, også kjent som fjellklatrer. Skrev om grunn og dyp økologi i 1973.",
     "idea": "Grunn økologi bekjemper forurensning for menneskers velferd. Dyp økologi ser naturen som et relasjonelt nett der alt levende har lik rett til å leve. Økosofi er en normativ filosofi, ikke noe som følger av økologien alene.",
-    "podcasts": ["gjore/gjore-2.m4a"]
+    "podcasts": [
+      "gjore/gjore-2.m4a"
+    ]
   },
   {
-    "id": "dawkins", "name": "Richard Dawkins", "tag": "Det egoistiske genet · født 1941",
+    "id": "dawkins",
+    "name": "Richard Dawkins",
+    "tag": "Det egoistiske genet · født 1941",
     "who": "Britisk evolusjonsbiolog ved Oxford. Det egoistiske genet kom i 1976.",
     "idea": "Genene er replikatorer, og vi er deres overlevelsesmaskiner. Genene er «egoistiske» på genets nivå, men det betyr ikke at vi må være det: vi kan lære altruisme og trosse genene.",
-    "podcasts": ["vaere/vaere-2.m4a"]
+    "podcasts": [
+      "vaere/vaere-2.m4a"
+    ]
   },
   {
-    "id": "street", "name": "Sharon Street", "tag": "Moralsk antirealisme · lever i dag",
+    "id": "street",
+    "name": "Sharon Street",
+    "tag": "Moralsk antirealisme · lever i dag",
     "who": "Amerikansk filosof, professor ved New York University.",
     "idea": "Evolusjonen har formet verdiene våre etter reproduktiv suksess. Er verdi sinnsuavhengig, har vi ingen grunn til å tro at vi treffer sannheten, så antirealismen er mer rimelig enn realismen.",
-    "podcasts": ["vaere/vaere-2.m4a"]
+    "podcasts": [
+      "vaere/vaere-2.m4a"
+    ]
   },
   {
-    "id": "haslanger", "name": "Sally Haslanger", "tag": "Sosial konstruksjon · lever i dag",
+    "id": "haslanger",
+    "name": "Sally Haslanger",
+    "tag": "Sosial konstruksjon · lever i dag",
     "who": "Amerikansk filosof, professor ved MIT.",
     "idea": "Kategorier som kjønn kan være sosialt konstruert som idé, objekt og slag. Konstruert betyr ikke illusjon: kjønn (gender) er en posisjon i sosiale relasjoner, ikke anatomi (sex).",
-    "podcasts": ["vaere/vaere-2.m4a"]
+    "podcasts": [
+      "vaere/vaere-2.m4a"
+    ]
   },
   {
-    "id": "wikforss", "name": "Åsa Wikforss", "tag": "Kunnskapsresistens · lever i dag",
+    "id": "wikforss",
+    "name": "Åsa Wikforss",
+    "tag": "Kunnskapsresistens · lever i dag",
     "who": "Svensk filosof og professor ved Stockholms universitet. Skrev boka Alternativa fakta.",
     "idea": "Vi er ikke faktaresistente, men kunnskapsresistente: vi unngår informasjon og tror det vi vil tro. Kunnskap krever overbevisning, sannhet og evidens, og fallibilisme er noe annet enn skeptisisme.",
-    "podcasts": ["vite/vite-1.m4a"]
+    "podcasts": [
+      "vite/vite-1.m4a"
+    ]
+  },
+  {
+    "id": "velleman",
+    "name": "David Velleman",
+    "tag": "Retten til å dø · lever i dag",
+    "who": "Amerikansk filosof, professor ved New York University. Skrev «En rett til å avslutte sitt eget liv?».",
+    "idea": "Går gjennom argumentene for en rett til å forkorte livet, bygget på velvære og autonomi. Han kritiserer at verdi skal være relativ til personlige interesser, og mener at et liv har verdi også for andre, så det finnes ingen generell rett til å velge mellom liv og død. Legalisering har dessuten bivirkninger.",
+    "podcasts": [
+      "gjore/gjore-1.m4a"
+    ]
+  },
+  {
+    "id": "benatar",
+    "name": "David Benatar",
+    "tag": "Antinatalisme · lever i dag",
+    "who": "Sørafrikansk filosof, professor ved University of Cape Town. Skrev «Hvor ille er det å bli til?».",
+    "idea": "Å bli til er en skade, så det er moralsk galt å få barn. Livet er verre enn folk tror etter både hedonisme, begjærtilfredsstillelse og objektive lister, og risikoen for alvorlig skade, «reproduktiv russisk rulett», bæres av barnet.",
+    "podcasts": [
+      "gjore/gjore-1.m4a"
+    ]
   }
 ]

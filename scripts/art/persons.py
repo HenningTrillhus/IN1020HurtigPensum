@@ -533,8 +533,34 @@ def haslanger(c):
     mouth(c, y=646, w=44, smile=16)
 
 
+def velleman(c):
+    hair_mass(c, "#9a8f80", rx=148, ry=192, wave=0.03, k=7, start=150, end=390, dark="#776d60")
+    suit(c, "#3b4a59", shirt="#eeede8", open_collar=True)
+    head(c, rx=148, ry=192)
+    fringe(c, "#9a8f80", top=330, spread=142, depth=112, bumps=6, part=-0.4, dark="#776d60")
+    eyes(c, brow="#6f665a", brow_w=12, lift=-2)
+    glasses(c, style="rect", r=54, w=11)
+    nose(c)
+    wrinkles(c, forehead=True, cheeks=True)
+    mouth(c, y=648, w=46, smile=14)
+
+
+def benatar(c):
+    hair_mass(c, "#2c2623", rx=150, ry=194, wave=0.03, k=7, start=150, end=390, dark="#1d1917")
+    suit(c, "#4d4a45", shirt="#d9d6cd", open_collar=True)
+    head(c, rx=148, ry=192)
+    fringe(c, "#2c2623", top=328, spread=144, depth=112, bumps=7, part=0.5, dark="#1d1917")
+    beard(c, "#4a413b", "short", mustache=False)
+    eyes(c, brow="#1d1917", brow_w=14, lift=-2)
+    nose(c)
+    wrinkles(c, forehead=False)
+    mouth(c, y=660, w=40, smile=8)
+
+
 # name: (draw, bg, motifs in the icon [(fn, x, y, s)], banner motifs)
 PEOPLE = {
+    "Velleman": (velleman, "dark", [(m_clock, 800, 440, 1.0), (m_scale, 790, 650, 0.9)]),
+    "Benatar": (benatar, "sand", [(m_dna, 800, 440, 1.0), (m_stars_scale, 790, 650, 0.85)]),
     "Wikforss": (wikforss, "marble", [(m_book, 800, 430, 1.0), (m_lens, 790, 640, 1.0)]),
     "Street": (street, "sand", [(m_dna, 800, 430, 1.0), (m_scale, 790, 660, 0.8)]),
     "Lakatos": (lakatos, "dark", [(m_shield, 800, 430, 0.9), (m_comet, 800, 640, 0.9)]),
