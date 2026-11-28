@@ -10,19 +10,64 @@
       "id": "vite",
       "title": "Vite",
       "description": "Hva kan vi vite, og hvordan kan vi vite det?",
-      "podcasts": []
+      "podcasts": [
+        {
+          "title": "Vite 1",
+          "file": "vite-1.m4a",
+          "icon": "exphil-pod1",
+          "duration": 1165,
+          "description": "Samtale 1 av 2 om å vite"
+        },
+        {
+          "title": "Vite 2",
+          "file": "vite-2.m4a",
+          "icon": "exphil-pod4",
+          "duration": 1395,
+          "description": "Samtale 2 av 2 om å vite"
+        }
+      ]
     },
     {
       "id": "vaere",
       "title": "Være",
       "description": "Hva er det som finnes, og hva vil det si å være noe?",
-      "podcasts": []
+      "podcasts": [
+        {
+          "title": "Være 1",
+          "file": "vaere-1.m4a",
+          "icon": "exphil-pod2",
+          "duration": 1254,
+          "description": "Samtale 1 av 2 om å være"
+        },
+        {
+          "title": "Være 2",
+          "file": "vaere-2.m4a",
+          "icon": "exphil-pod5",
+          "duration": 1376,
+          "description": "Samtale 2 av 2 om å være"
+        }
+      ]
     },
     {
       "id": "gjore",
       "title": "Gjøre",
       "description": "Hva bør vi gjøre, og hvorfor?",
-      "podcasts": []
+      "podcasts": [
+        {
+          "title": "Gjøre 1",
+          "file": "gjore-1.m4a",
+          "icon": "exphil-pod3",
+          "duration": 1753,
+          "description": "Samtale 1 av 2 om å gjøre"
+        },
+        {
+          "title": "Gjøre 2",
+          "file": "gjore-2.m4a",
+          "icon": "exphil-pod6",
+          "duration": 1763,
+          "description": "Samtale 2 av 2 om å gjøre"
+        }
+      ]
     }
   ]
 }
