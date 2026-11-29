@@ -42,19 +42,20 @@ function lanes(items: { l: number; r: number }[]): number[] {
 }
 
 type Sel = { kind: 'p'; id: string } | { kind: 'e'; i: number }
+const keyOf = (s: Sel) => (s.kind === 'p' ? s.id : `e${s.i}`)
 
 /** Interaktiv tidslinje: dra rundt i alle retninger, trykk på en person eller en hendelse for å se mer. */
 export default function ExphilTimeline() {
   const [data, setData] = useState<TimelineData | null>(null)
   const [people, setPeople] = useState<Person[] | null>(null)
   const [error, setError] = useState(false)
-  const [sel, setSel] = useState<Sel | null>(null)
+  const [open, setOpen] = useState<Sel[]>([])
   const [pos, setPos] = useState({ x: 0, y: 0 })
   const [zoom, setZoom] = useState(1)
   const [easing, setEasing] = useState(false)
   const [size, setSize] = useState({ w: 0, h: 0 })
   const view = useRef<HTMLDivElement>(null)
-  const cardRef = useRef<HTMLDivElement>(null)
+  const cardRefs = useRef(new Map<string, HTMLDivElement>())
   const drag = useRef<{ id: number; sx: number; sy: number; px: number; py: number; moved: boolean } | null>(null)
   const pts = useRef(new Map<number, { x: number; y: number }>())
   const pinch = useRef<{ d: number; z: number; fx: number; fy: number } | null>(null)
@@ -152,7 +153,7 @@ export default function ExphilTimeline() {
     const step = 120
     const d = e.key === 'ArrowLeft' ? [step, 0] : e.key === 'ArrowRight' ? [-step, 0] : e.key === 'ArrowUp' ? [0, step] : e.key === 'ArrowDown' ? [0, -step] : null
     if (d) { e.preventDefault(); goTo(pos.x + d[0], pos.y + d[1]) }
-    if (e.key === 'Escape') setSel(null)
+    if (e.key === 'Escape') setOpen(o => o.slice(0, -1))
   }
 
   // Dra med én finger eller mus, klyp med to for å zoome. Dra kan starte hvor som helst, også oppå en person eller boks.
@@ -215,9 +216,9 @@ export default function ExphilTimeline() {
     if (justDragged.current) { e.preventDefault(); e.stopPropagation() }
   }
 
-  // Hvor på tidslinja det valgte elementet ligger (i lerretets koordinater).
-  const anchor = useMemo(() => {
-    if (!layout || !sel) return null
+  // Hvor på tidslinja et element ligger (i lerretets koordinater).
+  const anchorOf = (sel: Sel) => {
+    if (!layout) return null
     if (sel.kind === 'p') {
       const k = layout.ps.findIndex(p => p.pe.id === sel.id)
       if (k < 0) return null
@@ -228,54 +229,51 @@ export default function ExphilTimeline() {
     if (!v) return null
     const top = layout.axisY - 36 - (layout.evLane[sel.i] + 1) * LANE_E + 6
     return { x: v.x + 6 + EV_W / 2, top, bottom: top + 50 }
-  }, [layout, sel])
+  }
 
-  // Boksen har fast størrelse på skjermen uansett zoom. Vi måler høyden for å plassere den.
-  const [cardH, setCardH] = useState(0)
+  const toggle = (s: Sel) => setOpen(o => (o.some(x => keyOf(x) === keyOf(s)) ? o.filter(x => keyOf(x) !== keyOf(s)) : [...o, s]))
+  const close = (s: Sel) => setOpen(o => o.filter(x => keyOf(x) !== keyOf(s)))
+  /** Boksen du trykker på legges øverst. */
+  const front = (s: Sel) => setOpen(o => (keyOf(o[o.length - 1]) === keyOf(s) ? o : [...o.filter(x => keyOf(x) !== keyOf(s)), s]))
+
+  // Åpner du en ny boks, glir tidslinja så hele boksen kommer inn i bildet (hvis den får plass).
+  const lastKey = open.length ? keyOf(open[open.length - 1]) : ''
+  const prevCount = useRef(0)
   useLayoutEffect(() => {
-    if (cardRef.current) setCardH(cardRef.current.offsetHeight)
-  }, [sel, size.w])
-
-  // Ligger det valgte langt ute i kanten, glir tidslinja så det kommer inn i bildet.
-  useEffect(() => {
-    if (!anchor || size.w === 0) return
-    const sx = pos.x + anchor.x * zoom, sy = pos.y + anchor.top * zoom
-    if (sx < 50 || sx > size.w - 50 || sy < 10 || sy > size.h - 90) {
-      goTo(size.w / 2 - anchor.x * zoom, size.h * 0.3 - anchor.top * zoom)
-    }
+    const grew = open.length > prevCount.current
+    prevCount.current = open.length
+    if (!grew || !layout) return
+    const last = open[open.length - 1]
+    const c = cardRefs.current.get(keyOf(last))
+    const an = anchorOf(last)
+    if (!c || !an) return
+    const left = (Math.max(8, an.x - 30)) * zoom + pos.x, top = (an.bottom + 12) * zoom + pos.y
+    const w = c.offsetWidth * zoom, h = c.offsetHeight * zoom
+    let nx = pos.x, ny = pos.y
+    if (left < MARGIN) nx += MARGIN - left
+    else if (left + w > size.w - MARGIN) nx -= Math.min(left + w - (size.w - MARGIN), left - MARGIN)
+    if (top + h > size.h - MARGIN) ny -= Math.min(top + h - (size.h - MARGIN), top - MARGIN)
+    if (top < MARGIN) ny += MARGIN - top
+    if (nx !== pos.x || ny !== pos.y) goTo(nx, ny)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sel])
+  }, [open.length])
+
+  // Innholdet i en boks.
+  const contentOf = (sel: Sel) => {
+    if (!layout) return null
+    if (sel.kind === 'p') {
+      const p = layout.ps.find(x => x.pe.id === sel.id)
+      return p ? { title: p.pe.name, sub: lifeSpan(p.l), tag: p.pe.tag.split(' · ')[0], who: p.pe.who, idea: p.pe.idea, person: p.pe, icon: `${import.meta.env.BASE_URL}personer/${p.pe.id}.png` } : null
+    }
+    const v = layout.evs[sel.i]
+    return v ? { title: v.e.label, sub: fmtYear(v.e.year), tag: 'Hendelse', text: v.e.text } : null
+  }
+  void lastKey
 
   if (error) return <NotFound />
 
   const jump = (year: number) => {
-    setSel(null)
     goTo(size.w * 0.12 - xOf(year) * zoom, pos.y)
-  }
-
-  // Innholdet i den åpne boksen.
-  let cardEl: { title: string; sub: string; tag?: string; who?: string; idea?: string; text?: string; person?: Person; icon?: string } | null = null
-  if (layout && sel) {
-    if (sel.kind === 'p') {
-      const p = layout.ps.find(x => x.pe.id === sel.id)
-      if (p) cardEl = { title: p.pe.name, sub: lifeSpan(p.l), tag: p.pe.tag.split(' · ')[0], who: p.pe.who, idea: p.pe.idea, person: p.pe, icon: `${import.meta.env.BASE_URL}personer/${p.pe.id}.png` }
-    } else {
-      const v = layout.evs[sel.i]
-      if (v) cardEl = { title: v.e.label, sub: fmtYear(v.e.year), tag: 'Hendelse', text: v.e.text }
-    }
-  }
-
-  // Plassering på skjermen: under elementet hvis det er plass, ellers over, og alltid inne i vinduet.
-  const cw = Math.min(CARD_W, Math.max(0, size.w - MARGIN * 2))
-  let cardPos: { x: number; y: number; nx: number; above: boolean } | null = null
-  if (anchor && cardEl) {
-    const ax = pos.x + anchor.x * zoom
-    const below = pos.y + anchor.bottom * zoom + 12
-    const aboveY = pos.y + anchor.top * zoom - cardH - 12
-    const above = below + cardH > size.h - MARGIN && aboveY >= MARGIN
-    const x = Math.max(MARGIN, Math.min(size.w - cw - MARGIN, ax - 40))
-    const y = Math.max(MARGIN, Math.min(size.h - cardH - MARGIN, above ? aboveY : below))
-    cardPos = { x, y, nx: Math.max(18, Math.min(cw - 18, ax - x)), above }
   }
 
   const years = [] as { y: number; major: boolean }[]
@@ -314,7 +312,6 @@ export default function ExphilTimeline() {
             onPointerUp={onUp}
             onPointerCancel={onUp}
             onClickCapture={swallowClick}
-            onClick={e => { if (!(e.target as Element).closest('.tl-card, .tl-hit, .tl-zoom')) setSel(null) }}
           >
             <div
               className={`tl-canvas${easing ? ' easing' : ''}`}
@@ -335,11 +332,11 @@ export default function ExphilTimeline() {
 
               {layout.evs.map((v, i) => {
                 const top = layout.axisY - 36 - (layout.evLane[i] + 1) * LANE_E + 6
-                const on = sel?.kind === 'e' && sel.i === i
+                const on = open.some(x => x.kind === 'e' && x.i === i)
                 return (
                   <div key={v.e.year + v.e.label} className={`tl-event${on ? ' on' : ''}`} style={{ left: v.x, top, height: layout.axisY - top } as CSSProperties}>
                     <span className="tl-dot" />
-                    <button type="button" className="tl-hit tl-ev-label" style={{ width: EV_W }} onClick={() => setSel(on ? null : { kind: 'e', i })} aria-expanded={on}>
+                    <button type="button" className="tl-hit tl-ev-label" style={{ width: EV_W }} onClick={() => toggle({ kind: 'e', i })} aria-expanded={on}>
                       <b>{fmtYear(v.e.year)}</b>
                       <span>{v.e.label}</span>
                     </button>
@@ -349,12 +346,12 @@ export default function ExphilTimeline() {
 
               {layout.ps.map((p, k) => {
                 const top = layout.axisY + 56 + layout.pLane[k] * LANE_P
-                const on = sel?.kind === 'p' && sel.id === p.pe.id
+                const on = open.some(x => x.kind === 'p' && x.id === p.pe.id)
                 const len = Math.max(0, p.xe - p.xs)
                 return (
                   <div key={p.pe.id} className={`tl-person${on ? ' on' : ''}${p.l.born === null ? ' now-only' : ''}`} style={{ left: p.xs - ICON / 2, top } as CSSProperties}>
                     {p.l.born !== null && <div className={`tl-bar${p.l.died === null ? ' alive' : ''}`} style={{ left: ICON / 2, width: len }} />}
-                    <button type="button" className="tl-hit tl-p-btn" onClick={() => setSel(on ? null : { kind: 'p', id: p.pe.id })} aria-expanded={on} aria-label={`${p.pe.name}, ${lifeSpan(p.l)}`}>
+                    <button type="button" className="tl-hit tl-p-btn" onClick={() => toggle({ kind: 'p', id: p.pe.id })} aria-expanded={on} aria-label={`${p.pe.name}, ${lifeSpan(p.l)}`}>
                       <img src={`${import.meta.env.BASE_URL}personer/${p.pe.id}.png`} alt="" width={ICON} height={ICON} draggable={false} />
                       <span className="tl-p-name"><strong>{p.pe.name}</strong><small>{lifeSpan(p.l)}</small></span>
                     </button>
@@ -362,38 +359,48 @@ export default function ExphilTimeline() {
                 )
               })}
 
-            </div>
-            {cardPos && cardEl && (
-              <div
-                ref={cardRef}
-                className={`tl-card${cardPos.above ? ' above' : ''}`}
-                style={{ width: cw, transform: `translate3d(${cardPos.x}px, ${cardPos.y}px, 0)`, '--nx': `${cardPos.nx}px`, maxHeight: size.h - MARGIN * 2 } as CSSProperties}
-                role="dialog"
-                aria-label={cardEl.title}
-              >
-                <div className="tl-card-in" key={sel ? (sel.kind === 'p' ? sel.id : `e${sel.i}`) : ''}>
-                  <button type="button" className="tl-x" onClick={() => setSel(null)} aria-label="Lukk">×</button>
-                  <div className="tl-card-head">
-                    {cardEl.icon ? <img src={cardEl.icon} alt="" width={52} height={52} draggable={false} /> : <span className="tl-year">{cardEl.sub}</span>}
-                    <div>
-                      <small className="tl-tag">{cardEl.tag}</small>
-                      <strong>{cardEl.title}</strong>
-                      {cardEl.icon && <span className="tl-life">{cardEl.sub}</span>}
+              {open.map((sel, n) => {
+                const an = anchorOf(sel)
+                const c = contentOf(sel)
+                if (!an || !c) return null
+                const k = keyOf(sel)
+                return (
+                  <div
+                    key={k}
+                    ref={el => { if (el) cardRefs.current.set(k, el); else cardRefs.current.delete(k) }}
+                    className="tl-card"
+                    style={{ left: Math.max(8, an.x - 30), top: an.bottom + 12, width: CARD_W, zIndex: 5 + n } as CSSProperties}
+                    role="dialog"
+                    aria-label={c.title}
+                    onPointerDownCapture={() => front(sel)}
+                  >
+                    <span className="tl-pin" style={{ left: Math.min(CARD_W - 20, Math.max(14, an.x - Math.max(8, an.x - 30))) }} aria-hidden />
+                    <div className="tl-card-in">
+                      <button type="button" className="tl-x" onClick={() => close(sel)} aria-label="Lukk">×</button>
+                      <div className="tl-card-head">
+                        {c.icon ? <img src={c.icon} alt="" width={52} height={52} draggable={false} /> : <span className="tl-year">{c.sub}</span>}
+                        <div>
+                          <small className="tl-tag">{c.tag}</small>
+                          <strong>{c.title}</strong>
+                          {c.icon && <span className="tl-life">{c.sub}</span>}
+                        </div>
+                      </div>
+                      {c.who && <><h4>Hvem</h4><p>{c.who}</p></>}
+                      {c.idea && <><h4>Ideer</h4><p>{c.idea}</p></>}
+                      {c.text && <p className="tl-text">{c.text}</p>}
+                      {c.person?.podcast && (
+                        <div className="tl-pod">
+                          <PodButtons topic={{ ...personTopic(people ?? []), podcasts: [c.person.podcast] }} banner={`${base}personer/${c.person.id}.webp`} />
+                        </div>
+                      )}
+                      {c.person && <a className="tl-more" href="#/exphil/personer">Alle podkaster om personen ›</a>}
                     </div>
                   </div>
-                  {cardEl.who && <><h4>Hvem</h4><p>{cardEl.who}</p></>}
-                  {cardEl.idea && <><h4>Ideer</h4><p>{cardEl.idea}</p></>}
-                  {cardEl.text && <p className="tl-text">{cardEl.text}</p>}
-                  {cardEl.person?.podcast && (
-                    <div className="tl-pod">
-                      <PodButtons topic={{ ...personTopic(people ?? []), podcasts: [cardEl.person.podcast] }} banner={`${base}personer/${cardEl.person.id}.webp`} />
-                    </div>
-                  )}
-                  {cardEl.person && <a className="tl-more" href="#/exphil/personer">Alle podkaster om personen ›</a>}
-                </div>
-              </div>
-            )}
+                )
+              })}
+            </div>
             <div className="tl-zoom" onPointerDown={e => e.stopPropagation()}>
+              {open.length > 1 && <button type="button" className="tl-clear" aria-label="Lukk alle bokser" onClick={() => setOpen([])}>Lukk alle</button>}
               <button type="button" aria-label="Zoom ut" onClick={() => zoomAt(zoom / 1.4, (size.w / 2 - pos.x) / zoom, (size.h / 2 - pos.y) / zoom, size.w / 2, size.h / 2, true)}>−</button>
               <button type="button" aria-label="Zoom inn" onClick={() => zoomAt(zoom * 1.4, (size.w / 2 - pos.x) / zoom, (size.h / 2 - pos.y) / zoom, size.w / 2, size.h / 2, true)}>+</button>
             </div>
