@@ -27,6 +27,7 @@ const xOf = (y: number) => (y <= A1 ? PAD + (y - A0) * KA : y <= B1 ? xA1 + (y -
 const fmtYear = (y: number) => (y < 0 ? `${-y} f.Kr.` : String(y))
 const lifeSpan = (l: Life) => (l.born === null ? 'lever i dag' : l.died === null ? `født ${l.born}` : `${fmtYear(l.born)} – ${fmtYear(l.died)}`)
 
+const MIN_Z = 0.35, MAX_Z = 2.6
 const ICON = 44, LANE_E = 66, LANE_P = 74, EV_W = 156, CARD_W = 300, MARGIN = 12
 
 /** Legger elementer i rader slik at ingen overlapper i bredden. */
@@ -49,11 +50,14 @@ export default function ExphilTimeline() {
   const [error, setError] = useState(false)
   const [sel, setSel] = useState<Sel | null>(null)
   const [pos, setPos] = useState({ x: 0, y: 0 })
+  const [zoom, setZoom] = useState(1)
   const [easing, setEasing] = useState(false)
   const [size, setSize] = useState({ w: 0, h: 0 })
   const view = useRef<HTMLDivElement>(null)
   const cardRef = useRef<HTMLDivElement>(null)
   const drag = useRef<{ id: number; sx: number; sy: number; px: number; py: number; moved: boolean } | null>(null)
+  const pts = useRef(new Map<number, { x: number; y: number }>())
+  const pinch = useRef<{ d: number; z: number; fx: number; fy: number } | null>(null)
   const justDragged = useRef(false)
 
   useEffect(() => {
@@ -99,15 +103,23 @@ export default function ExphilTimeline() {
     return () => ro.disconnect()
   }, [layout])
 
-  const clamp = useCallback((x: number, y: number) => {
+  const clamp = useCallback((x: number, y: number, z = zoom) => {
     if (!layout) return { x: 0, y: 0 }
-    const minX = Math.min(0, size.w - layout.width), minY = Math.min(0, size.h - layout.height)
+    const minX = Math.min(0, size.w - layout.width * z), minY = Math.min(0, size.h - layout.height * z)
     return { x: Math.max(minX, Math.min(0, x)), y: Math.max(minY, Math.min(0, y)) }
-  }, [layout, size])
+  }, [layout, size, zoom])
 
   const goTo = useCallback((x: number, y: number, smooth = true) => {
     setEasing(smooth)
     setPos(clamp(x, y))
+  }, [clamp])
+
+  /** Zoom rundt et punkt i vinduet (som regel midt mellom to fingre), så det du peker på blir stående. */
+  const zoomAt = useCallback((z: number, fx: number, fy: number, cx: number, cy: number, smooth = false) => {
+    const nz = Math.max(MIN_Z, Math.min(MAX_Z, z))
+    setEasing(smooth)
+    setZoom(nz)
+    setPos(clamp(cx - fx * nz, cy - fy * nz, nz))
   }, [clamp])
 
   // Pil og hjul flytter også.
@@ -116,12 +128,17 @@ export default function ExphilTimeline() {
     if (!el) return
     const onWheel = (e: WheelEvent) => {
       e.preventDefault()
+      if (e.ctrlKey) {
+        const r = el.getBoundingClientRect(), cx = e.clientX - r.left, cy = e.clientY - r.top
+        zoomAt(zoom * Math.exp(-e.deltaY * 0.01), (cx - pos.x) / zoom, (cy - pos.y) / zoom, cx, cy)
+        return
+      }
       setEasing(false)
       setPos(p => clamp(p.x - (e.shiftKey && e.deltaX === 0 ? e.deltaY : e.deltaX), p.y - (e.shiftKey && e.deltaX === 0 ? 0 : e.deltaY)))
     }
     el.addEventListener('wheel', onWheel, { passive: false })
     return () => el.removeEventListener('wheel', onWheel)
-  }, [clamp, layout])
+  }, [clamp, layout, zoom, pos, zoomAt])
 
   // Første gang: sentrer aksen i høyden, så både hendelser og personer synes.
   const placed = useRef(false)
@@ -138,11 +155,31 @@ export default function ExphilTimeline() {
     if (e.key === 'Escape') setSel(null)
   }
 
+  // Dra med én finger eller mus, klyp med to for å zoome. Dra kan starte hvor som helst, også oppå en person eller boks.
+  const rel = (e: RPointerEvent) => { const r = view.current!.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top } }
+  const startPinch = () => {
+    const [a, b] = [...pts.current.values()]
+    const d = Math.hypot(a.x - b.x, a.y - b.y) || 1
+    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2
+    pinch.current = { d, z: zoom, fx: (mx - pos.x) / zoom, fy: (my - pos.y) / zoom }
+    drag.current = null
+    justDragged.current = true
+  }
   const onDown = (e: RPointerEvent) => {
-    if ((e.target as Element).closest('.tl-card')) return
+    pts.current.set(e.pointerId, rel(e))
+    if (pts.current.size === 2) { startPinch(); return }
+    if (pts.current.size > 2) return
     drag.current = { id: e.pointerId, sx: e.clientX, sy: e.clientY, px: pos.x, py: pos.y, moved: false }
   }
   const onMove = (e: RPointerEvent) => {
+    if (pts.current.has(e.pointerId)) pts.current.set(e.pointerId, rel(e))
+    const pc = pinch.current
+    if (pc && pts.current.size >= 2) {
+      const [a, b] = [...pts.current.values()]
+      const d = Math.hypot(a.x - b.x, a.y - b.y) || 1
+      zoomAt(pc.z * (d / pc.d), pc.fx, pc.fy, (a.x + b.x) / 2, (a.y + b.y) / 2)
+      return
+    }
     const d = drag.current
     if (!d || d.id !== e.pointerId) return
     const dx = e.clientX - d.sx, dy = e.clientY - d.sy
@@ -155,6 +192,20 @@ export default function ExphilTimeline() {
     setPos(clamp(d.px + dx, d.py + dy))
   }
   const onUp = (e: RPointerEvent) => {
+    pts.current.delete(e.pointerId)
+    if (pinch.current) {
+      if (pts.current.size < 2) {
+        pinch.current = null
+        // Slipper du ett finger, kan den andre fortsette å dra.
+        const [id, p] = [...pts.current.entries()][0] ?? []
+        if (id !== undefined && p) {
+          const r = view.current!.getBoundingClientRect()
+          drag.current = { id, sx: p.x + r.left, sy: p.y + r.top, px: pos.x, py: pos.y, moved: true }
+        }
+        setTimeout(() => { justDragged.current = false }, 60)
+      }
+      return
+    }
     const d = drag.current
     if (!d || d.id !== e.pointerId) return
     if (d.moved) { justDragged.current = true; setTimeout(() => { justDragged.current = false }, 0) }
@@ -168,7 +219,7 @@ export default function ExphilTimeline() {
   useLayoutEffect(() => {
     const c = cardRef.current
     if (!sel || !c || !layout) return
-    const left = c.offsetLeft + pos.x, top = c.offsetTop + pos.y
+    const left = c.offsetLeft * zoom + pos.x, top = c.offsetTop * zoom + pos.y
     const h = c.offsetHeight
     let nx = pos.x, ny = pos.y
     if (left < MARGIN) nx += MARGIN - left
@@ -183,7 +234,7 @@ export default function ExphilTimeline() {
 
   const jump = (year: number) => {
     setSel(null)
-    goTo(size.w * 0.12 - xOf(year), pos.y)
+    goTo(size.w * 0.12 - xOf(year) * zoom, pos.y)
   }
 
   // Plassering av den åpne boksen.
@@ -247,7 +298,7 @@ export default function ExphilTimeline() {
           >
             <div
               className={`tl-canvas${easing ? ' easing' : ''}`}
-              style={{ width: layout.width, height: layout.height, transform: `translate3d(${pos.x}px, ${pos.y}px, 0)` }}
+              style={{ width: layout.width, height: layout.height, transform: `translate3d(${pos.x}px, ${pos.y}px, 0) scale(${zoom})` }}
               onTransitionEnd={() => setEasing(false)}
             >
               <div className="tl-axis" style={{ top: layout.axisY, width: layout.width }} />
@@ -292,7 +343,7 @@ export default function ExphilTimeline() {
               })}
 
               {card && cardEl && (
-                <div ref={cardRef} className="tl-card" style={{ left: card.left, top: card.top, width: CARD_W }} role="dialog" aria-label={cardEl.title}>
+                <div ref={cardRef} className="tl-card" style={{ left: card.left, top: card.top, width: CARD_W, transform: `scale(${1 / zoom})` }} role="dialog" aria-label={cardEl.title}>
                   <button type="button" className="tl-x" onClick={() => setSel(null)} aria-label="Lukk">×</button>
                   <div className="tl-card-head">
                     {cardEl.icon && <img src={cardEl.icon} alt="" width={48} height={48} draggable={false} />}
@@ -309,6 +360,10 @@ export default function ExphilTimeline() {
                   {cardEl.person && <a className="tl-more" href="#/exphil/personer">Alle podkaster om personen ›</a>}
                 </div>
               )}
+            </div>
+            <div className="tl-zoom" onPointerDown={e => e.stopPropagation()}>
+              <button type="button" aria-label="Zoom ut" onClick={() => zoomAt(zoom / 1.4, (size.w / 2 - pos.x) / zoom, (size.h / 2 - pos.y) / zoom, size.w / 2, size.h / 2, true)}>−</button>
+              <button type="button" aria-label="Zoom inn" onClick={() => zoomAt(zoom * 1.4, (size.w / 2 - pos.x) / zoom, (size.h / 2 - pos.y) / zoom, size.w / 2, size.h / 2, true)}>+</button>
             </div>
           </div>
         </>
