@@ -58,6 +58,8 @@ export default function ExphilTimeline() {
   const cardRefs = useRef(new Map<string, HTMLDivElement>())
   const drag = useRef<{ id: number; sx: number; sy: number; px: number; py: number; moved: boolean } | null>(null)
   const pts = useRef(new Map<number, { x: number; y: number }>())
+  const vel = useRef({ vx: 0, vy: 0, t: 0, x: 0, y: 0 })
+  const raf = useRef(0)
   const pinch = useRef<{ d: number; z: number; fx: number; fy: number } | null>(null)
   const justDragged = useRef(false)
 
@@ -129,6 +131,7 @@ export default function ExphilTimeline() {
     if (!el) return
     const onWheel = (e: WheelEvent) => {
       e.preventDefault()
+      cancelAnimationFrame(raf.current)
       if (e.ctrlKey) {
         const r = el.getBoundingClientRect(), cx = e.clientX - r.left, cy = e.clientY - r.top
         zoomAt(zoom * Math.exp(-e.deltaY * 0.01), (cx - pos.x) / zoom, (cy - pos.y) / zoom, cx, cy)
@@ -166,11 +169,38 @@ export default function ExphilTimeline() {
     drag.current = null
     justDragged.current = true
   }
+  const stopGlide = () => { cancelAnimationFrame(raf.current); raf.current = 0 }
+  const glide = (vx0: number, vy0: number) => {
+    stopGlide()
+    let vx = vx0, vy = vy0, last = performance.now()
+    const step = (now: number) => {
+      const dt = Math.min(48, now - last)
+      last = now
+      const f = Math.pow(0.94, dt / 16)
+      vx *= f; vy *= f
+      setEasing(false)
+      setPos(p => {
+        const n = clamp(p.x + vx * dt, p.y + vy * dt)
+        if (n.x === p.x) vx = 0
+        if (n.y === p.y) vy = 0
+        return n
+      })
+      if (Math.hypot(vx, vy) > 0.03) raf.current = requestAnimationFrame(step)
+      else raf.current = 0
+    }
+    raf.current = requestAnimationFrame(step)
+  }
+  useEffect(() => () => cancelAnimationFrame(raf.current), [])
+
   const onDown = (e: RPointerEvent) => {
+    stopGlide()
+    // Første finger nullstiller alt, så en finger som aldri ble registrert som sluppet ikke blir hengende igjen og sperrer for å dra.
+    if (e.isPrimary) { pts.current.clear(); pinch.current = null }
     pts.current.set(e.pointerId, rel(e))
     if (pts.current.size === 2) { startPinch(); return }
     if (pts.current.size > 2) return
     drag.current = { id: e.pointerId, sx: e.clientX, sy: e.clientY, px: pos.x, py: pos.y, moved: false }
+    vel.current = { vx: 0, vy: 0, t: performance.now(), x: e.clientX, y: e.clientY }
   }
   const onMove = (e: RPointerEvent) => {
     if (pts.current.has(e.pointerId)) pts.current.set(e.pointerId, rel(e))
@@ -191,6 +221,11 @@ export default function ExphilTimeline() {
     }
     setEasing(false)
     setPos(clamp(d.px + dx, d.py + dy))
+    // Fart i piksler per millisekund, glattet, så slipp kan gli videre.
+    const now = performance.now(), v = vel.current, dt = Math.max(1, now - v.t)
+    v.vx = v.vx * 0.6 + ((e.clientX - v.x) / dt) * 0.4
+    v.vy = v.vy * 0.6 + ((e.clientY - v.y) / dt) * 0.4
+    v.t = now; v.x = e.clientX; v.y = e.clientY
   }
   const onUp = (e: RPointerEvent) => {
     pts.current.delete(e.pointerId)
@@ -209,7 +244,13 @@ export default function ExphilTimeline() {
     }
     const d = drag.current
     if (!d || d.id !== e.pointerId) return
-    if (d.moved) { justDragged.current = true; setTimeout(() => { justDragged.current = false }, 0) }
+    if (d.moved) {
+      justDragged.current = true
+      setTimeout(() => { justDragged.current = false }, 0)
+      // Slipper du mens fingeren er i fart, glir tidslinja videre og bremser mykt.
+      const v = vel.current
+      if (performance.now() - v.t < 80 && Math.hypot(v.vx, v.vy) > 0.25) glide(v.vx, v.vy)
+    }
     drag.current = null
   }
   const swallowClick = (e: { preventDefault(): void; stopPropagation(): void }) => {
