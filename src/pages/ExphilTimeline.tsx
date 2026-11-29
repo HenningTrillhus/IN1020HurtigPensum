@@ -28,7 +28,7 @@ const fmtYear = (y: number) => (y < 0 ? `${-y} f.Kr.` : String(y))
 const lifeSpan = (l: Life) => (l.born === null ? 'lever i dag' : l.died === null ? `født ${l.born}` : `${fmtYear(l.born)} – ${fmtYear(l.died)}`)
 
 const MIN_Z = 0.35, MAX_Z = 2.6
-const ICON = 44, LANE_E = 66, LANE_P = 74, EV_W = 156, CARD_W = 300, MARGIN = 12
+const ICON = 44, LANE_E = 66, LANE_P = 74, EV_W = 156, CARD_W = 320, MARGIN = 12
 
 /** Legger elementer i rader slik at ingen overlapper i bredden. */
 function lanes(items: { l: number; r: number }[]): number[] {
@@ -215,20 +215,36 @@ export default function ExphilTimeline() {
     if (justDragged.current) { e.preventDefault(); e.stopPropagation() }
   }
 
-  // Boksen skal alltid ligge helt innenfor vinduet når den åpnes.
+  // Hvor på tidslinja det valgte elementet ligger (i lerretets koordinater).
+  const anchor = useMemo(() => {
+    if (!layout || !sel) return null
+    if (sel.kind === 'p') {
+      const k = layout.ps.findIndex(p => p.pe.id === sel.id)
+      if (k < 0) return null
+      const top = layout.axisY + 56 + layout.pLane[k] * LANE_P
+      return { x: layout.ps[k].xs, top, bottom: top + ICON + 14 }
+    }
+    const v = layout.evs[sel.i]
+    if (!v) return null
+    const top = layout.axisY - 36 - (layout.evLane[sel.i] + 1) * LANE_E + 6
+    return { x: v.x + 6 + EV_W / 2, top, bottom: top + 50 }
+  }, [layout, sel])
+
+  // Boksen har fast størrelse på skjermen uansett zoom. Vi måler høyden for å plassere den.
+  const [cardH, setCardH] = useState(0)
   useLayoutEffect(() => {
-    const c = cardRef.current
-    if (!sel || !c || !layout) return
-    const left = c.offsetLeft * zoom + pos.x, top = c.offsetTop * zoom + pos.y
-    const h = c.offsetHeight
-    let nx = pos.x, ny = pos.y
-    if (left < MARGIN) nx += MARGIN - left
-    else if (left + CARD_W > size.w - MARGIN) nx -= left + CARD_W - (size.w - MARGIN)
-    if (top + h > size.h - MARGIN) ny -= top + h - (size.h - MARGIN)
-    if (top < MARGIN) ny += MARGIN - top
-    if (nx !== pos.x || ny !== pos.y) goTo(nx, ny)
+    if (cardRef.current) setCardH(cardRef.current.offsetHeight)
+  }, [sel, size.w])
+
+  // Ligger det valgte langt ute i kanten, glir tidslinja så det kommer inn i bildet.
+  useEffect(() => {
+    if (!anchor || size.w === 0) return
+    const sx = pos.x + anchor.x * zoom, sy = pos.y + anchor.top * zoom
+    if (sx < 50 || sx > size.w - 50 || sy < 10 || sy > size.h - 90) {
+      goTo(size.w / 2 - anchor.x * zoom, size.h * 0.3 - anchor.top * zoom)
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sel, layout])
+  }, [sel])
 
   if (error) return <NotFound />
 
@@ -237,25 +253,29 @@ export default function ExphilTimeline() {
     goTo(size.w * 0.12 - xOf(year) * zoom, pos.y)
   }
 
-  // Plassering av den åpne boksen.
-  let card: { left: number; top: number } | null = null
-  let cardEl: { title: string; sub: string; who?: string; idea?: string; text?: string; person?: Person; icon?: string } | null = null
+  // Innholdet i den åpne boksen.
+  let cardEl: { title: string; sub: string; tag?: string; who?: string; idea?: string; text?: string; person?: Person; icon?: string } | null = null
   if (layout && sel) {
     if (sel.kind === 'p') {
-      const k = layout.ps.findIndex(p => p.pe.id === sel.id)
-      const p = layout.ps[k]
-      if (p) {
-        card = { left: Math.max(8, p.xs - ICON / 2), top: layout.axisY + 56 + layout.pLane[k] * LANE_P + ICON + 14 }
-        cardEl = { title: p.pe.name, sub: `${p.pe.tag.split(' · ')[0]} · ${lifeSpan(p.l)}`, who: p.pe.who, idea: p.pe.idea, person: p.pe, icon: `${import.meta.env.BASE_URL}personer/${p.pe.id}.png` }
-      }
+      const p = layout.ps.find(x => x.pe.id === sel.id)
+      if (p) cardEl = { title: p.pe.name, sub: lifeSpan(p.l), tag: p.pe.tag.split(' · ')[0], who: p.pe.who, idea: p.pe.idea, person: p.pe, icon: `${import.meta.env.BASE_URL}personer/${p.pe.id}.png` }
     } else {
       const v = layout.evs[sel.i]
-      if (v) {
-        const top = layout.axisY - 36 - (layout.evLane[sel.i] + 1) * LANE_E + 6
-        card = { left: Math.max(8, v.x - 10), top: top + 52 }
-        cardEl = { title: v.e.label, sub: fmtYear(v.e.year), text: v.e.text }
-      }
+      if (v) cardEl = { title: v.e.label, sub: fmtYear(v.e.year), tag: 'Hendelse', text: v.e.text }
     }
+  }
+
+  // Plassering på skjermen: under elementet hvis det er plass, ellers over, og alltid inne i vinduet.
+  const cw = Math.min(CARD_W, Math.max(0, size.w - MARGIN * 2))
+  let cardPos: { x: number; y: number; nx: number; above: boolean } | null = null
+  if (anchor && cardEl) {
+    const ax = pos.x + anchor.x * zoom
+    const below = pos.y + anchor.bottom * zoom + 12
+    const aboveY = pos.y + anchor.top * zoom - cardH - 12
+    const above = below + cardH > size.h - MARGIN && aboveY >= MARGIN
+    const x = Math.max(MARGIN, Math.min(size.w - cw - MARGIN, ax - 40))
+    const y = Math.max(MARGIN, Math.min(size.h - cardH - MARGIN, above ? aboveY : below))
+    cardPos = { x, y, nx: Math.max(18, Math.min(cw - 18, ax - x)), above }
   }
 
   const years = [] as { y: number; major: boolean }[]
@@ -294,7 +314,7 @@ export default function ExphilTimeline() {
             onPointerUp={onUp}
             onPointerCancel={onUp}
             onClickCapture={swallowClick}
-            onClick={e => { if (!(e.target as Element).closest('.tl-card, .tl-hit')) setSel(null) }}
+            onClick={e => { if (!(e.target as Element).closest('.tl-card, .tl-hit, .tl-zoom')) setSel(null) }}
           >
             <div
               className={`tl-canvas${easing ? ' easing' : ''}`}
@@ -342,16 +362,28 @@ export default function ExphilTimeline() {
                 )
               })}
 
-              {card && cardEl && (
-                <div ref={cardRef} className="tl-card" style={{ left: card.left, top: card.top, width: CARD_W, transform: `scale(${1 / zoom})` }} role="dialog" aria-label={cardEl.title}>
+            </div>
+            {cardPos && cardEl && (
+              <div
+                ref={cardRef}
+                className={`tl-card${cardPos.above ? ' above' : ''}`}
+                style={{ width: cw, transform: `translate3d(${cardPos.x}px, ${cardPos.y}px, 0)`, '--nx': `${cardPos.nx}px`, maxHeight: size.h - MARGIN * 2 } as CSSProperties}
+                role="dialog"
+                aria-label={cardEl.title}
+              >
+                <div className="tl-card-in" key={sel ? (sel.kind === 'p' ? sel.id : `e${sel.i}`) : ''}>
                   <button type="button" className="tl-x" onClick={() => setSel(null)} aria-label="Lukk">×</button>
                   <div className="tl-card-head">
-                    {cardEl.icon && <img src={cardEl.icon} alt="" width={48} height={48} draggable={false} />}
-                    <div><strong>{cardEl.title}</strong><small>{cardEl.sub}</small></div>
+                    {cardEl.icon ? <img src={cardEl.icon} alt="" width={52} height={52} draggable={false} /> : <span className="tl-year">{cardEl.sub}</span>}
+                    <div>
+                      <small className="tl-tag">{cardEl.tag}</small>
+                      <strong>{cardEl.title}</strong>
+                      {cardEl.icon && <span className="tl-life">{cardEl.sub}</span>}
+                    </div>
                   </div>
-                  {cardEl.who && <p>{cardEl.who}</p>}
-                  {cardEl.idea && <p>{cardEl.idea}</p>}
-                  {cardEl.text && <p>{cardEl.text}</p>}
+                  {cardEl.who && <><h4>Hvem</h4><p>{cardEl.who}</p></>}
+                  {cardEl.idea && <><h4>Ideer</h4><p>{cardEl.idea}</p></>}
+                  {cardEl.text && <p className="tl-text">{cardEl.text}</p>}
                   {cardEl.person?.podcast && (
                     <div className="tl-pod">
                       <PodButtons topic={{ ...personTopic(people ?? []), podcasts: [cardEl.person.podcast] }} banner={`${base}personer/${cardEl.person.id}.webp`} />
@@ -359,8 +391,8 @@ export default function ExphilTimeline() {
                   )}
                   {cardEl.person && <a className="tl-more" href="#/exphil/personer">Alle podkaster om personen ›</a>}
                 </div>
-              )}
-            </div>
+              </div>
+            )}
             <div className="tl-zoom" onPointerDown={e => e.stopPropagation()}>
               <button type="button" aria-label="Zoom ut" onClick={() => zoomAt(zoom / 1.4, (size.w / 2 - pos.x) / zoom, (size.h / 2 - pos.y) / zoom, size.w / 2, size.h / 2, true)}>−</button>
               <button type="button" aria-label="Zoom inn" onClick={() => zoomAt(zoom * 1.4, (size.w / 2 - pos.x) / zoom, (size.h / 2 - pos.y) / zoom, size.w / 2, size.h / 2, true)}>+</button>
