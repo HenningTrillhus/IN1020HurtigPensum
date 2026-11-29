@@ -102,6 +102,14 @@ export default function Exphil() {
       )}
 
       {data && (
+        <a className="terms-link" href="#/exphil/tidslinje">
+          <span>Tidslinje</span>
+          <small>Når filosofene levde og hva som skjedde, i en tidslinje du kan dra rundt i</small>
+          <span aria-hidden>›</span>
+        </a>
+      )}
+
+      {data && (
         <a className="terms-link" href="#/exphil/personer">
           <span>Personer</span>
           <small>Filosofene bak pensumet, ideene deres og podkastene</small>

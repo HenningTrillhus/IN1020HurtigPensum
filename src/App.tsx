@@ -20,6 +20,7 @@ import Shuffle from './pages/Shuffle'
 import Exphil from './pages/Exphil'
 import ExphilTerms from './pages/ExphilTerms'
 import ExphilPersons from './pages/ExphilPersons'
+import ExphilTimeline from './pages/ExphilTimeline'
 import ConsentBanner from './ConsentBanner'
 import MovedNotice from './MovedNotice'
 import WelcomeModal from './WelcomeModal'
@@ -35,6 +36,7 @@ const pageOf = (hash: string): { key: string | null; depth: number } => {
   if (!a) return { key: 'home', depth: 0 }
   if (a === 'exphil' && b === 'begreper') return { key: 'exphil/begreper', depth: 2 }
   if (a === 'exphil' && b === 'personer') return { key: 'exphil/personer', depth: 2 }
+  if (a === 'exphil' && b === 'tidslinje') return { key: 'exphil/tidslinje', depth: 2 }
   if (a === 'exphil') return { key: 'exphil', depth: 1 }
   if (a === 'kap' && b && !c) return { key: `kap/${b}`, depth: 1 }
   if (a === 'kap' && b && c === 'begreper') return { key: `kap/${b}/begreper`, depth: 2 }
@@ -157,7 +159,7 @@ function AppInner({ onChapters }: { onChapters: (c: Chapter[]) => void }) {
     } else if (a === 'shuffle') {
       title = `Bland videoer · ${SITE}`
     } else if (a === 'exphil') {
-      title = b === 'begreper' ? `Fagbegreper i exphil · ${SITE}` : b === 'personer' ? `Personer i exphil · ${SITE}` : `Exphil · ${SITE}`
+      title = b === 'begreper' ? `Fagbegreper i exphil · ${SITE}` : b === 'personer' ? `Personer i exphil · ${SITE}` : b === 'tidslinje' ? `Tidslinje i exphil · ${SITE}` : `Exphil · ${SITE}`
     } else if (a === 'kap') {
       const c = chapters.find(x => x.key === b)
       if (c) title = `${sub === 'begreper' ? 'Fagbegreper i ' : ''}${c.label}${c.title ? ` – ${c.title}` : ''} · ${SITE}`
@@ -203,7 +205,7 @@ function AppInner({ onChapters }: { onChapters: (c: Chapter[]) => void }) {
   // Skjult statistikkside. Finnes bare som lenke (#/admin/<nøkkel>), og nøkkelen sjekkes på serveren.
   if (a === 'admin') return <Admin topics={topics} secret={b ?? ''} />
   if (a === 'shuffle') return <Shuffle topics={topics} root={base} />
-  if (a === 'exphil') return b === 'begreper' ? <ExphilTerms /> : b === 'personer' ? <ExphilPersons /> : <Exphil />
+  if (a === 'exphil') return b === 'begreper' ? <ExphilTerms /> : b === 'personer' ? <ExphilPersons /> : b === 'tidslinje' ? <ExphilTimeline /> : <Exphil />
 
   const topic = topics.find(t => t.id === a)
   if (!topic) return a ? <NotFound /> : <Overview chapters={chapters} courseUrl={courseUrl} exam={exam} />

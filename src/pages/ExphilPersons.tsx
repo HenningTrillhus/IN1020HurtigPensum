@@ -9,10 +9,10 @@ import NotFound from './NotFound'
 
 const base = import.meta.env.BASE_URL + 'content/exphil/'
 
-interface Person { id: string; name: string; tag: string; who: string; idea: string; podcasts: string[]; podcast?: Podcast }
+export interface Person { id: string; name: string; tag: string; who: string; idea: string; podcasts: string[]; podcast?: Podcast }
 
 /** Alle personpodkastene som ett tema, så spilleren kan bla mellom dem. */
-const personTopic = (people: Person[]): Topic => ({
+export const personTopic = (people: Person[]): Topic => ({
   id: 'exphil/personer', chapter: 'Exphil', chapterKey: 'exphil', title: 'Personer', description: 'Én podkast om hver filosof', videos: [],
   podcasts: people.flatMap(p => (p.podcast ? [p.podcast] : [])),
 })
