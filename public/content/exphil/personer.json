@@ -159,7 +159,13 @@
     "idea": "Grunn økologi bekjemper forurensning for menneskers velferd. Dyp økologi ser naturen som et relasjonelt nett der alt levende har lik rett til å leve. Økosofi er en normativ filosofi, ikke noe som følger av økologien alene.",
     "podcasts": [
       "gjore/gjore-2.m4a"
-    ]
+    ],
+    "podcast": {
+      "title": "Arne Næss om dyp og grunn økologi",
+      "file": "naess.m4a",
+      "icon": "exphil-person-naess",
+      "duration": 344
+    }
   },
   {
     "id": "dawkins",
