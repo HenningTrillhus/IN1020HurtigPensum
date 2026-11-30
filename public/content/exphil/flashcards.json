@@ -1,460 +1,718 @@
 [
  {
   "kategori": "Vite",
-  "forside": "Kant – «Hva er opplysning?»",
-  "bakside": "Opplysning er å komme ut av selvforskyldt umyndighet: å la andre tenke for seg av latskap og feighet. Valgspråk: «Sapere aude» (ha mot til å bruke din egen forstand). Offentlig bruk av fornuften må være fri; privat bruk (i et embete) kan begrenses.",
+  "forside": "Hva mener Kant med opplysning?",
+  "svar": "Å komme ut av selvforskyldt umyndighet.",
+  "punkter": [
+   "Umyndighet er å la andre tenke for seg, av latskap og feighet.",
+   "Valgspråket er «Sapere aude»: ha mot til å bruke din egen forstand.",
+   "Offentlig bruk av fornuften må være fri, privat bruk (i et embete) kan begrenses."
+  ],
   "hint": "Tenk på «umyndighet» og hvem som tenker for deg."
  },
  {
   "kategori": "Vite",
   "forside": "Hva betyr «Sapere aude»?",
-  "bakside": "«Ha mot til å bruke din egen forstand.» Kants valgspråk for opplysningen.",
+  "svar": "Ha mot til å bruke din egen forstand.",
+  "punkter": [
+   "Kants valgspråk for opplysningen."
+  ],
   "hint": "Latinsk valgspråk. Verbet betyr å våge."
  },
  {
   "kategori": "Vite",
-  "forside": "Kant: offentlig vs. privat bruk av fornuften",
-  "bakside": "Offentlig: som lærd overfor et leserpublikum – må alltid være fri. Privat: i en bestemt stilling (offiser, prest, skatteoppkrever) – kan innskrenkes, man må adlyde. Eks.: offiseren adlyder, men kan offentlig kritisere som lærd.",
+  "forside": "Hva er forskjellen på offentlig og privat bruk av fornuften hos Kant?",
+  "svar": "Offentlig bruk må alltid være fri, privat bruk kan innskrenkes.",
+  "punkter": [
+   "Offentlig: som lærd overfor et leserpublikum.",
+   "Privat: i en bestemt stilling, som offiser, prest eller skatteoppkrever.",
+   "Offiseren adlyder på tjenesten, men kan kritisere offentlig som lærd."
+  ],
   "hint": "Offiser og lærd: samme person, to roller."
  },
  {
   "kategori": "Vite",
-  "forside": "Descartes – Meditasjoner (1. og 2.)",
-  "bakside": "Vil finne noe helt sikkert ved å tvile på alt. Tviler på sansene, drømmer og (via den onde demonen) selv matematikk. Eneste som overlever: «jeg tenker, altså er jeg» (cogito). Jeg er en tenkende ting. Rasjonalist.",
+  "forside": "Hvordan prøver Descartes å finne noe helt sikkert i Meditasjonene?",
+  "svar": "Ved å tvile på alt, til noe står igjen som ikke kan betviles.",
+  "punkter": [
+   "Han tviler på sansene, på drømmene og (via den onde demonen) til og med på matematikken.",
+   "Det eneste som overlever er «jeg tenker, altså er jeg» (cogito).",
+   "Jeg er en tenkende ting. Descartes er rasjonalist."
+  ],
   "hint": "Han tviler på alt, helt til noe ikke lar seg tvile på."
  },
  {
   "kategori": "Vite",
-  "forside": "Descartes' tre tvilsargumenter, i rekkefølge",
-  "bakside": "1) Sansene har bedratt oss før. 2) Drømmeargumentet: ingen sikre kjennetegn mellom våken og drøm. 3) Den onde demonen: kanskje blir jeg lurt selv i 2+3=5. Rest: cogito.",
+  "forside": "Hvilke tre argumenter bruker Descartes for å tvile, og i hvilken rekkefølge?",
+  "svar": "Sansene, drømmen og den onde demonen.",
+  "punkter": [
+   "Sansene har bedratt oss før.",
+   "Drømmeargumentet: ingen sikre kjennetegn skiller våken fra drøm.",
+   "Den onde demonen: kanskje blir jeg lurt selv i 2+3=5.",
+   "Det som står igjen er cogito."
+  ],
   "hint": "Sansene, drømmen og en ond ånd, i den rekkefølgen."
  },
  {
   "kategori": "Vite",
-  "forside": "Descartes – cogito",
-  "bakside": "Selv om jeg blir lurt, må jeg eksistere for å bli lurt. «Jeg er, jeg eksisterer» er nødvendig sant hver gang jeg tenker det.",
+  "forside": "Hvorfor overlever cogito tvilen?",
+  "svar": "Selv om jeg blir lurt, må jeg eksistere for å bli lurt.",
+  "punkter": [
+   "«Jeg er, jeg eksisterer» er nødvendig sant hver gang jeg tenker det."
+  ],
   "hint": "Å bli lurt krever at noen blir lurt."
  },
  {
   "kategori": "Vite",
-  "forside": "Descartes – voksargumentet",
-  "bakside": "Alle sanselige egenskaper ved voksen endres ved ild, men det er samme voks. Altså erkjennes vokset av forstanden, ikke sansene eller forestillingsevnen.",
+  "forside": "Hva viser voksargumentet hos Descartes?",
+  "svar": "At vi erkjenner tingen med forstanden, ikke med sansene.",
+  "punkter": [
+   "Alle sanselige egenskaper ved voksen endres av ild, men det er fortsatt samme voks.",
+   "Altså erkjennes voksen av forstanden, ikke av sansene eller forestillingsevnen."
+  ],
   "hint": "Hva er det som består når voksen smelter?"
  },
  {
   "kategori": "Vite",
-  "forside": "Rasjonalisme",
-  "bakside": "Fornuften er kilden til sikker kunnskap (f.eks. Descartes).",
+  "forside": "Hva er rasjonalisme?",
+  "svar": "Synet at fornuften er kilden til sikker kunnskap.",
+  "punkter": [
+   "Eksempel: Descartes."
+  ],
   "hint": "Fornuft som kilde til kunnskap."
  },
  {
   "kategori": "Vite",
-  "forside": "Empirisme",
-  "bakside": "Kunnskap kommer fra erfaring og observasjon (f.eks. Galilei).",
+  "forside": "Hva er empirisme?",
+  "svar": "Synet at kunnskap kommer fra erfaring og observasjon.",
+  "punkter": [
+   "Eksempel: Galilei."
+  ],
   "hint": "Ordet kommer fra det greske ordet for erfaring."
  },
  {
   "kategori": "Vite",
-  "forside": "Galilei – brev om solflekkene",
-  "bakside": "Empirikeren: observasjon veier tyngre enn autoritet. Solflekkene sitter på selve solen og endrer seg – passer ikke med Aristoteles' uforanderlige himmel.",
+  "forside": "Hva sier Galilei i brevet om solflekkene, og hvorfor angriper det Aristoteles?",
+  "svar": "Observasjon veier tyngre enn autoritet.",
+  "punkter": [
+   "Flekkene sitter på selve solen og endrer seg.",
+   "Det passer ikke med Aristoteles' uforanderlige himmel.",
+   "Galilei er empirikeren."
+  ],
   "hint": "Hvor sitter flekkene, og hva sier det om Aristoteles' himmel?",
   "person": "galilei"
  },
  {
   "kategori": "Vite",
-  "forside": "Lakatos – «Vitenskap og pseudovitenskap»",
-  "bakside": "Tar opp demarkasjonsproblemet (hva skiller vitenskap fra pseudovitenskap?). Kritiserer induktivisme, probabilisme og Poppers falsifikasjonisme. Svar: forskningsprogrammer med hard kjerne og beskyttelsesbelte; progressive vs. degenererende.",
+  "forside": "Hva handler Lakatos' «Vitenskap og pseudovitenskap» om?",
+  "svar": "Demarkasjonsproblemet: hva skiller vitenskap fra pseudovitenskap?",
+  "punkter": [
+   "Han kritiserer induktivisme, probabilisme og Poppers falsifikasjonisme.",
+   "Hans svar: forskningsprogrammer med hard kjerne og beskyttelsesbelte.",
+   "Programmene er enten progressive eller degenererende."
+  ],
   "hint": "Hvilket problem handler om grensen mellom vitenskap og pseudovitenskap?",
   "person": "lakatos"
  },
  {
   "kategori": "Vite",
   "forside": "Hva er demarkasjonsproblemet?",
-  "bakside": "Spørsmålet om hva som skiller vitenskap fra pseudovitenskap.",
+  "svar": "Spørsmålet om hva som skiller vitenskap fra pseudovitenskap.",
+  "punkter": [],
   "hint": "Å demarkere betyr å trekke en grense."
  },
  {
   "kategori": "Vite",
-  "forside": "Lakatos – hard kjerne og beskyttelsesbelte",
-  "bakside": "Hard kjerne: grunnantakelsene i et forskningsprogram, som ikke oppgis. Beskyttelsesbelte: hjelpehypoteser som tas i bruk/endres når programmet møter motbevis.",
+  "forside": "Hva er hard kjerne og beskyttelsesbelte i et forskningsprogram hos Lakatos?",
+  "svar": "Kjernen står fast, beltet tåler endringer.",
+  "punkter": [
+   "Hard kjerne: grunnantakelsene som ikke oppgis.",
+   "Beskyttelsesbelte: hjelpehypoteser som tas i bruk eller endres når programmet møter motbevis."
+  ],
   "hint": "Tenk på en festning med en mur rundt.",
   "person": "lakatos"
  },
  {
   "kategori": "Vite",
-  "forside": "Lakatos – progressivt vs. degenererende program",
-  "bakside": "Progressivt: forutsier nye fakta som bekreftes. Degenererende: redder seg bare med ad hoc-hypoteser etter at motbevisene er kommet.",
+  "forside": "Hva skiller et progressivt fra et degenererende forskningsprogram?",
+  "svar": "Om programmet forutsier nye fakta, eller bare redder seg i etterkant.",
+  "punkter": [
+   "Progressivt: forutsier nye fakta som bekreftes.",
+   "Degenererende: redder seg med ad hoc-hypoteser etter at motbevisene er kommet."
+  ],
   "hint": "Nye forutsigelser mot å redde seg i etterkant.",
   "person": "lakatos"
  },
  {
   "kategori": "Vite",
-  "forside": "Popper – falsifikasjonisme",
-  "bakside": "Vitenskapelige teorier må kunne motbevises (falsifiseres). Kritisert av Lakatos.",
+  "forside": "Hva mener Popper med falsifikasjonisme?",
+  "svar": "En vitenskapelig teori må kunne motbevises.",
+  "punkter": [
+   "Lakatos kritiserer dette synet."
+  ],
   "hint": "Kan teorien motbevises?"
  },
  {
   "kategori": "Vite",
-  "forside": "Wikforss – kunnskapsresistens",
-  "bakside": "Motstand mot å ta til seg kunnskap og evidens, ikke bare mot enkeltfakta. Kunnskap = sann, begrunnet overbevisning. Skiller fallibilisme fra skeptisisme. Vi er avhengige av kunnskapsmessig arbeidsdeling (stole på eksperter).",
+  "forside": "Hva er kunnskapsresistens ifølge Wikforss?",
+  "svar": "Motstand mot å ta til seg kunnskap og evidens, ikke bare mot enkeltfakta.",
+  "punkter": [
+   "Kunnskap er sann, begrunnet overbevisning.",
+   "Hun skiller fallibilisme fra skeptisisme.",
+   "Vi er avhengige av kunnskapsmessig arbeidsdeling: å stole på eksperter."
+  ],
   "hint": "Motstand mot kunnskap. Tenk på arbeidsdeling og eksperter.",
   "person": "wikforss"
  },
  {
   "kategori": "Vite",
-  "forside": "Fallibilisme vs. skeptisisme",
-  "bakside": "Fallibilisme: vi kan ta feil, men kan likevel ha kunnskap. Skeptisisme: vi kan ikke vite noe sikkert.",
+  "forside": "Hva er forskjellen på fallibilisme og skeptisisme?",
+  "svar": "Fallibilisten kan ta feil, men har likevel kunnskap. Skeptikeren mener vi ikke kan vite noe sikkert.",
+  "punkter": [],
   "hint": "Å kunne ta feil er ikke det samme som å ikke vite noe."
  },
  {
   "kategori": "Vite",
-  "forside": "Jaggar – «Kjærlighet og kunnskap»",
-  "bakside": "Emosjoner er ikke bare et hinder for kunnskap, men nødvendige. Nøytral forskning er en myte. Fredløse emosjoner (hos undertrykte grupper) kan avsløre ting de dominerende overser. Fornuft og følelse er ikke motsetninger.",
+  "forside": "Hva mener Jaggar i «Kjærlighet og kunnskap» om følelsenes rolle?",
+  "svar": "Følelser er ikke bare et hinder for kunnskap, men nødvendige for den.",
+  "punkter": [
+   "Nøytral forskning er en myte.",
+   "«Fredløse emosjoner» hos undertrykte grupper kan avsløre det de dominerende overser.",
+   "Fornuft og følelse er ikke motsetninger."
+  ],
   "hint": "Følelser: hinder eller nødvendige?"
  },
  {
   "kategori": "Vite",
-  "forside": "Sokrates – «Apologien»",
-  "bakside": "Er klokest fordi han vet at han ikke vet. Spør folk ut og viser at de ikke har den kunnskapen de tror (elenktisk metode). Orakelet i Delfi satte i gang undersøkelsen.",
+  "forside": "Hvorfor er Sokrates klokest ifølge «Apologien»?",
+  "svar": "Fordi han vet at han ikke vet.",
+  "punkter": [
+   "Orakelet i Delfi satte i gang undersøkelsen.",
+   "Han spør folk ut og viser at de ikke har kunnskapen de tror (den elenktiske metoden)."
+  ],
   "hint": "Hva sa orakelet i Delfi?",
   "person": "sokrates"
  },
  {
   "kategori": "Vite",
-  "forside": "Platon – «Menon»: Menons paradoks",
-  "bakside": "Hvordan kan du lete etter noe du ikke vet hva er? Og har du det, trenger du ikke lete.",
+  "forside": "Hva er Menons paradoks?",
+  "svar": "Hvordan kan du lete etter noe du ikke vet hva er?",
+  "punkter": [
+   "Og har du det allerede, trenger du ikke lete."
+  ],
   "hint": "Hvordan lete etter noe du ikke vet hva er?",
   "person": "platon"
  },
  {
   "kategori": "Vite",
-  "forside": "Platon – Menon: anamnesis",
-  "bakside": "Svar på paradokset: sjelen har sett sannheten før, og læring er gjenerindring. Vises med slaveguten, som finner geometrisk sannhet bare ved å bli spurt.",
+  "forside": "Hvordan svarer Platon på Menons paradoks?",
+  "svar": "Med anamnesis: læring er gjenerindring.",
+  "punkter": [
+   "Sjelen har sett sannheten før.",
+   "Slaveguten finner en geometrisk sannhet bare ved å bli spurt."
+  ],
   "hint": "Slaveguten og geometrien.",
   "person": "platon"
  },
  {
   "kategori": "Vite",
-  "forside": "Kant – Kritikk av den rene fornuft: de to skillene",
-  "bakside": "A priori (uavhengig av erfaring) vs. a posteriori (avhengig av erfaring). Analytisk (predikatet ligger i begrepet) vs. syntetisk (utvider kunnskapen). Kant: syntetiske dommer a priori finnes, f.eks. 7+5=12.",
+  "forside": "Hvilke to skiller bruker Kant i Kritikk av den rene fornuft, og hva er poenget?",
+  "svar": "Skillene krysser hverandre: det finnes syntetiske dommer a priori.",
+  "punkter": [
+   "A priori: uavhengig av erfaring. A posteriori: avhengig av erfaring.",
+   "Analytisk: predikatet ligger i begrepet. Syntetisk: utvider kunnskapen.",
+   "Eksempel: 7+5=12."
+  ],
   "hint": "To akser som krysses: kilden til kunnskapen og innholdet i den."
  },
  {
   "kategori": "Vite",
-  "forside": "Kants kopernikanske vending",
-  "bakside": "Erkjennelsen retter ikke seg etter tingene, men tingene (slik de fremtrer) retter seg etter vår erkjennelse. Vi bidrar med rom og tid og kategorier. Vi kjenner fenomener, ikke tingen i seg selv.",
+  "forside": "Hva er Kants kopernikanske vending?",
+  "svar": "Tingene retter seg etter vår erkjennelse, ikke omvendt.",
+  "punkter": [
+   "Vi bidrar selv med rom, tid og kategorier.",
+   "Vi kjenner fenomener, ikke tingen i seg selv."
+  ],
   "hint": "Hva retter seg etter hva?"
  },
  {
   "kategori": "Vite",
-  "forside": "Hvorfor er 7+5=12 syntetisk ifølge Kant?",
-  "bakside": "Begrepet «sum av 7 og 5» inneholder ikke tallet 12; man må ta anskuelsen til hjelp.",
+  "forside": "Hvorfor er 7+5=12 en syntetisk dom ifølge Kant?",
+  "svar": "Fordi begrepet «sum av 7 og 5» ikke inneholder tallet 12.",
+  "punkter": [
+   "Man må ta anskuelsen til hjelp."
+  ],
   "hint": "Ligger 12 allerede i begrepet «summen av 7 og 5»?"
  },
  {
   "kategori": "Vite",
-  "forside": "Einstein – «Geometri og erfaring»",
-  "bakside": "Ren (aksiomatisk) geometri er sikker, men sier ikke noe om virkeligheten. Anvendt geometri er empirisk. Dermed er geometri ikke syntetisk a priori – innvending mot Kant.",
+  "forside": "Hva er Einsteins innvending mot Kant i «Geometri og erfaring»?",
+  "svar": "Geometri er enten sikker eller om virkeligheten, aldri begge deler.",
+  "punkter": [
+   "Ren (aksiomatisk) geometri er sikker, men sier ikke noe om virkeligheten.",
+   "Anvendt geometri er empirisk.",
+   "Dermed er geometri ikke syntetisk a priori."
+  ],
   "hint": "Sikker geometri sier ikke noe om virkeligheten.",
   "person": "einstein"
  },
  {
   "kategori": "Være",
-  "forside": "Platon – «Faidon»: formlæren",
-  "bakside": "Bak de sansbare tingene finnes formene (selve det like, det skjønne, det gode). Sansbare ting er ufullkomne kopier. Sjelen kjente formene før fødselen og er udødelig.",
+  "forside": "Hva er formlæren i Platons «Faidon»?",
+  "svar": "Bak de sansbare tingene finnes formene.",
+  "punkter": [
+   "Eksempler på former: selve det like, det skjønne, det gode.",
+   "Sansbare ting er ufullkomne kopier.",
+   "Sjelen kjente formene før fødselen og er udødelig."
+  ],
   "hint": "Ufullkomne kopier av noe perfekt.",
   "person": "platon"
  },
  {
   "kategori": "Være",
-  "forside": "Platon – hvorfor mener Sokrates at sjelen kjente formene før fødselen?",
-  "bakside": "Vi kan ikke ha lært selve det like fra sansningen (ingen sanselig ting er perfekt like), så vi må ha kjent formen fra før – derfor eksisterte sjelen før fødselen.",
+  "forside": "Hvorfor mener Sokrates at sjelen kjente formene før fødselen?",
+  "svar": "Fordi vi aldri har sett selve det like gjennom sansene.",
+  "punkter": [
+   "Ingen sanselig ting er perfekt lik, så vi kan ikke ha lært det derfra.",
+   "Da må vi ha kjent formen fra før, og sjelen må ha eksistert før fødselen."
+  ],
   "hint": "Har du noen gang sett to helt like ting?"
  },
  {
   "kategori": "Være",
-  "forside": "Aristoteles – Fysikken: de fire årsakene",
-  "bakside": "Materialårsaken (hva det er laget av), formårsaken (hva det er), den virkende årsaken (hva som setter det i gang), endeårsaken (hva det er til for, telos).",
+  "forside": "Hvilke fire årsaker skiller Aristoteles mellom i Fysikken?",
+  "svar": "Materialårsak, formårsak, virkende årsak og endeårsak.",
+  "punkter": [
+   "Materialårsaken: hva det er laget av.",
+   "Formårsaken: hva det er.",
+   "Den virkende årsaken: hva som setter det i gang.",
+   "Endeårsaken: hva det er til for (telos)."
+  ],
   "hint": "Materie, form, det som setter i gang, og formålet.",
   "person": "aristoteles"
  },
  {
   "kategori": "Være",
-  "forside": "Aristoteles vs. Platon",
-  "bakside": "Platon: formene finnes atskilt fra tingene. Aristoteles: formen ligger i tingen selv.",
+  "forside": "Hva er uenigheten mellom Platon og Aristoteles om formene?",
+  "svar": "Platon: formene finnes atskilt fra tingene. Aristoteles: formen ligger i tingen selv.",
+  "punkter": [],
   "hint": "Hvor ligger formene?"
  },
  {
   "kategori": "Være",
-  "forside": "Descartes – substansdualisme",
-  "bakside": "Sinn (res cogitans, tenkende, ikke utstrakt) og kropp (res extensa, utstrakt) er to ulike substanser.",
+  "forside": "Hva er substansdualisme hos Descartes?",
+  "svar": "Sinn og kropp er to ulike substanser.",
+  "punkter": [
+   "Sinn: res cogitans, tenkende og ikke utstrakt.",
+   "Kropp: res extensa, utstrakt."
+  ],
   "hint": "To substanser: én utstrakt og én som ikke er det."
  },
  {
   "kategori": "Være",
-  "forside": "Elisabeth av Böhmen – innvending mot Descartes",
-  "bakside": "Hvordan kan noe uten utstrekning (sjelen) sette kroppen i bevegelse? (Berøring krever utstrekning.) Dette er interaksjonsproblemet.",
+  "forside": "Hva innvender Elisabeth av Böhmen mot Descartes?",
+  "svar": "Hvordan kan noe uten utstrekning sette kroppen i bevegelse?",
+  "punkter": [
+   "Berøring krever utstrekning.",
+   "Dette er interaksjonsproblemet."
+  ],
   "hint": "Hvordan kan noe uten utstrekning dytte på noe?"
  },
  {
   "kategori": "Være",
-  "forside": "Interaksjonsproblemet",
-  "bakside": "Hvordan kan sinn og kropp, hvis de er helt forskjellige substanser, påvirke hverandre?",
+  "forside": "Hva er interaksjonsproblemet?",
+  "svar": "Hvordan kan sinn og kropp påvirke hverandre hvis de er helt forskjellige substanser?",
+  "punkter": [],
   "hint": "Sinn og kropp skal snakke sammen."
  },
  {
   "kategori": "Være",
-  "forside": "Dawkins – «Det egoistiske genet»",
-  "bakside": "Evolusjon gjennom naturlig utvalg: det er genene (replikatorene) som overlever og kopierer seg; vi er overlevelsesmaskiner. Genene er «egoistiske» fordi de fremmer egne overlevelsessjanser. Det betyr ikke at vi må være egoistiske.",
+  "forside": "Hva er hovedtanken i Dawkins' «Det egoistiske genet»?",
+  "svar": "Det er genene som overlever og kopierer seg, og vi er overlevelsesmaskiner.",
+  "punkter": [
+   "Evolusjon gjennom naturlig utvalg, med genene som replikatorer.",
+   "Genene er «egoistiske» fordi de fremmer egne overlevelsessjanser.",
+   "Det betyr ikke at vi selv må være egoistiske."
+  ],
   "hint": "Genene som replikatorer, vi som maskiner.",
   "person": "dawkins"
  },
  {
   "kategori": "Være",
-  "forside": "Er–bør-skillet (i Dawkins)",
-  "bakside": "Man kan ikke slutte direkte fra hvordan evolusjonen er (er) til hvordan vi bør handle (bør).",
+  "forside": "Hva er er–bør-skillet, og hvorfor er det viktig i debatten om Dawkins?",
+  "svar": "Man kan ikke slutte fra hvordan noe er til hvordan vi bør handle.",
+  "punkter": [
+   "Hvordan evolusjonen er (er) sier ikke direkte hvordan vi bør handle (bør)."
+  ],
   "hint": "Det som er, mot det som bør være.",
   "person": "dawkins"
  },
  {
   "kategori": "Være",
-  "forside": "Street – evolusjon og moralsk realisme",
-  "bakside": "Evolusjonen har formet våre verdier fordi de hjalp oss å overleve. Hvis det finnes sinnsuavhengige verdier, ville vi truffet dem bare ved tilfeldighet. Konklusjon: moralsk antirealisme.",
+  "forside": "Hvordan bruker Street evolusjonen mot moralsk realisme?",
+  "svar": "Evolusjonen har formet verdiene våre, så sinnsuavhengige verdier ville vi bare truffet ved tilfeldighet.",
+  "punkter": [
+   "Verdiene våre hjalp oss å overleve.",
+   "Konklusjon: moralsk antirealisme."
+  ],
   "hint": "Evolusjonen kunne gitt oss helt andre verdier.",
   "person": "street"
  },
  {
   "kategori": "Være",
-  "forside": "Moralsk realisme vs. antirealisme",
-  "bakside": "Realisme: det finnes sinnsuavhengige moralske fakta/verdier. Antirealisme: verdier er avhengig av våre holdninger.",
+  "forside": "Hva er forskjellen på moralsk realisme og antirealisme?",
+  "svar": "Realisme: det finnes sinnsuavhengige moralske fakta. Antirealisme: verdier avhenger av våre holdninger.",
+  "punkter": [],
   "hint": "Finnes verdier uavhengig av oss?"
  },
  {
   "kategori": "Være",
-  "forside": "Genealogi (Street)",
-  "bakside": "En forklaring av hvor våre verdier kommer fra. Undergravende genealogi svekker troen; underbyggende støtter den.",
+  "forside": "Hva er en genealogi hos Street?",
+  "svar": "En forklaring av hvor våre verdier kommer fra.",
+  "punkter": [
+   "Undergravende genealogi svekker troen på verdiene.",
+   "Underbyggende genealogi støtter den."
+  ],
   "hint": "Hvor kommer verdiene fra, og svekker eller støtter forklaringen troen?",
   "person": "street"
  },
  {
   "kategori": "Være",
-  "forside": "Haslanger – sosial konstruksjon av kjønn",
-  "bakside": "Kjønn er i stor grad sosialt konstruert. Konstruktivisme mot essensialisme: det finnes ikke en fast essens. Men «konstruert» betyr ikke «innbilt» – kategoriene har reelle konsekvenser.",
+  "forside": "Hva mener Haslanger med at kjønn er sosialt konstruert?",
+  "svar": "At kjønn i stor grad formes av samfunnet, uten en fast essens.",
+  "punkter": [
+   "Konstruktivisme mot essensialisme.",
+   "«Konstruert» betyr ikke «innbilt»: kategoriene har reelle konsekvenser."
+  ],
   "hint": "«Konstruert» betyr ikke «innbilt».",
   "person": "haslanger"
  },
  {
   "kategori": "Være",
-  "forside": "Sex vs. gender",
-  "bakside": "Sex: biologisk kjønn. Gender: sosialt kjønn.",
+  "forside": "Hva er forskjellen på sex og gender?",
+  "svar": "Sex er biologisk kjønn, gender er sosialt kjønn.",
+  "punkter": [],
   "hint": "Biologi mot samfunn."
  },
  {
   "kategori": "Være",
-  "forside": "Appiah – «Kultur»",
-  "bakside": "To betydninger av kultur: Tylor (hele livsformen til en gruppe) og Arnold (det beste av kunst og tanke). «Vestlig kultur» er ikke en ren arv fra Platon til i dag, men blandet med andre kulturer. Verdier er valg, ikke fødselsrett.",
+  "forside": "Hva sier Appiah om kultur og om «vestlig kultur»?",
+  "svar": "Kultur har to betydninger, og «vestlig kultur» er ikke en ren arv.",
+  "punkter": [
+   "Tylor: hele livsformen til en gruppe. Arnold: det beste av kunst og tanke.",
+   "Vestlig kultur er blandet med andre kulturer, ikke en rett linje fra Platon til i dag.",
+   "Verdier er valg, ikke fødselsrett."
+  ],
   "hint": "To forfattere, to betydninger: livsform og det beste vi har skapt."
  },
  {
   "kategori": "Være",
-  "forside": "Tylor vs. Arnold (kultur)",
-  "bakside": "Tylor: kultur som hele livsformen (antropologisk). Arnold: kultur som det beste vi har tenkt og skapt (dannelse).",
+  "forside": "Hva er forskjellen på Tylors og Arnolds kulturbegrep?",
+  "svar": "Tylor: kultur som hele livsformen. Arnold: kultur som det beste vi har tenkt og skapt.",
+  "punkter": [
+   "Tylor er antropologisk, Arnold handler om dannelse."
+  ],
   "hint": "Antropologi mot dannelse."
  },
  {
   "kategori": "Gjøre",
-  "forside": "Aristoteles – Den nikomakiske etikk",
-  "bakside": "Dydsetikk. Målet er eudaimonia (det gode liv): å virkeliggjøre menneskets funksjon godt. Dyd er en god karakterholdning i middelveien mellom to ytterpunkter. Mot ligger mellom feighet og dumdristighet.",
+  "forside": "Hva er hovedtanken i Aristoteles' «Den nikomakiske etikk»?",
+  "svar": "Målet er eudaimonia, det gode liv.",
+  "punkter": [
+   "Dydsetikk: å virkeliggjøre menneskets funksjon godt.",
+   "Dyd er en god karakterholdning i middelveien mellom to ytterpunkter.",
+   "Mot ligger mellom feighet og dumdristighet."
+  ],
   "hint": "Målet heter eudaimonia.",
   "person": "aristoteles"
  },
  {
   "kategori": "Gjøre",
-  "forside": "Eudaimonia",
-  "bakside": "Det gode liv/lykke hos Aristoteles: å leve i samsvar med menneskets funksjon (ergon) og dydene.",
+  "forside": "Hva er eudaimonia?",
+  "svar": "Det gode liv hos Aristoteles.",
+  "punkter": [
+   "Å leve i samsvar med menneskets funksjon (ergon) og dydene."
+  ],
   "hint": "Funksjon (ergon) og dyder."
  },
  {
   "kategori": "Gjøre",
-  "forside": "Aristoteles – middelveien",
-  "bakside": "Dyden ligger mellom to laster: mot mellom feighet (for lite) og dumdristighet (for mye).",
+  "forside": "Hva mener Aristoteles med middelveien?",
+  "svar": "Dyden ligger mellom to laster.",
+  "punkter": [
+   "Mot ligger mellom feighet (for lite) og dumdristighet (for mye)."
+  ],
   "hint": "Mot ligger midt mellom to ytterpunkter.",
   "person": "aristoteles"
  },
  {
   "kategori": "Gjøre",
-  "forside": "Foot – «Eutanasi»",
-  "bakside": "Anvender dydsetikken. Eutanasi = å forårsake død for hans egen skyld (til hans eget beste). Bruker rettferdighet og barmhjertighet. Forskjellen mellom å drepe og å la dø kan ofte være moralsk relevant.",
+  "forside": "Hva gjør Foot i «Eutanasi»?",
+  "svar": "Hun bruker dydsetikken på dødshjelp.",
+  "punkter": [
+   "Eutanasi: å forårsake død for hans eget beste.",
+   "Hun bruker rettferdighet og barmhjertighet.",
+   "Forskjellen på å drepe og å la dø kan ofte være moralsk relevant."
+  ],
   "hint": "Rettferdighet og barmhjertighet, brukt på dødshjelp.",
   "person": "foot"
  },
  {
   "kategori": "Gjøre",
-  "forside": "Foot – rettferdighet og barmhjertighet",
-  "bakside": "Rettferdighet: hva vi skylder hverandre (rettigheter). Barmhjertighet: knyttet til andres gode; kan kreve noe selv om rettferdigheten ikke gjør det.",
+  "forside": "Hva betyr rettferdighet og barmhjertighet hos Foot?",
+  "svar": "Rettferdighet handler om hva vi skylder hverandre, barmhjertighet om andres gode.",
+  "punkter": [
+   "Barmhjertighet kan kreve noe selv om rettferdigheten ikke gjør det."
+  ],
   "hint": "Hva vi skylder hverandre, mot omsorg for andres beste.",
   "person": "foot"
  },
  {
   "kategori": "Gjøre",
-  "forside": "Kant – Grunnlegging: god vilje og plikt",
-  "bakside": "Bare den gode viljen er god uten forbehold. Moralsk verdi ligger i å handle av plikt (aktelse for loven), ikke ut fra tilbøyelighet eller konsekvenser.",
+  "forside": "Hva sier Kant om god vilje og plikt i «Grunnlegging»?",
+  "svar": "Bare den gode viljen er god uten forbehold.",
+  "punkter": [
+   "Moralsk verdi ligger i å handle av plikt (aktelse for loven).",
+   "Ikke ut fra tilbøyelighet eller konsekvenser."
+  ],
   "hint": "Handle av plikt, ikke av tilbøyelighet."
  },
  {
   "kategori": "Gjøre",
-  "forside": "Kants kategoriske imperativ",
-  "bakside": "Handl bare etter en maksime du kan ville skulle bli en allmenn lov. Og: behandle mennesker alltid som mål, aldri bare som middel.",
+  "forside": "Hva sier Kants kategoriske imperativ?",
+  "svar": "Handl bare etter en maksime du kan ville skulle bli en allmenn lov.",
+  "punkter": [
+   "Og: behandle mennesker alltid som mål, aldri bare som middel."
+  ],
   "hint": "Allmenn lov, og mennesket som mål."
  },
  {
   "kategori": "Gjøre",
-  "forside": "Kategorisk vs. hypotetisk imperativ",
-  "bakside": "Kategorisk: gjelder uten betingelser. Hypotetisk: «hvis du vil X, så gjør Y».",
+  "forside": "Hva er forskjellen på kategorisk og hypotetisk imperativ?",
+  "svar": "Kategorisk gjelder uten betingelser. Hypotetisk er «hvis du vil X, så gjør Y».",
+  "punkter": [],
   "hint": "Gjelder det uten «hvis»?"
  },
  {
   "kategori": "Gjøre",
-  "forside": "Maria von Herbert og Kant",
-  "bakside": "Maria lyver for kjæresten og blir forlatt, og skriver til Kant. Hun sier det er lett å følge imperativet, men hun har ikke lyst til å leve. Poenget: kantiansk etikk kan oppleves kald og gi lite trøst i livskriser.",
+  "forside": "Hva viser brevet fra Maria von Herbert til Kant?",
+  "svar": "At kantiansk etikk kan oppleves kald og gi lite trøst i livskriser.",
+  "punkter": [
+   "Maria lyver for kjæresten og blir forlatt.",
+   "Hun sier det er lett å følge imperativet, men hun har ikke lyst til å leve."
+  ],
   "hint": "Hun lyver, og skriver til Kant for å få trøst."
  },
  {
   "kategori": "Gjøre",
-  "forside": "Velleman – «En rett til å avslutte sitt eget liv?»",
-  "bakside": "Kantiansk: personen har en ubetinget verdi (verdighet) i seg selv. Ingen generell rett til å velge mellom liv og død. Ekstrem smerte kan undergrave verdigheten.",
+  "forside": "Hva er Vellemans syn i «En rett til å avslutte sitt eget liv?»",
+  "svar": "Personen har en ubetinget verdi (verdighet) i seg selv.",
+  "punkter": [
+   "Ingen generell rett til å velge mellom liv og død.",
+   "Ekstrem smerte kan undergrave verdigheten."
+  ],
   "hint": "Verdighet er ubetinget.",
   "person": "velleman"
  },
  {
   "kategori": "Gjøre",
-  "forside": "Mill – «Utilitarisme»",
-  "bakside": "Nytteprinsippet: en handling er riktig i den grad den fremmer lykke, galt i den grad den gir ulykke. Lykke = nytelse og fravær av smerte.",
+  "forside": "Hva er nytteprinsippet hos Mill?",
+  "svar": "En handling er riktig i den grad den fremmer lykke, og gal i den grad den gir ulykke.",
+  "punkter": [
+   "Lykke er nytelse og fravær av smerte."
+  ],
   "hint": "Nytteprinsippet.",
   "person": "mill"
  },
  {
   "kategori": "Gjøre",
-  "forside": "Handlingsutilitarisme vs. regelutilitarisme",
-  "bakside": "Handling: vurder hver enkelt handling etter konsekvensene. Regel: vurder reglene etter hvilke som gir mest lykke.",
+  "forside": "Hva er forskjellen på handlingsutilitarisme og regelutilitarisme?",
+  "svar": "Handling: vurder hver handling etter konsekvensene. Regel: vurder reglene etter hvilke som gir mest lykke.",
+  "punkter": [],
   "hint": "Vurderer du enkelthandlingen eller reglene?"
  },
  {
   "kategori": "Gjøre",
-  "forside": "Typisk innvending mot utilitarisme",
-  "bakside": "Kan rettferdiggjøre urettferdighet mot minoriteter; krever kalkulering; ser bort fra rettigheter og integritet.",
+  "forside": "Hva er en typisk innvending mot utilitarisme?",
+  "svar": "At den kan rettferdiggjøre urettferdighet mot minoriteter.",
+  "punkter": [
+   "Den krever kalkulering.",
+   "Den ser bort fra rettigheter og integritet."
+  ],
   "hint": "Hva skjer med minoriteter og rettigheter?"
  },
  {
   "kategori": "Gjøre",
-  "forside": "Benatar – «Hvor ille er det å bli til?»",
-  "bakside": "Antinatalisme: det er bedre aldri å ha blitt til. Å få barn er reproduktiv russisk rulett. Kritiserer Pollyanna-prinsippet (tendensen til å se for lyst på eget liv).",
+  "forside": "Hva er Benatars tese i «Hvor ille er det å bli til?»",
+  "svar": "Det er bedre aldri å ha blitt til (antinatalisme).",
+  "punkter": [
+   "Å få barn er reproduktiv russisk rulett.",
+   "Han kritiserer Pollyanna-prinsippet: tendensen til å se for lyst på eget liv."
+  ],
   "hint": "Reproduktiv russisk rulett.",
   "person": "benatar"
  },
  {
   "kategori": "Gjøre",
-  "forside": "Locke – «Om borgerstyret»",
-  "bakside": "Naturtilstand: frihet og likhet under naturloven. Eiendom gjennom arbeid. Folk samtykker i å danne stat for å beskytte liv, frihet og eiendom. Legitim stat styrer etter faste lover.",
+  "forside": "Hva er hovedtanken i Lockes «Om borgerstyret»?",
+  "svar": "Folk samtykker i å danne stat for å beskytte liv, frihet og eiendom.",
+  "punkter": [
+   "Naturtilstanden: frihet og likhet under naturloven.",
+   "Eiendom oppstår gjennom arbeid.",
+   "En legitim stat styrer etter faste lover."
+  ],
   "hint": "Arbeid, samtykke og eiendom.",
   "person": "locke"
  },
  {
   "kategori": "Gjøre",
-  "forside": "Lockes naturtilstand vs. Hobbes",
-  "bakside": "Lockes er ikke «krig mot alle»: den har moralske regler (naturloven).",
+  "forside": "Hvordan er Lockes naturtilstand forskjellig fra Hobbes' ?",
+  "svar": "Lockes er ikke «krig mot alle», for den har moralske regler.",
+  "punkter": [
+   "Reglene er naturloven."
+  ],
   "hint": "Har naturtilstanden regler?"
  },
  {
   "kategori": "Gjøre",
-  "forside": "Held – «Det kontraktsløse samfunn»",
-  "bakside": "Feministisk kritikk av kontraktsteori: den ser mennesker som frie, rasjonelle individer (homo oeconomicus). Mor–barn-forholdet er et bedre utgangspunkt: relasjoner er ikke valgt og kan ikke byttes ut. Gir omsorgsetikk.",
+  "forside": "Hva er Helds kritikk av kontraktsteori i «Det kontraktsløse samfunn»?",
+  "svar": "Kontraktsteorien ser mennesker som frie, rasjonelle individer, men mor–barn-forholdet er et bedre utgangspunkt.",
+  "punkter": [
+   "Homo oeconomicus er et feil menneskesyn.",
+   "Relasjoner er ikke valgt og kan ikke byttes ut.",
+   "Det gir omsorgsetikk."
+  ],
   "hint": "Mor og barn som modell."
  },
  {
   "kategori": "Gjøre",
-  "forside": "Næss – grunn vs. dyp økologi",
-  "bakside": "Grunn: bevarer naturen for menneskenes skyld. Dyp: alt liv har verdi i seg selv (biosfærisk likhet, mangfold og symbiose).",
+  "forside": "Hva er forskjellen på grunn og dyp økologi hos Næss?",
+  "svar": "Grunn: bevarer naturen for menneskenes skyld. Dyp: alt liv har verdi i seg selv.",
+  "punkter": [
+   "Dyp økologi: biosfærisk likhet, mangfold og symbiose."
+  ],
   "hint": "Dybde mot grunnhet.",
   "person": "naess"
  },
  {
   "kategori": "Gjøre",
-  "forside": "Sylvan – «Er det behov for en ny etikk?»",
-  "bakside": "Tankeeksperimentet «den siste gjenlevende mann» ødelegger alt liv før han dør. Er det galt? Hvis ja, trenger vi en miljøetikk med iboende verdi i naturen, mot antroposentrisme.",
+  "forside": "Hva viser Sylvans tankeeksperiment om «den siste gjenlevende mann»?",
+  "svar": "At vi trenger en miljøetikk der naturen har iboende verdi.",
+  "punkter": [
+   "Han ødelegger alt liv før han dør. Er det galt?",
+   "Hvis ja, trenger vi en annen etikk enn den menneskesentrerte."
+  ],
   "hint": "Den siste gjenlevende mann."
  },
  {
   "kategori": "Gjøre",
-  "forside": "Iboende verdi vs. instrumentell verdi",
-  "bakside": "Iboende: verdi i seg selv. Instrumentell: verdi som middel for noe annet.",
+  "forside": "Hva er forskjellen på iboende og instrumentell verdi?",
+  "svar": "Iboende: verdi i seg selv. Instrumentell: verdi som middel for noe annet.",
+  "punkter": [],
   "hint": "Verdi i seg selv, eller som middel?"
  },
  {
   "kategori": "Gjøre",
-  "forside": "Antroposentrisme",
-  "bakside": "Syn der bare mennesker (eller menneskelige interesser) har moralsk betydning.",
+  "forside": "Hva er antroposentrisme?",
+  "svar": "Synet at bare mennesker, eller menneskelige interesser, har moralsk betydning.",
+  "punkter": [],
   "hint": "Menneskesentrert."
  },
  {
   "kategori": "Sammenligning",
-  "forside": "De tre etikkene: Aristoteles, Kant, Mill",
-  "bakside": "Aristoteles (dydsetikk): karakter og det gode liv. Kant (deontologi): plikt og kategorisk imperativ. Mill (utilitarisme/konsekvensetikk): handlingens konsekvenser og lykke.",
+  "forside": "Hvordan skiller Aristoteles, Kant og Mill seg som etikere?",
+  "svar": "Karakter, plikt og konsekvenser.",
+  "punkter": [
+   "Aristoteles (dydsetikk): karakter og det gode liv.",
+   "Kant (deontologi): plikt og kategorisk imperativ.",
+   "Mill (utilitarisme): handlingens konsekvenser og lykke."
+  ],
   "hint": "Karakter, plikt og konsekvenser."
  },
  {
   "kategori": "Sammenligning",
-  "forside": "Kant mot Mill",
-  "bakside": "Kant: handlingen er riktig pga. plikt/prinsipp, uavhengig av konsekvenser. Mill: handlingen er riktig pga. konsekvensene (størst mulig lykke).",
+  "forside": "Hva er forskjellen på Kant og Mill?",
+  "svar": "Kant: handlingen er riktig pga. plikt eller prinsipp, uavhengig av konsekvenser. Mill: den er riktig pga. konsekvensene.",
+  "punkter": [
+   "Mill: størst mulig lykke."
+  ],
   "hint": "Prinsipp eller konsekvens?"
  },
  {
   "kategori": "Sammenligning",
-  "forside": "Hvem hører til rasjonalismen, hvem til empirismen?",
-  "bakside": "Rasjonalisme: Descartes. Empirisme: Galilei. Kant forsøker å forene dem.",
+  "forside": "Hvem hører til rasjonalismen, og hvem til empirismen?",
+  "svar": "Rasjonalisme: Descartes. Empirisme: Galilei.",
+  "punkter": [
+   "Kant forsøker å forene dem."
+  ],
   "hint": "Kant forsøker å forene dem."
  },
  {
   "kategori": "Sammenligning",
   "forside": "Hva har Aristoteles' Fysikken og Etikken felles?",
-  "bakside": "Begge forklarer noe ut fra formål (telos): naturen, og det gode liv som å utøve menneskets funksjon godt.",
+  "svar": "Begge forklarer noe ut fra formål (telos).",
+  "punkter": [
+   "Fysikken: naturen.",
+   "Etikken: det gode liv som å utøve menneskets funksjon godt."
+  ],
   "hint": "Telos.",
   "person": "aristoteles"
  },
  {
   "kategori": "Sammenligning",
-  "forside": "Forveksling: a priori vs. analytisk",
-  "bakside": "To ulike skiller. A priori/a posteriori handler om kilden til kunnskapen (erfaring eller ikke); analytisk/syntetisk om forholdet mellom subjekt og predikat. Poenget hos Kant er at de krysses.",
+  "forside": "Hva er forskjellen på a priori og analytisk, og hvorfor forveksles de?",
+  "svar": "De er to ulike skiller som Kant krysser.",
+  "punkter": [
+   "A priori/a posteriori: kilden til kunnskapen (erfaring eller ikke).",
+   "Analytisk/syntetisk: forholdet mellom subjekt og predikat."
+  ],
   "hint": "To ulike skiller som krysses hos Kant."
  },
  {
   "kategori": "Sammenligning",
-  "forside": "Forveksling: realisme vs. rasjonalisme",
-  "bakside": "Rasjonalisme: epistemologi (kilden til kunnskap). Moralsk realisme: metaetikk (finnes objektive verdier?).",
+  "forside": "Hva er forskjellen på realisme og rasjonalisme?",
+  "svar": "Rasjonalisme handler om kilden til kunnskap, moralsk realisme om objektive verdier.",
+  "punkter": [
+   "Rasjonalisme: epistemologi.",
+   "Moralsk realisme: metaetikk."
+  ],
   "hint": "Det ene handler om kilden til kunnskap, det andre om verdier."
  },
  {
   "kategori": "Sammenligning",
-  "forside": "Locke vs. Held",
-  "bakside": "Locke: staten som kontrakt mellom frie, rasjonelle individer. Held: kontraktsmodellen er feil, omsorgsrelasjoner (mor–barn) er et bedre utgangspunkt.",
+  "forside": "Hvordan skiller Locke og Held seg?",
+  "svar": "Locke: staten som kontrakt mellom frie, rasjonelle individer. Held: omsorgsrelasjoner (mor–barn) er et bedre utgangspunkt.",
+  "punkter": [],
   "hint": "Frie individer mot omsorgsrelasjoner."
  },
  {
   "kategori": "Sammenligning",
-  "forside": "Dawkins vs. Street",
-  "bakside": "Dawkins: forklarer livet ved gener og naturlig utvalg. Street: bruker evolusjonen mot moralsk realisme.",
+  "forside": "Hvordan skiller Dawkins og Street seg?",
+  "svar": "Dawkins forklarer livet ved gener og naturlig utvalg. Street bruker evolusjonen mot moralsk realisme.",
+  "punkter": [],
   "hint": "Samme evolusjon, ulik bruk."
  },
  {
   "kategori": "Sammenligning",
-  "forside": "Næss vs. Sylvan",
-  "bakside": "Begge kritiserer menneskesentrert tenkning: Næss via dyp økologi, Sylvan via tankeeksperimentet om den siste gjenlevende mann.",
+  "forside": "Hva har Næss og Sylvan felles?",
+  "svar": "Begge kritiserer menneskesentrert tenkning.",
+  "punkter": [
+   "Næss via dyp økologi.",
+   "Sylvan via tankeeksperimentet om den siste gjenlevende mann."
+  ],
   "hint": "To veier til kritikk av menneskesentrert tenkning."
  },
  {
   "kategori": "Sammenligning",
-  "forside": "Eksamenstriks: svaret på en tekstoppgave",
-  "bakside": "Tese i én setning, argumentet steg for steg, nøkkelbegrep definert, ett eksempel, og den sterkeste innvendingen.",
+  "forside": "Hvordan bør du bygge opp svaret på en tekstoppgave?",
+  "svar": "Fem ledd, i denne rekkefølgen.",
+  "punkter": [
+   "Tese i én setning.",
+   "Argumentet steg for steg.",
+   "Nøkkelbegrep definert.",
+   "Ett eksempel.",
+   "Den sterkeste innvendingen."
+  ],
   "hint": "Begynn med tesen."
  }
 ]

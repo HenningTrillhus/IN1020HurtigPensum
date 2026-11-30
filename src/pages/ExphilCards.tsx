@@ -5,7 +5,7 @@ import NotFound from './NotFound'
 
 const base = import.meta.env.BASE_URL + 'content/exphil/'
 
-interface Card { kategori: string; forside: string; bakside: string; hint?: string; person?: string }
+interface Card { kategori: string; forside: string; svar: string; punkter: string[]; hint?: string; person?: string }
 
 /** Bakgrunnsbanner per del: `kort-<del>.webp` i content/exphil. Mangler filen, vises bare flat farge. */
 const slug = (k: string) => k.toLowerCase().replace('æ', 'ae').replace('ø', 'o').replace('å', 'a')
@@ -105,29 +105,43 @@ export default function ExphilCards() {
             <div
               role="button" tabIndex={0} className={`fc-card${flipped.has(i) ? ' flip' : ''}`} onClick={() => flip(i)}
               onKeyDown={e => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); flip(i) } }}
-              aria-label={flipped.has(i) ? `Svar: ${c.bakside}. Trykk for å snu tilbake` : `${c.forside}. Trykk for å se svaret`}
+              aria-label={flipped.has(i) ? `Svar: ${c.svar} ${c.punkter.join(' ')}. Trykk for å snu tilbake` : `${c.forside}. Trykk for å se svaret`}
               style={{ '--kb': `url(${base}kort-${slug(c.kategori)}.webp)` } as CSSProperties}
             >
               <span className="fc-face fc-front">
-                <span className="fc-head">
-                  {c.person && <img className="fc-person" src={`${icons}${c.person}.png`} alt="" width={48} height={48} draggable={false} />}
-                  <small>{c.kategori}</small>
+                <span className="fc-art" aria-hidden />
+                <span className="fc-body">
+                  <span className="fc-head">
+                    {c.person && <img className="fc-person" src={`${icons}${c.person}.png`} alt="" width={48} height={48} draggable={false} />}
+                    <small>{c.kategori}</small>
+                    {c.hint && (
+                      <button type="button" className={`fc-hint-btn${hinted.has(i) ? ' on' : ''}`} aria-pressed={hinted.has(i)} onClick={e => { e.stopPropagation(); hint(i) }}>
+                        Hint
+                      </button>
+                    )}
+                  </span>
+                  <span className="fc-mid">
+                    <strong>{c.forside}</strong>
+                    {c.hint && hinted.has(i) && <span className="fc-hint" role="note">{c.hint}</span>}
+                  </span>
+                  <em>Trykk for å snu</em>
                 </span>
-                {c.hint && (
-                  <button type="button" className={`fc-hint-btn${hinted.has(i) ? ' on' : ''}`} aria-pressed={hinted.has(i)} onClick={e => { e.stopPropagation(); hint(i) }}>
-                    Hint
-                  </button>
-                )}
-                <strong>{c.forside}</strong>
-                {c.hint && hinted.has(i) && <span className="fc-hint" role="note">{c.hint}</span>}
-                <em>Trykk for å snu</em>
+                <img className="fc-frame" src={`${base}kort-ramme.webp`} alt="" draggable={false} />
               </span>
               <span className="fc-face fc-back" aria-hidden={!flipped.has(i)}>
-                <span className="fc-head">
-                  {c.person && <img className="fc-person" src={`${icons}${c.person}.png`} alt="" width={48} height={48} draggable={false} />}
-                  <small>{c.forside}</small>
+                <span className="fc-art" aria-hidden />
+                <span className="fc-body">
+                  <span className="fc-head">
+                    {c.person && <img className="fc-person" src={`${icons}${c.person}.png`} alt="" width={48} height={48} draggable={false} />}
+                    <small>{c.kategori}</small>
+                  </span>
+                  <span className="fc-ans">
+                    <span className="fc-q">{c.forside}</span>
+                    <strong>{c.svar}</strong>
+                    {c.punkter.length > 0 && <ul>{c.punkter.map((t, k) => <li key={k}>{t}</li>)}</ul>}
+                  </span>
                 </span>
-                <span className="fc-ans">{c.bakside}</span>
+                <img className="fc-frame" src={`${base}kort-ramme.webp`} alt="" draggable={false} />
               </span>
             </div>
           </div>
