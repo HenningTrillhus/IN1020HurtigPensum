@@ -101,6 +101,14 @@ export default function Exphil() {
       )}
 
       {data && (
+        <a className="terms-link" href="#/exphil/flashcards">
+          <span>Flashcards</span>
+          <small>72 kort til repetisjon: scroll til neste, trykk for å snu</small>
+          <span aria-hidden>›</span>
+        </a>
+      )}
+
+      {data && (
         <a className="terms-link" href="#/exphil/begreper">
           <span>Fagbegreper</span>
           <small>Begrepene fra pensumtekstene, A til Å</small>

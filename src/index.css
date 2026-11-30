@@ -1455,3 +1455,26 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; overscroll-behav
 .rush-btn .start-ic { width: 46px; height: 46px; background: none }
 .rush-btn .start-ic img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover }
 .rush-btn.on { box-shadow: 0 0 0 2px #fff8, 0 4px 14px #d9822b60 }
+
+/* Exphil-flashcards: ett kort om gangen med scroll-snap, og 3D-snu ved trykk */
+.fc-title { margin: 6px 0 10px }
+.fc-cats { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none }
+.fc-cats button { flex: none; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg); font: inherit; font-size: 14px; cursor: pointer }
+.fc-cats button.on { background: var(--ch, var(--acc)); border-color: var(--ch, var(--acc)); color: #fff }
+.fc-deck { height: min(520px, calc(100dvh - 250px)); min-height: 340px; overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; border-radius: var(--r) }
+.fc-deck::-webkit-scrollbar { display: none }
+.fc-slide { height: 100%; scroll-snap-align: start; scroll-snap-stop: always; padding: 4px 2px; box-sizing: border-box; perspective: 1200px }
+.fc-card { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.3, .7, .2, 1) }
+.fc-card.flip { transform: rotateY(180deg) }
+.fc-face { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; padding: 22px 20px; border-radius: var(--r); border: 1px solid var(--line-strong); box-sizing: border-box; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: auto; box-shadow: 0 6px 20px #0003 }
+.fc-front { justify-content: center; align-items: center; text-align: center; background: color-mix(in srgb, var(--ch, var(--acc)) 78%, #000); color: #fff }
+.fc-front small { position: absolute; top: 16px; left: 18px; opacity: .8; font-size: 13px; letter-spacing: .04em; text-transform: uppercase }
+.fc-front strong { font-size: clamp(20px, 5.5vw, 26px); line-height: 1.25 }
+.fc-front em { position: absolute; bottom: 16px; font-size: 13px; opacity: .7; font-style: normal }
+.fc-back { transform: rotateY(180deg); background: var(--surface); color: var(--fg); justify-content: flex-start }
+.fc-back small { color: var(--txt2); font-size: 13px }
+.fc-ans { font-size: clamp(16px, 4.4vw, 19px); line-height: 1.5; margin: auto 0 }
+.fc-bar { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 12px 0; color: var(--txt2); font-size: 14px }
+.fc-bar button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg); font-size: 20px; cursor: pointer }
+.fc-bar button:disabled { opacity: .35; cursor: default }
+@media (prefers-reduced-motion: reduce) { .fc-card { transition-duration: .01s } }
