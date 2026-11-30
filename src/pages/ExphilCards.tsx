@@ -1,11 +1,15 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { swipeHandlers, type SwipeStart } from '../swipe'
 import BugButton from '../BugButton'
 import NotFound from './NotFound'
 
 const base = import.meta.env.BASE_URL + 'content/exphil/'
 
-interface Card { kategori: string; forside: string; bakside: string }
+interface Card { kategori: string; forside: string; bakside: string; hint?: string; person?: string }
+
+/** Bakgrunnsbanner per del: `kort-<del>.webp` i content/exphil. Mangler filen, vises bare flat farge. */
+const slug = (k: string) => k.toLowerCase().replace('æ', 'ae').replace('ø', 'o').replace('å', 'a')
+const icons = import.meta.env.BASE_URL + 'personer/'
 
 /** Tilfeldig rekkefølge (Fisher–Yates). Første kort er aldri `not`, så en ny runde ikke starter med kortet du nettopp så. */
 const shuffled = (n: number, not = -1) => {
@@ -24,6 +28,7 @@ export default function ExphilCards() {
   const [error, setError] = useState(false)
   const [cat, setCat] = useState<string | null>(null)
   const [flipped, setFlipped] = useState<Set<number>>(new Set())
+  const [hinted, setHinted] = useState<Set<number>>(new Set())
   const [idx, setIdx] = useState(0)
   const deck = useRef<HTMLDivElement>(null)
   const swipe = useRef<SwipeStart | null>(null)
@@ -46,6 +51,7 @@ export default function ExphilCards() {
   useEffect(() => {
     setOrder(shuffled(shown.length))
     setFlipped(new Set())
+    setHinted(new Set())
     setIdx(0)
     deck.current?.scrollTo({ top: 0 })
   }, [shown])
@@ -64,7 +70,9 @@ export default function ExphilCards() {
     const el = deck.current
     if (el && el.clientHeight) setIdx(Math.round(el.scrollTop / el.clientHeight))
   }
-  const flip = (i: number) => setFlipped(s => { const n = new Set(s); if (n.has(i)) n.delete(i); else n.add(i); return n })
+  const toggleIn = (set: typeof setFlipped) => (i: number) => set(s => { const n = new Set(s); if (n.has(i)) n.delete(i); else n.add(i); return n })
+  const flip = toggleIn(setFlipped)
+  const hint = toggleIn(setHinted)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -94,20 +102,34 @@ export default function ExphilCards() {
       <div className="fc-deck" ref={deck} onScroll={onScroll} tabIndex={-1}>
         {order.map((ci, i) => { const c = shown[ci]; return c && (
           <div className="fc-slide" key={i}>
-            <button
-              type="button" className={`fc-card${flipped.has(i) ? ' flip' : ''}`} onClick={() => flip(i)}
+            <div
+              role="button" tabIndex={0} className={`fc-card${flipped.has(i) ? ' flip' : ''}`} onClick={() => flip(i)}
+              onKeyDown={e => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); flip(i) } }}
               aria-label={flipped.has(i) ? `Svar: ${c.bakside}. Trykk for å snu tilbake` : `${c.forside}. Trykk for å se svaret`}
+              style={{ '--kb': `url(${base}kort-${slug(c.kategori)}.webp)` } as CSSProperties}
             >
               <span className="fc-face fc-front">
-                <small>{c.kategori}</small>
+                <span className="fc-head">
+                  {c.person && <img className="fc-person" src={`${icons}${c.person}.png`} alt="" width={48} height={48} draggable={false} />}
+                  <small>{c.kategori}</small>
+                </span>
+                {c.hint && (
+                  <button type="button" className={`fc-hint-btn${hinted.has(i) ? ' on' : ''}`} aria-pressed={hinted.has(i)} onClick={e => { e.stopPropagation(); hint(i) }}>
+                    Hint
+                  </button>
+                )}
                 <strong>{c.forside}</strong>
+                {c.hint && hinted.has(i) && <span className="fc-hint" role="note">{c.hint}</span>}
                 <em>Trykk for å snu</em>
               </span>
               <span className="fc-face fc-back" aria-hidden={!flipped.has(i)}>
-                <small>{c.forside}</small>
+                <span className="fc-head">
+                  {c.person && <img className="fc-person" src={`${icons}${c.person}.png`} alt="" width={48} height={48} draggable={false} />}
+                  <small>{c.forside}</small>
+                </span>
                 <span className="fc-ans">{c.bakside}</span>
               </span>
-            </button>
+            </div>
           </div>
         ) })}
       </div>
