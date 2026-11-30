@@ -1449,3 +1449,9 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; overscroll-behav
 .tl-clear { align-self: flex-end; height: 34px; padding: 0 14px; border-radius: 999px; background: var(--surface2); border: 1px solid var(--line-strong); color: var(--fg); font: inherit; font-size: 13px; cursor: pointer }
 .tl-zoom { align-items: flex-end }
 .tl-zoom .tl-clear { width: auto; height: 34px; border-radius: 999px; font-size: 13px }
+
+/* «Hør rett før eksamen»: egen, tydelig knapp mellom lenkene og delene */
+.rush-btn { width: 100%; font: inherit; text-align: left; cursor: pointer; margin: 0 0 14px; background: linear-gradient(135deg, #b4541c, #d9822b); border-color: #f0b878; box-shadow: 0 4px 14px #d9822b40 }
+.rush-btn .start-ic { width: 46px; height: 46px; background: none }
+.rush-btn .start-ic img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover }
+.rush-btn.on { box-shadow: 0 0 0 2px #fff8, 0 4px 14px #d9822b60 }

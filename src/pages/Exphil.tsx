@@ -12,11 +12,16 @@ const base = import.meta.env.BASE_URL + 'content/exphil/'
 const LAST = 'exphil-last'
 
 export interface Part { id: string; title: string; description: string; banner?: string; podcasts: Podcast[] }
-interface ExphilData { exam: Exam; title: string; description: string; parts: Part[] }
+interface ExphilData { exam: Exam; title: string; description: string; innspurt?: Podcast; parts: Part[] }
 
 /** Delkapitlene som temaer, så podkastene kan bruke samme spiller og knapper som resten av siden. */
 export const asTopic = (p: Part): Topic => ({
   id: `exphil/${p.id}`, chapter: 'Exphil', chapterKey: 'exphil', title: p.title, description: p.description, videos: [], podcasts: p.podcasts,
+})
+
+/** Den korte podkasten «rett før eksamen» som eget tema, så den bruker samme spiller. */
+const innspurtTopic = (pod: Podcast): Topic => ({
+  id: 'exphil/innspurt', chapter: 'Exphil', chapterKey: 'exphil', title: 'Rett før eksamen', description: pod.description ?? '', videos: [], podcasts: [pod],
 })
 
 const readLast = () => { try { return localStorage.getItem(LAST) } catch { return null } }
@@ -37,13 +42,13 @@ export default function Exphil() {
     let alive = true
     fetch(base + 'index.json')
       .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<ExphilData> })
-      .then(d => { if (alive) { setData(d); addPodcastQueues(d.parts.map(asTopic)) } })
+      .then(d => { if (alive) { setData(d); addPodcastQueues([...d.parts.map(asTopic), ...(d.innspurt ? [innspurtTopic(d.innspurt)] : [])]) } })
       .catch(() => { if (alive) setError(true) })
     return () => { alive = false }
   }, [])
 
   // Husk den siste episoden du spilte, så «Fortsett» kan ta deg dit.
-  const key = player.track?.chapter === 'exphil' ? player.track.key : null
+  const key = player.track?.chapter === 'exphil' && !player.track.key.startsWith('exphil/innspurt/') ? player.track.key : null
   useEffect(() => {
     if (!key) return
     try { localStorage.setItem(LAST, key) } catch { /* ingen lagring */ }
@@ -52,6 +57,8 @@ export default function Exphil() {
 
   const tracks = useMemo<Track[]>(() => (data ? data.parts.flatMap(p => p.podcasts.map(pod => trackFor(asTopic(p), pod))) : []), [data])
   const first = tracks[0]
+  const rush = useMemo(() => (data?.innspurt ? trackFor(innspurtTopic(data.innspurt), data.innspurt) : null), [data])
+  const rushPlaying = !!rush && player.track?.key === rush.key && player.playing
   const startBanner = { '--banner': `url(${base}start.webp)` } as CSSProperties
   const resume = last ? tracks.find(t => t.key === last) : undefined
 
@@ -115,6 +122,14 @@ export default function Exphil() {
           <small>Filosofene bak pensumet, ideene deres og podkastene</small>
           <span aria-hidden>›</span>
         </a>
+      )}
+
+      {rush && (
+        <button type="button" className={`start-btn rush-btn${rushPlaying ? ' on' : ''}`} onClick={() => player.toggle(rush)}>
+          <span className="start-ic" aria-hidden><img src={rush.iconSrc} alt="" draggable={false} /><span className="start-play"><PlayIcon /></span></span>
+          <span className="start-txt"><strong>Hør rett før eksamen</strong><small>{rush.title} · {Math.round((rush.duration ?? 0) / 60)} min</small></span>
+          <span className="chev" aria-hidden>›</span>
+        </button>
       )}
 
       {data && (

@@ -5,6 +5,13 @@
   },
   "title": "Exphil",
   "description": "Eksamensforberedelse i filosofi i tre deler: vite, være og gjøre.",
+  "innspurt": {
+    "title": "Tre pilarer for kritisk tenkning",
+    "file": "tre-pilarer.m4a",
+    "icon": "exphil-oppsummering",
+    "duration": 437,
+    "description": "Kort podkast å høre rett før eksamen"
+  },
   "parts": [
     {
       "id": "vite",
