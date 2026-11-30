@@ -7,8 +7,17 @@ const base = import.meta.env.BASE_URL + 'content/exphil/'
 
 interface Card { kategori: string; forside: string; bakside: string }
 
+/** Tilfeldig rekkefølge (Fisher–Yates). Første kort er aldri `not`, så en ny runde ikke starter med kortet du nettopp så. */
+const shuffled = (n: number, not = -1) => {
+  const a = Array.from({ length: n }, (_, i) => i)
+  for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] }
+  if (n > 1 && a[0] === not) [a[0], a[1]] = [a[1], a[0]]
+  return a
+}
+
 /**
- * Flashcards til exphil: ett kort om gangen, scroll for å gå til neste, trykk for å snu kortet.
+ * Flashcards til exphil: tilfeldig rekkefølge, ett kort om gangen, scroll for å gå til neste, trykk for å snu kortet.
+ * Du kan fortsette i det uendelige, men alle kortene i utvalget kommer én gang før noe kommer igjen.
  */
 export default function ExphilCards() {
   const [cards, setCards] = useState<Card[] | null>(null)
@@ -31,17 +40,24 @@ export default function ExphilCards() {
   const cats = useMemo(() => [...new Set((cards ?? []).map(c => c.kategori))], [cards])
   const shown = useMemo(() => (cards ?? []).filter(c => !cat || c.kategori === cat), [cards, cat])
 
-  // Nytt filter: start på første kort og lukk alle.
+  // Rekkefølgen: runde for runde, hver runde en ny tilfeldig stokking av alle kortene i utvalget.
+  const [order, setOrder] = useState<number[]>([])
+  // Nytt utvalg (først lastet eller nytt filter): stokk på nytt, start på første kort og lukk alle.
   useEffect(() => {
+    setOrder(shuffled(shown.length))
     setFlipped(new Set())
     setIdx(0)
     deck.current?.scrollTo({ top: 0 })
-  }, [cat])
+  }, [shown])
+  // Nærmer du deg slutten, legg til en ny runde.
+  useEffect(() => {
+    if (shown.length && order.length && idx >= order.length - 3) setOrder(o => [...o, ...shuffled(shown.length, o[o.length - 1])])
+  }, [idx, order.length, shown.length])
 
   const go = (i: number) => {
     const el = deck.current
     if (!el || !shown.length) return
-    const n = Math.max(0, Math.min(shown.length - 1, i))
+    const n = Math.max(0, i)
     el.scrollTo({ top: n * el.clientHeight, behavior: 'smooth' })
   }
   const onScroll = () => {
@@ -76,8 +92,8 @@ export default function ExphilCards() {
       </div>
 
       <div className="fc-deck" ref={deck} onScroll={onScroll} tabIndex={-1}>
-        {shown.map((c, i) => (
-          <div className="fc-slide" key={`${c.kategori}-${i}`}>
+        {order.map((ci, i) => { const c = shown[ci]; return c && (
+          <div className="fc-slide" key={i}>
             <button
               type="button" className={`fc-card${flipped.has(i) ? ' flip' : ''}`} onClick={() => flip(i)}
               aria-label={flipped.has(i) ? `Svar: ${c.bakside}. Trykk for å snu tilbake` : `${c.forside}. Trykk for å se svaret`}
@@ -93,13 +109,13 @@ export default function ExphilCards() {
               </span>
             </button>
           </div>
-        ))}
+        ) })}
       </div>
 
       <div className="fc-bar">
         <button type="button" onClick={() => go(idx - 1)} disabled={idx <= 0} aria-label="Forrige kort">↑</button>
-        <span>{shown.length ? idx + 1 : 0} / {shown.length}</span>
-        <button type="button" onClick={() => go(idx + 1)} disabled={idx >= shown.length - 1} aria-label="Neste kort">↓</button>
+        <span>{shown.length ? `Runde ${Math.floor(idx / shown.length) + 1} · ${idx % shown.length + 1} / ${shown.length}` : ''}</span>
+        <button type="button" onClick={() => go(idx + 1)} aria-label="Neste kort">↓</button>
       </div>
     </div>
   )
