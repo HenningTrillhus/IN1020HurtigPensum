@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { swipeHandlers, type SwipeStart } from '../swipe'
 import BugButton from '../BugButton'
+import { usePlayer } from '../player'
 import NotFound from './NotFound'
 
 const base = import.meta.env.BASE_URL + 'content/exphil/'
@@ -32,6 +33,32 @@ export default function ExphilCards() {
   const [idx, setIdx] = useState(0)
   const deck = useRef<HTMLDivElement>(null)
   const swipe = useRef<SwipeStart | null>(null)
+  const player = usePlayer()
+  const hasTrack = !!player.track
+  const peekTimer = useRef(0)
+
+  // Spilleren skjules mens du øver, så den ikke tar plass. Trykk på podkast-ikonet øverst for å hente den frem i 2 sekunder.
+  // Rører du spilleren mens den er oppe, starter de to sekundene på nytt.
+  useEffect(() => {
+    const root = document.documentElement
+    root.classList.add('fc-hide-mini')
+    return () => { window.clearTimeout(peekTimer.current); root.classList.remove('fc-hide-mini', 'fc-peek') }
+  }, [])
+  const showMini = () => {
+    const root = document.documentElement
+    root.classList.add('fc-peek')
+    window.clearTimeout(peekTimer.current)
+    peekTimer.current = window.setTimeout(() => root.classList.remove('fc-peek'), 2000)
+  }
+  useEffect(() => {
+    const touch = (e: Event) => {
+      if (document.documentElement.classList.contains('fc-peek') && (e.target as Element).closest?.('.mini')) showMini()
+    }
+    document.addEventListener('pointerdown', touch, true)
+    return () => document.removeEventListener('pointerdown', touch, true)
+  }, [])
+  // Ingen podkast igjen (lukket): ingen ikon, og ingenting å vise.
+  useEffect(() => { if (!hasTrack) document.documentElement.classList.remove('fc-peek') }, [hasTrack])
 
   useEffect(() => {
     let alive = true
@@ -90,6 +117,16 @@ export default function ExphilCards() {
     <div className="shell fc-page" data-ch="exphil" {...swipeHandlers(swipe, undefined, () => { location.hash = '#/exphil' })}>
       <nav className="tabs">
         <a href="#/exphil">← Exphil</a>
+        {player.track && (
+          <button
+            type="button" className={`fc-pod${player.playing ? ' playing' : ''}`} onClick={showMini}
+            aria-label={`Vis podkastspilleren: ${player.track.title}${player.playing ? ' (spiller)' : ' (pauset)'}`}
+          >
+            <span className="pod-ring" style={{ '--pp': `${player.duration > 0 ? Math.min(100, (player.time / player.duration) * 100) : 0}%` } as CSSProperties}>
+              <span className="pod-img"><img src={player.track.iconSrc} alt="" draggable={false} /></span>
+            </span>
+          </button>
+        )}
         <BugButton className="push" />
       </nav>
       <h1 className="chapter-title fc-title">Flashcards</h1>

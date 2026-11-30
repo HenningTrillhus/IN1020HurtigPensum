@@ -1494,3 +1494,12 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; overscroll-behav
 .fc-bar button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg); font-size: 20px; cursor: pointer }
 .fc-bar button:disabled { opacity: .35; cursor: default }
 @media (prefers-reduced-motion: reduce) { .fc-card { transition-duration: .01s } }
+
+/* Flashcards: spilleren er skjult nede, og podkast-ikonet øverst henter den frem i 2 sekunder */
+:root.fc-hide-mini { --player-h: 0px !important }
+:root.fc-hide-mini .mini:not(.expanded) { translate: 0 120%; transition: translate .4s cubic-bezier(.3, .7, .2, 1); pointer-events: none }
+:root.fc-hide-mini.fc-peek .mini:not(.expanded) { translate: 0 0; pointer-events: auto }
+.fc-pod { flex: none; width: 48px; height: 48px; min-height: 48px; padding: 0; background: none; border: 0; border-radius: 50%; cursor: pointer; display: grid; place-items: center }
+.fc-pod .pod-ring { width: 44px; height: 44px; padding: 2px }
+.fc-pod.playing .pod-ring { animation: none; box-shadow: 0 0 0 2px color-mix(in srgb, var(--acc) 40%, transparent) }
+@media (prefers-reduced-motion: reduce) { :root.fc-hide-mini .mini:not(.expanded) { transition: none } }
