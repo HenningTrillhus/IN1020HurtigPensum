@@ -103,7 +103,7 @@ export default function Exphil() {
       {data && (
         <a className="terms-link" href="#/exphil/flashcards">
           <span>Flashcards</span>
-          <small>72 kort til repetisjon: scroll til neste, trykk for å snu</small>
+          <small>105 kort til repetisjon: scroll til neste, trykk for å snu</small>
           <span aria-hidden>›</span>
         </a>
       )}

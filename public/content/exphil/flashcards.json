@@ -714,5 +714,341 @@
    "Den sterkeste innvendingen."
   ],
   "hint": "Begynn med tesen."
+ },
+ {
+  "kategori": "Vite",
+  "forside": "Hvorfor forblir folk umyndige, ifølge Kant?",
+  "svar": "Av latskap og feighet.",
+  "punkter": [
+   "Det er bekvemt å la en bok, en prest eller en lege tenke for seg.",
+   "Formyndere holder folk umyndige."
+  ],
+  "hint": "Det er bekvemt å slippe å tenke selv."
+ },
+ {
+  "kategori": "Vite",
+  "forside": "Mener Kant at opplysning kommer ved reform eller revolusjon?",
+  "svar": "Ved gradvis reform av tenkemåten.",
+  "punkter": [
+   "Revolusjon fjerner despoti, men ikke tenkemåten.",
+   "Da tar nye fordommer over."
+  ],
+  "hint": "Hva endrer en revolusjon, og hva endrer den ikke?"
+ },
+ {
+  "kategori": "Vite",
+  "forside": "Hva er Descartes ifølge 2. meditasjon?",
+  "svar": "En tenkende ting (res cogitans).",
+  "punkter": [
+   "Noe som tviler, forstår, bekrefter, benekter og vil.",
+   "Ikke først og fremst kroppen."
+  ],
+  "hint": "Det latinske uttrykket betyr «tenkende ting»."
+ },
+ {
+  "kategori": "Vite",
+  "forside": "Hva er induktivisme og probabilisme, og hvorfor avviser Lakatos dem?",
+  "svar": "Lakatos mener begge mislykkes.",
+  "punkter": [
+   "Induktivisme: vitenskapelige teorier bevises ut fra fakta.",
+   "Probabilisme: teorier er sannsynlige gitt evidensen."
+  ],
+  "hint": "Bevist, eller bare sannsynlig?",
+  "person": "lakatos"
+ },
+ {
+  "kategori": "Vite",
+  "forside": "Hva er en ad hoc-hypotese?",
+  "svar": "En hjelpehypotese som bare redder en teori fra et motbevis.",
+  "punkter": [
+   "Den forutsier ikke noe nytt."
+  ],
+  "hint": "Tenk på et degenererende forskningsprogram."
+ },
+ {
+  "kategori": "Vite",
+  "forside": "Hva mener Kuhn om hvordan vitenskapen utvikler seg?",
+  "svar": "Gjennom paradigmer som av og til veltes i revolusjoner.",
+  "punkter": [
+   "Perioder med et rådende paradigme avbrytes av paradigmeskifter.",
+   "Lakatos tar det opp som et alternativ til Popper."
+  ],
+  "hint": "Ordet «paradigmeskifte» kommer herfra."
+ },
+ {
+  "kategori": "Vite",
+  "forside": "Hva er forskjellen på faktaresistens og kunnskapsresistens hos Wikforss?",
+  "svar": "Faktaresistens gjelder enkeltfakta, kunnskapsresistens er bredere.",
+  "punkter": [
+   "Kunnskapsresistens: motstand mot å ta til seg kunnskap og evidens generelt."
+  ],
+  "hint": "Smalt mot bredt.",
+  "person": "wikforss"
+ },
+ {
+  "kategori": "Vite",
+  "forside": "Hvorfor er «nøytral forskning» en myte ifølge Jaggar?",
+  "svar": "Fordi forskning alltid styres av emosjoner og verdier.",
+  "punkter": [
+   "Myten har en ideologisk funksjon.",
+   "Den gir de dominerendes syn et skinn av objektivitet."
+  ],
+  "hint": "Hvem tjener på at forskning virker nøytral?"
+ },
+ {
+  "kategori": "Vite",
+  "forside": "Hva er fornuft/emosjon-dikotomien, og hva mener Jaggar om den?",
+  "svar": "Synet at fornuft og følelser er motsetninger. Jaggar avviser det.",
+  "punkter": [
+   "Følelser antas å forstyrre kunnskap.",
+   "Jaggar: fornuft og følelser er gjensidig avhengige."
+  ],
+  "hint": "Hinder eller samarbeidspartner?"
+ },
+ {
+  "kategori": "Vite",
+  "forside": "Hva er den elenktiske metoden?",
+  "svar": "Sokrates' metode: å spørre folk ut.",
+  "punkter": [
+   "Målet er å vise at de ikke har den kunnskapen de tror de har."
+  ],
+  "hint": "Spørsmål, spørsmål og flere spørsmål.",
+  "person": "sokrates"
+ },
+ {
+  "kategori": "Vite",
+  "forside": "Hva er forskjellen på fenomen og ting i seg selv hos Kant?",
+  "svar": "Fenomen er tingene slik de fremtrer for oss, ting i seg selv er slik de er uavhengig av oss.",
+  "punkter": [
+   "Fenomenene er formet av rom, tid og kategorier.",
+   "Tingen i seg selv kan vi ikke kjenne."
+  ],
+  "hint": "Hva kan vi få vite om verden slik den er uten oss?"
+ },
+ {
+  "kategori": "Vite",
+  "forside": "Hvilke eksempler gir Kant på de fire feltene?",
+  "svar": "Analytisk a priori, syntetisk a posteriori og syntetisk a priori.",
+  "punkter": [
+   "Analytisk a priori: «alle legemer er utstrakte».",
+   "Syntetisk a posteriori: «legemer er tunge».",
+   "Syntetisk a priori: 7+5=12."
+  ],
+  "hint": "Tenk på legemer, og på 7+5."
+ },
+ {
+  "kategori": "Vite",
+  "forside": "Hva sier Einstein om matematikkens sikkerhet?",
+  "svar": "Matematikk er sikker bare som formelt system.",
+  "punkter": [
+   "I den grad den sier noe om virkeligheten, er den ikke sikker."
+  ],
+  "hint": "Du kan ikke få både sikkerhet og et bilde av virkeligheten.",
+  "person": "einstein"
+ },
+ {
+  "kategori": "Være",
+  "forside": "Hvorfor er sjelen udødelig i Platons «Faidon»?",
+  "svar": "Fordi sjelen bringer liv med seg og ikke kan ta imot døden.",
+  "punkter": [
+   "Den kan ikke ta imot det motsatte av liv.",
+   "Argumentet bygger på motsetningsprinsippet."
+  ],
+  "hint": "Tenk på motsetninger: liv og død.",
+  "person": "platon"
+ },
+ {
+  "kategori": "Være",
+  "forside": "Hva er natur (physis) hos Aristoteles?",
+  "svar": "Ting med et indre prinsipp for bevegelse og endring.",
+  "punkter": [
+   "Kunstgjenstander får formen sin utenfra."
+  ],
+  "hint": "Hva skiller et tre fra en stol?",
+  "person": "aristoteles"
+ },
+ {
+  "kategori": "Være",
+  "forside": "Hva er forskjellen på potensiell og aktuell hos Aristoteles?",
+  "svar": "Potensiell er det noe kan bli, aktuell er det noe faktisk er.",
+  "punkter": [
+   "Frøet er potensielt et tre."
+  ],
+  "hint": "Tenk på et frø.",
+  "person": "aristoteles"
+ },
+ {
+  "kategori": "Være",
+  "forside": "Hva er forskjellen på substansdualisme og egenskapsdualisme?",
+  "svar": "Substansdualisme: to substanser. Egenskapsdualisme: én substans med to typer egenskaper.",
+  "punkter": [
+   "Substansdualisme: sinn og kropp er ulike substanser (Descartes).",
+   "Egenskapsdualisme: én substans med både mentale og fysiske egenskaper."
+  ],
+  "hint": "Hvor mange ting finnes, og hvor mange slags egenskaper?"
+ },
+ {
+  "kategori": "Være",
+  "forside": "Hva er materialisme om forholdet mellom kropp og sinn?",
+  "svar": "Synet at alt, også sinnet, til syvende og sist er fysisk.",
+  "punkter": [
+   "Kontrast til dualismen."
+  ],
+  "hint": "Alt er stoff."
+ },
+ {
+  "kategori": "Være",
+  "forside": "Hva er en replikator, og hva skjedde i urtsuppen hos Dawkins?",
+  "svar": "En replikator kan lage kopier av seg selv.",
+  "punkter": [
+   "I urtsuppen oppsto de første.",
+   "De som kopierte seg best, overlevde (naturlig utvalg)."
+  ],
+  "hint": "Kopimaskinen i urtsuppen.",
+  "person": "dawkins"
+ },
+ {
+  "kategori": "Være",
+  "forside": "Hva er en overlevelsesmaskin hos Dawkins?",
+  "svar": "Kroppen, også vår, som genene har bygget for å overleve.",
+  "punkter": [
+   "Den hjelper genene å kopiere seg videre."
+  ],
+  "hint": "Hvem er maskinen, og hvem bygde den?",
+  "person": "dawkins"
+ },
+ {
+  "kategori": "Være",
+  "forside": "Hva er en looping-effekt, og hvorfor er den viktig hos Haslanger?",
+  "svar": "Når en klassifisering endrer dem som klassifiseres, og dermed selve kategorien.",
+  "punkter": [
+   "Begrepet kommer fra Hacking.",
+   "Eksempel på interaktive slag."
+  ],
+  "hint": "Kategorien påvirker folk, og folk påvirker kategorien.",
+  "person": "haslanger"
+ },
+ {
+  "kategori": "Være",
+  "forside": "Hva er gullklump-narrativet hos Appiah?",
+  "svar": "Forestillingen om at vestlig kultur er en ren gullklump gitt videre fra Hellas til i dag.",
+  "punkter": [
+   "Appiah avviser den.",
+   "Han peker på blandingen med andre kulturer, for eksempel Al-Andalus og Averroës."
+  ],
+  "hint": "Ren eller blandet arv?"
+ },
+ {
+  "kategori": "Være",
+  "forside": "Er verdier en fødselsrett ifølge Appiah?",
+  "svar": "Nei. Verdier er noe man velger og viderefører.",
+  "punkter": [
+   "De er ikke noe man arver ved fødsel."
+  ],
+  "hint": "Arv eller valg?"
+ },
+ {
+  "kategori": "Gjøre",
+  "forside": "Hva er forskjellen på karakterdyd og intellektuell dyd hos Aristoteles?",
+  "svar": "Karakterdyder tilegnes ved vane, intellektuelle dyder ved undervisning og erfaring.",
+  "punkter": [
+   "Karakterdyder: for eksempel mot og rettferdighet.",
+   "Intellektuelle dyder: for eksempel visdom."
+  ],
+  "hint": "Øvelse mot undervisning.",
+  "person": "aristoteles"
+ },
+ {
+  "kategori": "Gjøre",
+  "forside": "Hva er en maksime hos Kant?",
+  "svar": "Det subjektive prinsippet jeg handler etter.",
+  "punkter": [
+   "Den testes mot det kategoriske imperativ.",
+   "Kan jeg ville at den ble en allmenn lov?"
+  ],
+  "hint": "Din egen handlingsregel."
+ },
+ {
+  "kategori": "Gjøre",
+  "forside": "Hva er forskjellen på å handle av plikt og i samsvar med plikt hos Kant?",
+  "svar": "Bare handlinger av plikt har moralsk verdi.",
+  "punkter": [
+   "Av plikt: av aktelse for moralloven.",
+   "I samsvar med plikt: det riktige gjort ut fra tilbøyelighet eller egeninteresse."
+  ],
+  "hint": "Hva er motivet?"
+ },
+ {
+  "kategori": "Gjøre",
+  "forside": "Hva mener Mill om høyere og lavere nytelser?",
+  "svar": "Nytelser skiller seg i kvalitet, ikke bare mengde.",
+  "punkter": [
+   "Intellektuelle nytelser veier tyngre enn rent kroppslige.",
+   "Bedre å være en misfornøyd Sokrates enn en fornøyd gris."
+  ],
+  "hint": "Er all nytelse like mye verdt?",
+  "person": "mill"
+ },
+ {
+  "kategori": "Gjøre",
+  "forside": "Hva er Pollyanna-prinsippet hos Benatar?",
+  "svar": "Tendensen til å se for lyst på eget liv.",
+  "punkter": [
+   "Folk vurderer livskvaliteten sin for høyt."
+  ],
+  "hint": "Rosenrøde briller.",
+  "person": "benatar"
+ },
+ {
+  "kategori": "Gjøre",
+  "forside": "Hva er eiendomsforbeholdet hos Locke?",
+  "svar": "Man kan gjøre noe til sin eiendom ved arbeid, så lenge det er nok og like godt igjen til andre.",
+  "punkter": [
+   "Og så lenge det ikke ødelegges."
+  ],
+  "hint": "Arbeid, nok til andre og ingen sløsing.",
+  "person": "locke"
+ },
+ {
+  "kategori": "Gjøre",
+  "forside": "Hva er homo oeconomicus, og hva er Helds kritikk av den?",
+  "svar": "Mennesket som rasjonelt, egoistisk og valgende.",
+  "punkter": [
+   "Held mener det gir en for snever modell av samfunn og moral."
+  ],
+  "hint": "Det økonomiske mennesket."
+ },
+ {
+  "kategori": "Gjøre",
+  "forside": "Hva er biosfærisk likhet hos Næss?",
+  "svar": "Alt liv har lik rett til å leve og blomstre.",
+  "punkter": [
+   "Dyp økologi går ut over at naturen bare er et middel for mennesker."
+  ],
+  "hint": "Likhet for alt liv.",
+  "person": "naess"
+ },
+ {
+  "kategori": "Gjøre",
+  "forside": "Hva er forskjellen på verdighet og velvære hos Velleman?",
+  "svar": "Verdighet er en ubetinget verdi i personen, og kan ikke veies opp mot velvære.",
+  "punkter": [
+   "Verdighet er ikke relativ til interesser.",
+   "Derfor er selvmord for å unngå skade problematisk.",
+   "Men ekstrem smerte kan undergrave verdigheten."
+  ],
+  "hint": "Hva er ubetinget?",
+  "person": "velleman"
+ },
+ {
+  "kategori": "Gjøre",
+  "forside": "Hva er forskjellen på aktiv og passiv eutanasi hos Foot?",
+  "svar": "Forskjellen kan være moralsk relevant.",
+  "punkter": [
+   "Plikten til ikke å drepe er strengere enn plikten til å yte tjenester.",
+   "Hun er uenig med Rachels i at den aldri spiller noen rolle."
+  ],
+  "hint": "Drepe, eller la dø?",
+  "person": "foot"
  }
 ]
